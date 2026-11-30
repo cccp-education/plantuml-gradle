@@ -29,7 +29,7 @@ plugins {
 
 // Apply the BOM
 // GBL-014 — channel-projected BOM platform (Central = real platform, JitPack = POM-only).
-val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
+val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
 dependencies {
     if (centralChannel) {
