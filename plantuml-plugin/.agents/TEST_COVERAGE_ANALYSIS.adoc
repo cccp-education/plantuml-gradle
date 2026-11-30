@@ -601,3 +601,7 @@ S-227 (`PlantUmlToolchain.reference`).
   directory cannot be read` rendu **root-safe** (`assumeTrue` quand
   `user.name == root`, l'image tourne en root). Aucun test métier modifié ;
   couverture inchangée (CI `43508921960`).
+
+== Session 257 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
