@@ -31,13 +31,12 @@ plugins {
 // GBL-014 — channel-projected BOM platform (Central = real platform, JitPack = POM-only).
 val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
 
-
 dependencies {
     if (centralChannel) {
-                implementation(platform("education.cccp:workspace-bom:0.0.139"))
-            } else {
-                implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
-            }
+        implementation(platform("education.cccp:workspace-bom:0.0.139"))
+    } else {
+        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    }
 }
 
 group = "education.cccp"
