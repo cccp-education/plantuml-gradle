@@ -339,3 +339,7 @@ conventions `0.0.19` ; actions `node24`-natives (`test.yml`,
 26.13.1). **CI `Test` verte** sur les 5 commits (`43660608028`→`43690096381`).
 Zéro code métier, zéro bump, zéro publication, zéro secret. Rapport
 `.agents/sessions/256-gbl-014-5-channel-rollout.adoc`.
+
+[2026-11-30] Session 257 — canal dual + plantuml 0.0.16. Migration central (BOM, `ws.*` i18n/plantuml/codebase contracts, garde publication → branche central) ; publication `plantuml-plugin 0.0.16` (Central + Portal) ; défaut `central` ; conventions 0.0.20.
+
+[2026-11-30] Session 257 — canal dual + plantuml 0.0.16. Migration central (BOM, ws.* i18n/plantuml/codebase contracts, garde publication -> branche central) ; publication plantuml-plugin 0.0.16 (Central + Portal) ; defaut central ; conventions 0.0.20.
