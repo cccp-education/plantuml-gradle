@@ -1,0 +1,74 @@
+= Session 259 — Le bouclier de termes ne masque plus la prose tout-en-majuscules
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉ (code + tests + CI verte) — release `0.0.17` en attente (DAG)
+:type: correctif domaine (`plantuml.boundary`)
+
+== Mission
+
+Reprise cheroliv.com (traduction/correction des diagrammes PlantUML) : un bloc
+`ar` (`0081`, diagramme `before-after-comparison`) ne convergeait jamais —
+`package "AVANT - Problématique"` restait français après chaque re-traduction.
+Le diagnostic cross-borough a désigné le bouclier de termes du port N0.
+
+== Cause racine
+
+. `PlantumlTermShield` protégeait **tout** mot tout-en-majuscules comme une
+  constante `SCREAMING_SNAKE` (`\b[A-Z][A-Z0-9_]{2,}\b`). `AVANT`/`APRÈS` (prose
+  française) étaient donc masqués en `__PLT0__`.
+. `PlantumlTranslationPortAdapter.translateProtected` mesurait ensuite la
+  `SourceLanguageResidue` sur le texte **restauré** (le `__PLT0__` redevenu
+  `AVANT`), détectait « avant » (mot-outil) et **préservait la source française**
+  après le retry borné.
+. Résultat : le label ne quittait jamais le français ; le détecteur du site
+  (`DiagramFrenchResidue`) re-flagait le bloc à chaque passage.
+
+Preuve : le modèle traduit correctement (`قبل - الإشكالية`, en direct comme en
+lot) — le blocage était le bouclier, pas le modèle.
+
+== Correctif
+
+* **`PlantumlTermShield`** — le motif `SCREAMING_SNAKE` exige désormais un `_`
+  ou un chiffre (`\b(?=[A-Z0-9_]*[0-9_])[A-Z][A-Z0-9_]{2,}\b`). Un mot
+  tout-en-majuscules purement alphabétique n'est plus présumé constante.
+  Les vrais acronymes alphabétiques sont déclarés explicitement (`ACRONYMS` :
+  API, URL, HTTP, JSON, TDD, BDD, SaaS, …) et restent protégés.
+* **`PlantumlTranslationPortAdapter`** — la résidu de langue est mesurée sur la
+  **sortie du fournisseur** (texte encore masqué), jamais sur le texte restauré :
+  un terme volontairement protégé n'est pas une résidu. Idem pour le chemin lot
+  (`parts` au lieu de `restored`).
+
+== Tests (Local = Build, Tests = CI)
+
+* `PlantumlTermShieldTest` : `AVANT`/`APRÈS` non masqués ; `MAX_RETRIES`/`HTTP2`
+  et les acronymes déclarés toujours masqués.
+* `PlantumlTranslationPortAdapterTest` : un label tout-en-majuscules français est
+  traduit (plus préservé) ; un terme volontairement protégé n'est pas une résidu.
+
+Gates locaux : `compileKotlin`, `compileTestKotlin`, `ktlintCheck` VERTS.
+**CI `Test` run `46754994144` VERTE** (Unit + Lint 3m33s, 9 shards BDD, functional,
+coverage). Commit `b839d1b`.
+
+== Conséquence prouvée (cheroliv.com)
+
+Bloc `0081` re-traduit avec le plugin patché (`publishToMavenLocal` 0.0.16,
+résolution `mavenLocal` du runner) : `AVANT`/`APRÈS` → `قبل`/`بعد`, la mesure
+`reopenIncompleteDiagrams` passe de 46 à 45, zéro régression collatérale.
+
+== Reste (blocages structurels découverts, hors de ce correctif)
+
+* **`alt="…"` d'en-tête de bloc** : le détecteur du site mesure
+  `source.header + content`, mais le port ne reçoit que `content` → un `alt`
+  français d'en-tête (`[plantuml, …, alt="Matrice de décision…"]`) est mesuré
+  mais jamais traduit (0119, 0113). Décision requise : traduire l'en-tête côté
+  `document` (assembleur header+content) ou aligner le détecteur sur le contenu.
+* **lignes de corps de classe** (`+ Créé par ProjectBuilder`, `+ Pas de
+  propriétés`) : ni `PlantumlProseLabelExtractor` (port) ni
+  `PlantumlProseFragmentExtractor` (site) ne les extraient → français invisible
+  au détecteur et au traducteur. Extension d'extracteur à concevoir (le bouclier
+  protège déjà `build.gradle.kts`, `getByType(Class<T>)`…).
+
+== Release
+
+`0.0.17` depuis HEAD (DAG : MEMPHIS catalogue → plantuml → bakery → runner).
+Local = Build ; preuve = CI verte du commit poussé.
