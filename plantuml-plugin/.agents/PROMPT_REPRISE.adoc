@@ -1,20 +1,26 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 257
-:date: 2026-11-30
-:etat: OK — S-257 : canal dual (Maven Central + Gradle Plugin Portal), JitPack desactive, defaut `central`.
-:epic_actif: aucun (publication/maintenance)
-:epic_suivant: rien de bloquant ; verifier la propagation Central au besoin.
+:session: 259
+:date: 2026-12-01
+:etat: ✅ S-258 — audit d'état : `0.0.16` = dernière release (Central + Portal), HEAD en avance (canal dual + wrapper 9.9.3 + refactor ConfigLoader) → **release `0.0.17` en attente** ; CI réparée (`ktlint`).
+:epic_actif: aucun
+:epic_suivant: release 0.0.17 si demandé, sinon maintenance
 
-== Etat (S-257, 2026-11-30)
+== État (S-258, 2026-12-01)
 
-* Publication : **Maven Central + Gradle Plugin Portal**. JitPack abandonne comme
-  cible (implementation conservee mais **desactivee**).
-* Build : defaut de resolution `central` ; conventions `0.0.20` (Gradle 9.9.1) ;
-  BOM platform `0.0.140`.
-* Detail : Publication plantuml-plugin 0.0.16 ; garde publication -> branche central.
+* Publication servie : **`plantuml-plugin 0.0.16`** (Central + Portal,
+  2026-11-02, tag `v0.0.16` = `30dbfdc`). Le tag inclut PLT-OUT-1→4.
+* HEAD `d991fdc` : canal dual (JitPack désactivé), wrapper Gradle 9.9.3,
+  conventions 0.0.22, refactor `ConfigLoader` (`dcfe168`) — **au-dessus** de
+  `v0.0.16`, donc **release `0.0.17` à faire** pour aligner version == contenu.
+* CI : `dcfe168` était rouge (3 violations ktlint dans `ConfigLoader.kt`) ;
+  corrigé `d991fdc`, `ktlintCheck` + compiles 3 source sets VERTS.
+* Consommateur bakery : catalogue `0.0.144` déclare `plantuml-plugin 0.0.16` /
+  `plantuml-contracts 0.0.136` ; bakery résout **0.0.16** (dernière publiée).
+* Rapport `.agents/sessions/258-audit-state-and-ktlint-fix.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI (aucune suite lancee en local).
-* Rapport de session : `.agents/sessions/257-canal-dual-*.adoc`.
-* Gouvernance transverse : `AGENTS.adoc` (Publication canal dual, 2026-11-30).
+* Local = Build, Tests = CI (aucune suite lancée en local).
+* Publication canal dual Central + Portal ; `-Pchannel=central` ; ne jamais
+  republier une version.
+* Zéro secret ; English only code/tests/features.

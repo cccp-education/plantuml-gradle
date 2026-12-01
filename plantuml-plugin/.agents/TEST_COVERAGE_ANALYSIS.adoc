@@ -1,6 +1,10 @@
 = Test Coverage Analysis — PlantUML Gradle Plugin
 
-_Dernière mise à jour_ : Session 249 (5 novembre 2026) — PLT-OUT-4 (preuve corpus langue)
+_Dernière mise à jour_ : Session 258 (2026-12-01) — audit d'état + fix lint.
+Aucun test ajouté/modifié/supprimé ; `ktlintCheck` + compiles 3 source sets VERTS
+(commit `d991fdc`). Couverture inchangée.
+
+_Dernière mise à jour (antérieure)_ : Session 249 (5 novembre 2026) — PLT-OUT-4 (preuve corpus langue)
 
 === Session 249 — PLT-OUT-4 (preuve corpus langue)
 

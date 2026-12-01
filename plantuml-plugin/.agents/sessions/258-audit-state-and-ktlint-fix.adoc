@@ -1,0 +1,42 @@
+= Session 258 — Audit d'état plantuml + CI verte (post-refactor ConfigLoader)
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: audit + fix lint
+
+== Mission
+
+Vérifier l'état du borough plantuml (version, release, CI) et la version
+consommée par bakery, en préalable au chantier cheroliv.com (traduction +
+diagrammes PlantUML).
+
+== Constat
+
+* **Dernière release** : `plantuml-plugin 0.0.16` (Central + Portal, 2026-11-02),
+  tag `v0.0.16` = `30dbfdc`.
+* **HEAD** : `d991fdc` (après lint) — **au-dessus** de `v0.0.16` :
+  canal dual (Central/Portal, JitPack désactivé), wrapper Gradle 9.9.3,
+  conventions 0.0.22, et un refactor `ConfigLoader` (`dcfe168`).
+  → version dérivée du catalogue = `0.0.16` mais **contenu ≠ artefact publié** :
+  **release `0.0.17` en attente** (DAG MEMPHIS-first).
+* Le tag `v0.0.16` **inclut** PLT-OUT-1→4 (`cd9524c`, `ccf671a`, `4becfdb`,
+  `960ad8b`) : la garde langue/corpus est bien dans l'artefact publié.
+* **CI** : le commit `dcfe168` était **rouge** (`ktlintMainSourceSetCheck` :
+  3 violations dans `ConfigLoader.kt`). Corrigé (newline expression body,
+  trailing comma, espace entre déclarations) ; `ktlintCheck` + compiles 3
+  source sets **VERTS**. Commit `d991fdc`.
+
+== Version consommée par bakery
+
+* Catalogue `workspace-catalog:0.0.144` déclare `plantuml-plugin = "0.0.16"`
+  et `plantuml-contracts = "0.0.136"`.
+* Bakery résout `education.cccp:plantuml-plugin:0.0.16` (via
+  `document-plugin:0.0.30`) et `plantuml-contracts:0.0.136` (via BOM `0.0.144`)
+  — c'est **la dernière version publiée**, pas le HEAD non releasé.
+
+== Suite
+
+* Release `0.0.17` (Central + Portal) si le pilote veut servir le HEAD
+  (catalogue MEMPHIS `0.0.145`) ; sinon `0.0.16` reste la référence publiée.
+* Cheroliv.com : D2 (re-génération des variantes gelées) + D3 (garde
+  `DiagramIntegrity`) — voir backlog cheroliv.

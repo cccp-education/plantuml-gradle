@@ -1,0 +1,9 @@
+= Archive des tâches complétées — Décembre 2026 (plantuml)
+
+== Session 258 — 2026-12-01 — audit d'état + CI réparée
+
+* Dernière release `0.0.16` (Central + Portal, tag `v0.0.16`, PLT-OUT inclus).
+* HEAD en avance (canal dual, wrapper 9.9.3, conventions 0.0.22, refactor
+  ConfigLoader) → release `0.0.17` en attente.
+* CI rouge (`ktlintMainSourceSetCheck`, 3 violations) corrigée (`d991fdc`).
+* Bakery consomme `0.0.16` / contrats `0.0.136` via catalogue `0.0.144`.
