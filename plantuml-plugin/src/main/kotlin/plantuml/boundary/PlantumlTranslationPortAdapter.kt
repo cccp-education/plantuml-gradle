@@ -211,8 +211,12 @@ class PlantumlTranslationPortAdapter(
                 // PLT-OUT-3 — a batch that left a label in the source language is
                 // not accepted: the per-label path below applies the residue gate
                 // and the bounded retry, so a false `TRANSLATED` is impossible.
+                // S-094 — the residue is measured on the **provider output**
+                // (`parts`, still carrying the shield placeholders), never on the
+                // restored text: a deliberately protected term (`HTTP_OK`, a
+                // product name) is source-language by design, not a residue.
                 val residue =
-                    restored.values.any {
+                    parts.any {
                         SourceLanguageResidue.detect(it, request.sourceLanguage, request.targetLanguage).detected
                     }
                 if (restored.size == translatable.size && !residue) return restored
@@ -246,9 +250,13 @@ class PlantumlTranslationPortAdapter(
             attempt++
             // A provider failure or a lost placeholder preserves the source right
             // away: only a source-language residue is worth one bounded retry.
+            // S-094 — the residue is measured on the **shielded provider output**,
+            // before restoring the protected terms: a protected term stays in its
+            // source form by design and is not a residue. Measuring the restored
+            // text made a shielded `AVANT` reject the whole label and keep French.
             val translated = translateLabel(shield.text, request.sourceLanguage, request.targetLanguage) ?: return null
+            if (SourceLanguageResidue.detect(translated, request.sourceLanguage, request.targetLanguage).detected) continue
             val restored = termShield.restore(translated, shield) ?: return null
-            if (SourceLanguageResidue.detect(restored, request.sourceLanguage, request.targetLanguage).detected) continue
             return restored
         }
         return null

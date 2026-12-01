@@ -38,7 +38,7 @@ class PlantumlTermShield(
         if (text.isBlank()) return ShieldedText(text, emptyList())
 
         val candidates = mutableListOf<Candidate>()
-        (registry.terms() + borrowedVocabulary + DOMAIN_TERMS).forEach { term ->
+        (registry.terms() + borrowedVocabulary + DOMAIN_TERMS + ACRONYMS).forEach { term ->
             candidates += occurrencesOf(text, term)
         }
         TERM_PATTERNS.forEach { pattern ->
@@ -268,6 +268,89 @@ class PlantumlTermShield(
                 "Kubernetes",
             )
 
+        /**
+         * Pure-alpha acronyms that must survive any translation. They are declared
+         * explicitly because [TERM_PATTERNS] no longer shields every all-caps word
+         * (a pure-alpha all-caps token may be source-language prose: `AVANT`).
+         */
+        val ACRONYMS: Set<String> =
+            setOf(
+                "API",
+                "APIs",
+                "URL",
+                "URI",
+                "HTTP",
+                "HTTPS",
+                "JSON",
+                "XML",
+                "HTML",
+                "CSS",
+                "SQL",
+                "CLI",
+                "GUI",
+                "IDE",
+                "CI",
+                "CD",
+                "SDK",
+                "CPU",
+                "GPU",
+                "RAM",
+                "SSD",
+                "USB",
+                "SSH",
+                "TLS",
+                "SSL",
+                "DNS",
+                "TCP",
+                "UDP",
+                "IP",
+                "PDF",
+                "SVG",
+                "PNG",
+                "JPEG",
+                "GIF",
+                "CSV",
+                "JVM",
+                "JRE",
+                "JDK",
+                "JAR",
+                "WAR",
+                "TTS",
+                "ASR",
+                "LLM",
+                "RAG",
+                "KG",
+                "DSL",
+                "TOC",
+                "TODO",
+                "FIXME",
+                "WIP",
+                "TDD",
+                "BDD",
+                "DDD",
+                "REST",
+                "CRUD",
+                "ORM",
+                "MVC",
+                "IoC",
+                "OOP",
+                "SPA",
+                "SSR",
+                "CSR",
+                "PWA",
+                "SaaS",
+                "PaaS",
+                "IaaS",
+                "VPS",
+                "AI",
+                "ML",
+                "NLP",
+                "OCR",
+                "ETL",
+                "YAML",
+                "TOML",
+            )
+
         private val TERM_PATTERNS =
             listOf(
                 // CHE-I18N-COMPLETION P1 — PlantUML's literal newline escape (`\n`)
@@ -298,8 +381,13 @@ class PlantumlTermShield(
                 Regex("""\b[A-Z]\w*<[^<>\n]+>"""),
                 // function/method calls (`getUser()`, `call(x)`)
                 Regex("""\b[A-Za-z_]\w*\([^()\n]*\)"""),
-                // SCREAMING_SNAKE constants
-                Regex("""\b[A-Z][A-Z0-9_]{2,}\b"""),
+                // SCREAMING_SNAKE constants — an underscore or a digit is required.
+                // A pure-alpha all-caps word is NOT a constant: it is prose in some
+                // source language (French `AVANT`/`APRÈS`), and shielding it made the
+                // residue gate reject the whole label and keep the French source
+                // (measured S-094: `AVANT - Problématique` never converged). The
+                // known pure-alpha acronyms are declared in [ACRONYMS] instead.
+                Regex("""\b(?=[A-Z0-9_]*[0-9_])[A-Z][A-Z0-9_]{2,}\b"""),
                 // snake_case identifiers
                 Regex("""\b[a-z]+(?:_[a-z0-9]+)+\b"""),
                 // camelCase identifiers

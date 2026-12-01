@@ -569,4 +569,38 @@ class PlantumlTranslationPortAdapterTest {
         assertTrue(outcome is PlantUmlTranslationOutcome.Preserved)
         assertEquals(5, calls.size, "one batch attempt then two bounded per-label paths")
     }
+
+    // ── S-094 — an all-caps prose word must be translated, not shielded ─────
+
+    @Test
+    fun `translates an all-caps French label instead of preserving it`() {
+        val adapter = port(mapOf("AVANT - Problématique" to "قبل - الإشكالية"))
+        val block = PlantUmlBlock("@startuml\npackage \"AVANT - Problématique\"\n@enduml")
+
+        val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "ar"))
+
+        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        assertTrue(raw.contains("قبل - الإشكالية"), raw)
+    }
+
+    @Test
+    fun `a deliberately shielded source word is not a residue`() {
+        val registry = NonTranslatableTermRegistry().apply { registerAll(listOf("avant")) }
+        val translator =
+            object : TranslationService {
+                override fun translate(request: TranslationRequest): TranslationResult =
+                    if (request.sourceText == "__PLT0__ - Problématique") {
+                        TranslationResult.Success("__PLT0__ - Problem")
+                    } else {
+                        TranslationResult.Failure("no entry")
+                    }
+            }
+        val adapter = PlantumlTranslationPortAdapter(translator, termShield = PlantumlTermShield(registry))
+        val block = PlantUmlBlock("@startuml\npackage \"avant - Problématique\"\n@enduml")
+
+        val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "en"))
+
+        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        assertTrue(raw.contains("avant - Problem"), raw)
+    }
 }

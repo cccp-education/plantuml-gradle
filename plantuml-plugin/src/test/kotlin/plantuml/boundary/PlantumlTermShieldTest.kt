@@ -141,6 +141,28 @@ class PlantumlTermShieldTest {
         assertEquals("Call __PLT0__ and __PLT1__", shielded.text)
     }
 
+    // ── S-094 — an all-caps prose word is not a constant ─────────────────────
+
+    @Test
+    fun `does not shield an all-caps French prose word`() {
+        assertTrue(shield.shield("AVANT").terms.isEmpty())
+        assertTrue(shield.shield("APRÈS").terms.isEmpty())
+        assertTrue(shield.shield("AVANT - Problématique").terms.isEmpty())
+    }
+
+    @Test
+    fun `still shields a screaming snake constant`() {
+        assertTrue(shield.shield("MAX_RETRIES").terms.contains("MAX_RETRIES"))
+        assertTrue(shield.shield("HTTP2").terms.contains("HTTP2"))
+    }
+
+    @Test
+    fun `still shields a declared pure-alpha acronym`() {
+        assertTrue(shield.shield("API").terms.contains("API"))
+        assertTrue(shield.shield("HTTPS").terms.contains("HTTPS"))
+        assertTrue(shield.shield("JSON").terms.contains("JSON"))
+    }
+
     // ── PLT-OUT-3 — a placeholder is never written ──────────────────────────
 
     @Test
