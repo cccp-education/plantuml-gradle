@@ -22,10 +22,11 @@ object ConfigLoader {
      * @param configFile The YAML configuration file
      * @return The loaded PlantumlConfig with resolved environment variables
      */
-    fun load(configFile: File): PlantumlConfig = MAPPER.readValue(
-        resolveEnvironmentVariables(configFile.readText()),
-        PlantumlConfig::class.java
-    )
+    fun load(configFile: File): PlantumlConfig =
+        MAPPER.readValue(
+            resolveEnvironmentVariables(configFile.readText()),
+            PlantumlConfig::class.java,
+        )
 
     /**
      * Resolves environment variables in YAML content.
@@ -44,6 +45,7 @@ object ConfigLoader {
         while (matcher.find()) {
             val varName = matcher.group(1)
             val envValue = System.getenv(varName)
+
             @Suppress("CanConvertToMultiDollarString")
             val replacement = envValue ?: "\${$varName}"
             matcher.appendReplacement(result, Regex.escapeReplacement(replacement))
