@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
 import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import java.io.File
-import java.util.regex.Pattern
+import java.util.regex.Pattern.compile
 
 /**
  * Loads and processes PlantUML plugin configuration from YAML files.
@@ -12,7 +12,8 @@ import java.util.regex.Pattern
  * Supports environment variable substitution using ${VAR_NAME} syntax.
  */
 object ConfigLoader {
-    private val ENV_VAR_PATTERN = Pattern.compile("\\$\\{([^}]+)\\}")
+    @Suppress("RegExpRedundantEscape")
+    private val ENV_VAR_PATTERN = compile("\\$\\{([^}]+)\\}")
     private val MAPPER: ObjectMapper = ObjectMapper(YAMLFactory()).registerKotlinModule()
 
     /**
@@ -21,11 +22,10 @@ object ConfigLoader {
      * @param configFile The YAML configuration file
      * @return The loaded PlantumlConfig with resolved environment variables
      */
-    fun load(configFile: File): PlantumlConfig {
-        val yamlContent = configFile.readText()
-        val resolvedYaml = resolveEnvironmentVariables(yamlContent)
-        return MAPPER.readValue(resolvedYaml, PlantumlConfig::class.java)
-    }
+    fun load(configFile: File): PlantumlConfig = MAPPER.readValue(
+        resolveEnvironmentVariables(configFile.readText()),
+        PlantumlConfig::class.java
+    )
 
     /**
      * Resolves environment variables in YAML content.
@@ -44,6 +44,7 @@ object ConfigLoader {
         while (matcher.find()) {
             val varName = matcher.group(1)
             val envValue = System.getenv(varName)
+            @Suppress("CanConvertToMultiDollarString")
             val replacement = envValue ?: "\${$varName}"
             matcher.appendReplacement(result, Regex.escapeReplacement(replacement))
         }
