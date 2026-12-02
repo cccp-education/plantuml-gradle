@@ -49,6 +49,17 @@ Gates locaux : `compileKotlin`, `compileTestKotlin`, `ktlintCheck` VERTS.
 **CI `Test` run `46754994144` VERTE** (Unit + Lint 3m33s, 9 shards BDD, functional,
 coverage). Commit `b839d1b`.
 
+== Second bug — ordre prose/quoté sur une ligne partagée
+
+Une ligne de séquence porte souvent **à la fois** des noms de formes quotés et
+un message non quoté :
+`"A\n(/opt)" -right-> "B\n(~/apps)" : **Non, merci**\nJe prends le home`.
+Le port traduisait d'abord les labels quotés (mutant la ligne), puis tentait
+`raw.replace(ligneOriginale, ligneTraduite)` — qui ne trouvait plus la ligne →
+le message restait français (mesuré `0103`). Correctif : traduire les labels
+**prose en premier** (bloc intact), puis les labels quotés. Test unitaire
+dédié. Commit `45f7b55`, **CI `Test` verte `46793323423`**.
+
 == Conséquence prouvée (cheroliv.com)
 
 Bloc `0081` re-traduit avec le plugin patché (`publishToMavenLocal` 0.0.16,
