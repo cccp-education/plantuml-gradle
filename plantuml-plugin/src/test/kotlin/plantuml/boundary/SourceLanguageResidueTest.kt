@@ -66,8 +66,13 @@ class SourceLanguageResidueTest {
     }
 
     @Test
-    fun `the English verb pour does not trigger the detector`() {
-        assertFalse(detected("Pour the water"))
+    fun `the pour function word is a strong French marker (site alignment)`() {
+        // S-094 — cheroliv.com's DiagramFrenchResidue already treats `pour` as a
+        // strong French word; the gate now aligns so a label left with a single
+        // `pour` is a residue and the bounded retry cleans it. The English verb is
+        // rare in a French-sourced diagram label; bias is to preserve, never a
+        // false TRANSLATED.
+        assertTrue(detected("Pour the water"))
     }
 
     @Test

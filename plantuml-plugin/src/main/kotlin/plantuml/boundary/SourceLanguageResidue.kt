@@ -87,6 +87,24 @@ object SourceLanguageResidue {
                     "valider",
                     "envoyer",
                     "recevoir",
+                    // S-094 — accentless French function words the cheroliv.com site
+                    // detector (DiagramFrenchResidue) already treats as **strong**.
+                    // The gate treated them as ratio stopwords (or, for `pour`,
+                    // ignored them as English-ambiguous), so a label left with a
+                    // single `pour`/`avec`/`sans` was accepted as translated while
+                    // the site refused to converge. Align the rigor: one occurrence
+                    // is a residue, the bounded retry lets the provider clean it.
+                    "pour",
+                    "avec",
+                    "dans",
+                    "sur",
+                    "sous",
+                    "sans",
+                    "selon",
+                    "lors",
+                    "pendant",
+                    "depuis",
+                    "avant",
                 ),
             stopWords =
                 setOf(
