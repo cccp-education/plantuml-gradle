@@ -1,5 +1,4 @@
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
-import org.gradle.plugin.compatibility.compatibility
 import java.time.Duration
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
@@ -753,17 +752,15 @@ gradlePlugin {
                 "ollama",
                 "kotlin-DSL",
             ).run(tags::set)
-
-            @Suppress("UnstableApiUsage")
-            compatibility {
-                features {
-                    configurationCache = true
-                    isolatedProjects = false
-                }
-            }
         }
     }
     testSourceSets(functionalTest)
+}
+
+// CNV-19.3 — the proven Configuration Cache support is declared through the
+// convention (single source), not a hand-rolled `compatibility { }` block.
+gradlePluginConventions {
+    configurationCache = true
 }
 
 publishingConventions {
