@@ -77,6 +77,41 @@ class PlantumlTranslationPortAdapter(
 
         var raw = block.raw
         var changed = false
+
+        // PLT-TERM-PROTECTION — translate the unquoted prose labels FIRST, on the
+        // pristine block. A sequence/relation line often carries **both** quoted
+        // shape names and an unquoted message
+        // (`"A\n(/opt)" -right-> "B\n(~/apps)" : **Non, merci**\nJe prends le home`).
+        // Replacing the quoted labels first mutates that line, so the later
+        // `raw.replace(originalLine, translatedLine)` silently missed the message
+        // (S-094: the French arrow label never converged). Prose first.
+        //
+        // S-244 — several labels may share ONE physical line (`:Actor: --> (Use
+        // case)` carries the actor and the use case). Grouping by line and
+        // rewriting the line once after every label is essential: replacing the
+        // original line after the first label would silently drop the others.
+        proseLabels.groupBy { it.line }.forEach { (line, lineLabels) ->
+            var translatedLine = line
+            var lineChanged = false
+            for (label in lineLabels) {
+                val resolved = translateProtected(label.text, request) ?: continue
+                if (resolved == label.text) continue
+                val escaped = PlantumlLabelIntegrity.escapeNewlines(resolved)
+                val replaced = translatedLine.replace(label.text, escaped)
+                if (replaced != translatedLine) {
+                    translatedLine = replaced
+                    lineChanged = true
+                }
+            }
+            if (lineChanged) {
+                val replaced = raw.replace(line, translatedLine)
+                if (replaced != raw) {
+                    raw = replaced
+                    changed = true
+                }
+            }
+        }
+
         for (label in labels) {
             val resolved = translations[label] ?: continue
             // PLT-OUT-2 — a blank translation is a provider failure, never an
@@ -124,37 +159,6 @@ class PlantumlTranslationPortAdapter(
             if (replaced != raw) {
                 raw = replaced
                 changed = true
-            }
-        }
-
-        // PLT-TERM-PROTECTION — translate the unquoted prose labels the N0 label
-        // surface misses (sequence messages, activities, state descriptions, use
-        // cases, mindmap nodes). Code and business tokens are shielded; a lost
-        // placeholder preserves the source.
-        //
-        // S-244 — several labels may share ONE physical line (`:Actor: --> (Use
-        // case)` carries the actor and the use case). Grouping by line and
-        // rewriting the line once after every label is essential: replacing the
-        // original line after the first label would silently drop the others.
-        proseLabels.groupBy { it.line }.forEach { (line, labels) ->
-            var translatedLine = line
-            var lineChanged = false
-            for (label in labels) {
-                val resolved = translateProtected(label.text, request) ?: continue
-                if (resolved == label.text) continue
-                val escaped = PlantumlLabelIntegrity.escapeNewlines(resolved)
-                val replaced = translatedLine.replace(label.text, escaped)
-                if (replaced != translatedLine) {
-                    translatedLine = replaced
-                    lineChanged = true
-                }
-            }
-            if (lineChanged) {
-                val replaced = raw.replace(line, translatedLine)
-                if (replaced != raw) {
-                    raw = replaced
-                    changed = true
-                }
             }
         }
 

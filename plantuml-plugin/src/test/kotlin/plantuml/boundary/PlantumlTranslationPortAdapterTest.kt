@@ -570,6 +570,33 @@ class PlantumlTranslationPortAdapterTest {
         assertEquals(5, calls.size, "one batch attempt then two bounded per-label paths")
     }
 
+    // ── S-094 — prose before quoted labels on a shared line ─────────────────
+
+    @Test
+    fun `translates an unquoted message on a line carrying quoted shape names`() {
+        val translator =
+            object : TranslationService {
+                override fun translate(request: TranslationRequest): TranslationResult =
+                    TranslationResult.Success(
+                        request.sourceText
+                            .replace("Installation", "Setup")
+                            .replace("Non, merci", "No thanks"),
+                    )
+            }
+        val block =
+            PlantUmlBlock(
+                "@startuml\n\"Installation\" -right-> \"Home\" : **Non, merci**\\nJe prends le home\n@enduml",
+            )
+
+        val outcome =
+            PlantumlTranslationPortAdapter(translator)
+                .translate(PlantUmlTranslationRequest(block, "fr", "en"))
+
+        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        assertTrue(raw.contains("\"Setup\""), "the quoted shape name must be translated: $raw")
+        assertTrue(raw.contains("No thanks"), "the message on the same line must be translated: $raw")
+    }
+
     // ── S-094 — an all-caps prose word must be translated, not shielded ─────
 
     @Test
