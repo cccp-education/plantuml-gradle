@@ -24,3 +24,7 @@
 * Publication canal dual Central + Portal ; `-Pchannel=central` ; ne jamais
   republier une version.
 * Zéro secret ; English only code/tests/features.
+
+== Session 260 — Adoption convention (clôture)
+
+Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `plantuml-gradle/plantuml-plugin/.agents/sessions/260-conventions-adoption.adoc`.

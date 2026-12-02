@@ -7,3 +7,8 @@
   ConfigLoader) → release `0.0.17` en attente.
 * CI rouge (`ktlintMainSourceSetCheck`, 3 violations) corrigée (`d991fdc`).
 * Bakery consomme `0.0.16` / contrats `0.0.136` via catalogue `0.0.144`.
+
+== Session 260 — 2026-12-01 — Adoption convention CNV-19
+
+* Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
+* `help` + ktlint VERTS ; CI poussée. Rapport `plantuml-gradle/plantuml-plugin/.agents/sessions/260-conventions-adoption.adoc`.
