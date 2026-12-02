@@ -765,17 +765,11 @@ gradlePluginConventions {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = gradlePlugin.plugins.getByName("plantuml").displayName
+    pomDescription = gradlePlugin.plugins.getByName("plantuml").description
 }
 
 publishing {
-    publications {
-        withType<MavenPublication> {
-            pom {
-                name.set(gradlePlugin.plugins.getByName("plantuml").displayName)
-                description.set(gradlePlugin.plugins.getByName("plantuml").description)
-            }
-        }
-    }
     repositories {
         mavenCentral()
     }
