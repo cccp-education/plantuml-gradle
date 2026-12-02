@@ -242,10 +242,6 @@ val functionalTestTask =
                 excludeTags("fine-tune")
             }
         }
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-        }
         failOnNoDiscoveredTests = false
 
         // Timeout for functional tests - WireMock mocks prevent real network calls
@@ -366,11 +362,6 @@ val cucumberTest =
         // Memory leak prevention: limit heap size
         maxHeapSize = "1g"
 
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-            exceptionFormat = FULL
-        }
         outputs.upToDateWhen { false }
         // The aggregate runs only the historical runner; the CI shard runners
         // are separate tasks (otherwise every shard would run in the aggregate).
@@ -528,10 +519,6 @@ fun registerFunctionalShard(
         classpath =
             configurations[functionalTest.runtimeClasspathConfigurationName] +
             functionalTest.output
-        testLogging {
-            events("passed", "skipped", "failed")
-            showStandardStreams = true
-        }
         failOnNoDiscoveredTests = false
         maxParallelForks = 1
         filter(configureFilter)
