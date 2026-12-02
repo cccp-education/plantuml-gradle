@@ -59,6 +59,30 @@ class PlantumlProseLabelExtractorTest {
     }
 
     @Test
+    fun `extracts a transition message from the initial pseudo-state`() {
+        val source = "@startuml\n[*] --> Draft : Création initiale\n@enduml"
+
+        assertEquals(listOf("Création initiale"), PlantumlProseLabelExtractor.texts(source))
+    }
+
+    @Test
+    fun `extracts legend table prose cells and skips markup and colour cells`() {
+        val source =
+            "@startuml\n" +
+                "legend right\n" +
+                "  |= Couleur |= Modèle |\n" +
+                "  | <#FF5252> | Kimi K2.6 |\n" +
+                "  | EXTRACTED | <b>--></b> | Relation visible dans le code |\n" +
+                "endlegend\n" +
+                "@enduml"
+
+        assertEquals(
+            listOf("Couleur", "Modèle", "Kimi K2.6", "EXTRACTED", "Relation visible dans le code"),
+            PlantumlProseLabelExtractor.texts(source),
+        )
+    }
+
+    @Test
     fun `extracts every prose form in document order`() {
         val source =
             "@startuml\n" +

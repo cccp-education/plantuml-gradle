@@ -630,4 +630,47 @@ class PlantumlTranslationPortAdapterTest {
         val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
         assertTrue(raw.contains("avant - Problem"), raw)
     }
+
+    // ── S-095 — transitions from `[*]` and legend cells (site detector surfaces) ──
+
+    @Test
+    fun `translates a transition from the initial pseudo-state`() {
+        val adapter = port(mapOf("Création initiale" to "Initial creation"))
+        val block = PlantUmlBlock("@startuml\n[*] --> Draft : Création initiale\n@enduml")
+
+        val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "en"))
+
+        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        assertTrue(raw.contains("[*] --> Draft : Initial creation"), raw)
+    }
+
+    @Test
+    fun `translates legend prose cells and preserves colour and markup`() {
+        val adapter =
+            port(
+                mapOf(
+                    "Couleur" to "Colour",
+                    "Modèle" to "Model",
+                    "Relation visible dans le code" to "Relation visible in the code",
+                ),
+            )
+        val block =
+            PlantUmlBlock(
+                "@startuml\n" +
+                    "legend right\n" +
+                    "  |= Couleur |= Modèle |\n" +
+                    "  | <#FF5252> | Kimi K2.6 |\n" +
+                    "  | EXTRACTED | <b>--></b> | Relation visible dans le code |\n" +
+                    "endlegend\n" +
+                    "@enduml",
+            )
+
+        val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "en"))
+
+        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        assertTrue(raw.contains("|= Colour |= Model |"), raw)
+        assertTrue(raw.contains("<#FF5252>"), "colour cell must be preserved: $raw")
+        assertTrue(raw.contains("<b>--></b>"), "markup cell must be preserved: $raw")
+        assertTrue(raw.contains("Relation visible in the code"), raw)
+    }
 }

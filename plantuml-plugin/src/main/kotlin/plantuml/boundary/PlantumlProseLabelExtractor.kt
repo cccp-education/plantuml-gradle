@@ -20,20 +20,33 @@ data class PlantumlProseLabel(
  * Supported forms:
  *
  *  - sequence message: `A -> B : Lance le terminal`
+ *  - initial/final pseudo-state transition: `[*] --> Draft : Création initiale`
  *  - activity label:   `:Créer le fichier;`
  *  - state description: `state Ready : Prêt`
  *  - use case:         `:Utilisateur: --> (Rédiger documentation)`
  *  - mindmap node:     `* Syntaxe`
+ *  - legend table cell: `| Relation visible dans le code |` (the prose cells only)
  *
  * Deliberately conservative: quoted labels, directives (`title`…), notes and
- * `legend … endlegend` blocks are not returned (they have their own owner). A
- * code-only message is returned too; the term shield decides it has no prose
- * and skips the provider call. Pure: no I/O, no LLM, no rendering.
+ * non-tabular `legend … endlegend` content are not returned (they have their own
+ * owner). A code-only message is returned too; the term shield decides it has no
+ * prose and skips the provider call. Pure: no I/O, no LLM, no rendering.
  */
 object PlantumlProseLabelExtractor {
     /** `prefix -> suffix : message` (prefix without a colon, so notes are excluded). */
     private val SEQUENCE_MESSAGE =
         Regex("""^\s*(?<prefix>[^:]*?(?:->|<-|--|\.\.|==)[^:]*?)\s*:\s*(?<text>.+?)\s*$""")
+
+    /**
+     * The initial/final pseudo-state prefix `[*]` is a valid sequence endpoint,
+     * but the conservative [SKIP_PREFIX] (which guards bracket shape declarations)
+     * would drop the whole line. A `[*] --> X : label` line is unambiguously a
+     * transition message, so it is exempted from the skip.
+     */
+    private val INITIAL_STATE_LINE = Regex("""^\s*\[\*\]""")
+
+    /** An HTML/markup tag inside a legend cell (`<b>`, `</b>`, `<#FF5252>`…). */
+    private val HTML_TAG = Regex("""<[^>]*>""")
 
     /** `:activity label;` — one physical line, `\n` escapes allowed inside. */
     private val ACTIVITY_LABEL = Regex("""^\s*:(?<text>.*);\s*$""")
@@ -94,7 +107,13 @@ object PlantumlProseLabelExtractor {
                 continue
             }
             if (inLegend) {
-                if (trimmed.startsWith("endlegend")) inLegend = false
+                if (trimmed.startsWith("endlegend")) {
+                    inLegend = false
+                    continue
+                }
+                if ('|' in line) {
+                    legendCells(line).forEach { found += PlantumlProseLabel(line, it) }
+                }
                 continue
             }
 
@@ -119,7 +138,7 @@ object PlantumlProseLabelExtractor {
                 continue
             }
 
-            if (SKIP_PREFIX.containsMatchIn(trimmed)) continue
+            if (SKIP_PREFIX.containsMatchIn(trimmed) && !INITIAL_STATE_LINE.containsMatchIn(trimmed)) continue
 
             val sequence = SEQUENCE_MESSAGE.find(line)
             if (sequence != null) {
@@ -154,6 +173,22 @@ object PlantumlProseLabelExtractor {
             }
         }
     }
+
+    /**
+     * The prose cells of a `legend … endlegend` table row.
+     *
+     * The site detector (`DiagramFrenchResidue`) measures the legend cells, so the
+     * port must translate the same surface. Markup-only cells (`<b>--></b>`) and
+     * colour cells (`<#FF5252>`) are dropped: they are not prose. A header cell
+     * (`|= Couleur |`) keeps its text, the `=` marker is restored by the caller's
+     * line replacement.
+     */
+    private fun legendCells(line: String): List<String> =
+        line
+            .split('|')
+            .map { it.trim().trimStart('=').trim() }
+            .map { HTML_TAG.replace(it, "").trim() }
+            .filter { it.isNotEmpty() && it.any { character -> character.isLetter() } }
 
     /** The prose texts of [source], distinct and in document order. */
     fun texts(source: String): List<String> = occurrences(source).map { it.text }.distinct()
