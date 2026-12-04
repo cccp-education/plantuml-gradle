@@ -82,6 +82,45 @@ class SourceLanguageResidueTest {
     }
 
     @Test
+    fun `a Vietnamese translation sharing French diacritics is not a residue`() {
+        // PLT-OUT-5 — `ô`/`é` are native Vietnamese characters; flagging them
+        // rejected every correct translation and preserved the French block
+        // (measured on cheroliv.com vi/0122 block 92).
+        assertFalse(
+            detected(
+                "Tỷ lệ chi phí/hiệu quả — đội xe của tôi so với thị trường (tháng 5 năm 2026)",
+                target = "vi",
+            ),
+        )
+    }
+
+    @Test
+    fun `Spanish, Italian, Portuguese and German translations are not residues`() {
+        assertFalse(detected("Configuración del sistema", target = "es"))
+        assertFalse(detected("Configurazione del sistema", target = "it"))
+        assertFalse(detected("Configuração do sistema", target = "pt"))
+        assertFalse(detected("Datei löschen", target = "de"))
+    }
+
+    @Test
+    fun `a French-only diacritic remains evidence for a Vietnamese target`() {
+        // `ç` is not a Vietnamese character: a French word kept in a Vietnamese
+        // translation is still a residue.
+        assertTrue(detected("Reçu", target = "vi"))
+    }
+
+    @Test
+    fun `a French verb stays a residue for a Vietnamese target`() {
+        assertTrue(detected("Créer", target = "vi"))
+        assertTrue(detected("Le fichier est prêt", target = "vi"))
+    }
+
+    @Test
+    fun `an English target still flags a French diacritic`() {
+        assertTrue(detected("Rédiger", target = "en"))
+    }
+
+    @Test
     fun `a source language without a profile is never flagged`() {
         assertFalse(detected("Créer le fichier", source = "en", target = "fr"))
         assertFalse(detected("Créer le fichier", source = "es", target = "en"))

@@ -47,6 +47,22 @@ class PlantumlTermShieldTest {
     }
 
     @Test
+    fun `does not protect a French compound split by a slash`() {
+        // PLT-OUT-5 — `coût/efficacité` is prose, not a path. The old greedy path
+        // match protected `/efficacit` and left the accent behind, so the provider
+        // translated a broken word and the block never converged.
+        val shielded = shield.shield("Rapport coût/efficacité")
+
+        assertEquals(emptyList(), shielded.terms)
+        assertEquals("Rapport coût/efficacité", shielded.text)
+    }
+
+    @Test
+    fun `still protects a real path segment`() {
+        assertTrue(shield.shield("Voir src/main/kotlin").terms.contains("/main/kotlin"))
+    }
+
+    @Test
     fun `protects the literal newline escape so the whole label is translated`() {
         val shielded = shield.shield("Key SSH + query\\n(modèles :cloud)")
 

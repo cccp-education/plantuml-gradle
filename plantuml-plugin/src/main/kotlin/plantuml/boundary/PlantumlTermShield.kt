@@ -363,8 +363,11 @@ class PlantumlTermShield(
                 // whole backticked code span
                 Regex("""`[^`\n]+`"""),
                 Regex("""https?://\S+"""),
-                // relative/absolute paths
-                Regex("""(?:\.{1,2}/|/)[\w./-]+"""),
+                // relative/absolute paths. The trailing lookahead refuses a match
+                // that stops in the middle of a word: `coût/efficacité` is French
+                // prose, not a path — the old greedy match protected `/efficacit`
+                // and split the word, corrupting the translation (PLT-OUT-5).
+                Regex("""(?:\.{1,2}/|/)[\w./-]+(?![\p{L}\p{N}])"""),
                 // file names (the extension makes it a code token)
                 Regex(
                     """\b[\w.-]+\.(?:adoc|md|json|ya?ml|toml|gradle|kts|kt|java|xml|properties|""" +

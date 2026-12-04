@@ -47,6 +47,20 @@ class PlantumlTranslationPortAdapterTest {
     }
 
     @Test
+    fun `a Vietnamese translation with a shared diacritic is accepted`() {
+        // PLT-OUT-5 — the residue gate used to see the Vietnamese `ô` as a French
+        // character and preserved the source; the port must accept the real
+        // translation (cheroliv.com vi/0122 block 92).
+        val source = "Rapport coût/efficacité — ma flotte vs le marché (mai 2026)"
+        val vietnamese = "Tỷ lệ chi phí/hiệu quả — đội xe của tôi so với thị trường (tháng 5 năm 2026)"
+        val adapter = port(mapOf(source to vietnamese))
+        val block = PlantUmlBlock("@startuml\ntitle $source\n@enduml")
+        val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "vi"))
+        assertTrue(outcome is PlantUmlTranslationOutcome.Translated, "the Vietnamese translation must not be treated as a French residue")
+        assertTrue((outcome as PlantUmlTranslationOutcome.Translated).block.raw.contains("title $vietnamese"))
+    }
+
+    @Test
     fun `translates a single-line note even when the block has no label`() {
         val adapter = port(mapOf("Bonjour" to "Hello"))
         val block = PlantUmlBlock("@startuml\nA -> B\nnote right of B : Bonjour\n@enduml")

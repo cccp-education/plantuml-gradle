@@ -87,6 +87,29 @@ object SourceLanguageResidue {
                     "valider",
                     "envoyer",
                     "recevoir",
+                    // PLT-OUT-5 — French verbs whose diacritics are also native to
+                    // several Latin-script targets (vi/es/it/pt/de): the word is
+                    // the signal, never the diacritic alone.
+                    "créer",
+                    "cree",
+                    "traduire",
+                    "lancer",
+                    "gérer",
+                    "configurer",
+                    "démarrer",
+                    "arrêter",
+                    "ajouter",
+                    "modifier",
+                    "sélectionner",
+                    "exécuter",
+                    "installer",
+                    "télécharger",
+                    "charger",
+                    "sauvegarder",
+                    "initialiser",
+                    "générer",
+                    "vérifier",
+                    "corriger",
                     // S-094 — accentless French function words the cheroliv.com site
                     // detector (DiagramFrenchResidue) already treats as **strong**.
                     // The gate treated them as ratio stopwords (or, for `pour`,
@@ -183,6 +206,38 @@ object SourceLanguageResidue {
     /** Marker profiles indexed by a normalized language code. */
     private val PROFILES: Map<String, LanguageProfile> = mapOf("fr" to FRENCH)
 
+    /**
+     * Diacritics a target language legitimately uses. A French diacritic that the
+     * target itself uses is **not** evidence of a French residue (a Vietnamese
+     * `ô`/`é`, a Spanish `é`, a German `ü`…). Without this map, a correct
+     * translation was rejected whenever it contained a shared diacritic and the
+     * source block was preserved (measured on cheroliv.com `vi/0122` : the
+     * translation of the title contains `ô`, flagged `diacritic:ô`).
+     *
+     * Languages outside the map (CJK, Arabic, Indic, Cyrillic…) do not use Latin
+     * diacritics, so every French diacritic remains evidence for them.
+     */
+    private val TARGET_NATIVE_DIACRITICS: Map<String, Set<Char>> =
+        mapOf(
+            "en" to emptySet(),
+            "id" to emptySet(),
+            "es" to native("áéíóúñü"),
+            "pt" to native("áâãàçéêíóôõúü"),
+            "it" to native("àèéìíîòóùú"),
+            "de" to native("äöüß"),
+            "nl" to native("áàäéèëíïóöúü"),
+            "tr" to native("âçğıîöşüû"),
+            "vi" to
+                native(
+                    "àáảãạăằắẳẵặâầấẩẫậđ" +
+                        "èéẻẽẹêềếểễệìíỉĩị" +
+                        "òóỏõọôồốổỗộơờớởỡợ" +
+                        "ùúủũụưừứửữựỳýỷỹỵ",
+                ),
+        )
+
+    private fun native(chars: String): Set<Char> = chars.toSet()
+
     private val PLACEHOLDER = Regex("""__PLT\d+__""")
     private val TOKEN = Regex("""[\p{L}\p{M}]+""")
 
@@ -207,7 +262,7 @@ object SourceLanguageResidue {
         if (clean.isBlank()) return LanguageResidue.NONE
         val tokens = TOKEN.findAll(clean).map { it.value.lowercase() }.toList()
         if (tokens.isEmpty()) {
-            val diacritics = diacriticEvidence(clean, profile)
+            val diacritics = diacriticEvidence(clean, profile, target)
             return LanguageResidue(diacritics.isNotEmpty(), diacritics)
         }
 
@@ -221,7 +276,7 @@ object SourceLanguageResidue {
         if (matches.toDouble() / tokens.size >= profile.ratioThreshold) {
             evidence += "ratio:$matches/${tokens.size}"
         }
-        evidence += diacriticEvidence(clean, profile)
+        evidence += diacriticEvidence(clean, profile, target)
         val distinct = evidence.distinct()
         return LanguageResidue(distinct.isNotEmpty(), distinct)
     }
@@ -229,11 +284,15 @@ object SourceLanguageResidue {
     private fun diacriticEvidence(
         text: String,
         profile: LanguageProfile,
-    ): List<String> =
-        text
-            .filter { it.lowercaseChar() in profile.diacritics }
-            .map { "diacritic:${it.lowercaseChar()}" }
+        target: String,
+    ): List<String> {
+        val native = TARGET_NATIVE_DIACRITICS[target].orEmpty()
+        return text
+            .map { it.lowercaseChar() }
+            .filter { it in profile.diacritics && it !in native }
+            .map { "diacritic:$it" }
             .distinct()
+    }
 
     private fun normalize(language: String): String {
         val trimmed = language.trim().lowercase()
