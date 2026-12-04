@@ -253,10 +253,18 @@ class PlantumlTranslationPortAdapter(
     private fun translateProtected(
         text: String,
         request: PlantUmlTranslationRequest,
+        depth: Int = 0,
     ): String? {
         if (text.isBlank()) return null
         val shield = termShield.shield(text)
         if (shield.isFullyShielded) return text
+        // A French parenthetical can hide inside an otherwise translated label
+        // (`Tiền cảnh (occupe le terminal)`): the whole-text ratio is too low to
+        // flag it, so force the segment split.
+        val parentheticalResidue =
+            PARENTHETICAL.findAll(text).any {
+                SourceLanguageResidue.detect(it.value, request.sourceLanguage, request.targetLanguage).detected
+            }
         var attempt = 0
         while (attempt < maxTranslationAttempts) {
             attempt++
@@ -268,10 +276,64 @@ class PlantumlTranslationPortAdapter(
             // text made a shielded `AVANT` reject the whole label and keep French.
             val translated = translateLabel(shield.text, request.sourceLanguage, request.targetLanguage) ?: return null
             if (SourceLanguageResidue.detect(translated, request.sourceLanguage, request.targetLanguage).detected) continue
+            if (parentheticalResidue) continue
             val restored = termShield.restore(translated, shield) ?: return null
             return restored
         }
-        return null
+        // A mixed surface (a label with `\n`, a multi-line note, a French
+        // parenthetical) is often left partially French by the provider. Split the
+        // surface and translate the segments: the provider succeeds on shorter
+        // prose (measured on `0104`/`0123`), and the residue gate still applies.
+        if (depth >= MAX_SPLIT_DEPTH) return null
+        return translateSplit(text, request, depth)
+    }
+
+    private fun translateSplit(
+        text: String,
+        request: PlantUmlTranslationRequest,
+        depth: Int,
+    ): String? {
+        splitLines(text)?.let { (parts, separator) ->
+            val translated =
+                parts.joinToString(separator) { part ->
+                    if (part.isBlank()) part else translateProtected(part, request, depth + 1) ?: part
+                }
+            if (!SourceLanguageResidue.detect(translated, request.sourceLanguage, request.targetLanguage).detected) {
+                return translated
+            }
+        }
+        val parenthetical = PARENTHETICAL.findAll(text).toList()
+        if (parenthetical.isEmpty()) return null
+        var result = text
+        var changed = false
+        for (match in parenthetical) {
+            val surface = match.value
+            // Translate the **inner** text, not the parenthesised surface: the
+            // surface itself would re-trigger the parenthetical path (recursion)
+            // and never reach the provider.
+            val inner = surface.removeSurrounding("(", ")")
+            val translated = translateProtected(inner, request, depth + 1) ?: return null
+            if (translated != inner) {
+                result = result.replace(surface, "($translated)")
+                changed = true
+            }
+        }
+        if (!changed) return null
+        return result.takeIf {
+            !SourceLanguageResidue.detect(it, request.sourceLanguage, request.targetLanguage).detected
+        }
+    }
+
+    /** Splits a mixed surface on a real newline or the PlantUML escape `\n`. */
+    private fun splitLines(text: String): Pair<List<String>, String>? {
+        val separator =
+            when {
+                '\n' in text -> "\n"
+                "\\n" in text -> "\\n"
+                else -> return null
+            }
+        val parts = text.split(separator)
+        return if (parts.size > 1) parts to separator else null
     }
 
     private fun translateLabel(
@@ -293,5 +355,11 @@ class PlantumlTranslationPortAdapter(
          */
         val DIRECTIVE_LINE_PATTERN =
             Regex("""(?m)^(\s*(?:title|header|footer|caption))\s+(.+?)\s*$""")
+
+        /** A parenthetical surface inside a label/note (`(occupe le terminal)`). */
+        val PARENTHETICAL = Regex("""\([^)\n]*\)""")
+
+        /** Bounded recursive split: a segment that still fails yields `Preserved`. */
+        const val MAX_SPLIT_DEPTH = 2
     }
 }

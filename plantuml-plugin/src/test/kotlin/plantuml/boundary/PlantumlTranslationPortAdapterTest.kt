@@ -21,6 +21,22 @@ class PlantumlTranslationPortAdapterTest {
 
     private fun port(map: Map<String, String>) = PlantumlTranslationPortAdapter(translator(map))
 
+    private fun portWith(fn: (String) -> TranslationResult) =
+        PlantumlTranslationPortAdapter(
+            object : TranslationService {
+                override fun translate(request: TranslationRequest): TranslationResult = fn(request.sourceText)
+            },
+        )
+
+    /** A deterministic "translation" that removes French markers, placeholders intact. */
+    private fun stripFrench(text: String): String =
+        text
+            .replace("Aucun", "X")
+            .replace("problème", "X")
+            .replace("occupe", "X")
+            .replace("le ", "X ")
+            .replace("la ", "X ")
+
     @Test
     fun `preserves a block with only semantic identity`() {
         val adapter = port(emptyMap())
@@ -700,5 +716,38 @@ class PlantumlTranslationPortAdapterTest {
         val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "en"))
 
         assertTrue(outcome is PlantUmlTranslationOutcome.Preserved, "an unbalanced translation must never be written")
+    }
+
+    @Test
+    fun `a single-line note left partially French is split and translated`() {
+        val whole = "Aucun problème ici.\\nTags communs"
+        val adapter =
+            portWith { text ->
+                if (text.contains("\\n")) TranslationResult.Success(text) else TranslationResult.Success(stripFrench(text))
+            }
+        val block = PlantUmlBlock("@startuml\nA -> B : x\nnote right of B : $whole\n@enduml")
+
+        val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "ar"))
+
+        assertTrue(outcome is PlantUmlTranslationOutcome.Translated, "outcome=$outcome")
+        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        assertTrue(raw.contains("X X ici."), raw)
+        assertTrue(!raw.contains("Aucun"), raw)
+    }
+
+    @Test
+    fun `a French parenthetical is translated separately`() {
+        val whole = "Tiền cảnh (occupe le terminal)"
+        val adapter =
+            portWith { text ->
+                if (text.length > 25) TranslationResult.Success(text) else TranslationResult.Success(stripFrench(text))
+            }
+        val block = PlantUmlBlock("@startuml\nclass \"$whole\"\n@enduml")
+
+        val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "ar"))
+
+        assertTrue(outcome is PlantUmlTranslationOutcome.Translated, "outcome=$outcome")
+        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        assertTrue(!raw.contains("occupe"), raw)
     }
 }
