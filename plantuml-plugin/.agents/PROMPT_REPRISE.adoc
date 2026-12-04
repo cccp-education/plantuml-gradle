@@ -28,3 +28,11 @@
 == Session 260 — Adoption convention (clôture)
 
 Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `plantuml-gradle/plantuml-plugin/.agents/sessions/260-conventions-adoption.adoc`.
+
+== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
+
+Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
+« Local = Build, Tests = CI » est **temporairement suspendue pour plantuml** :
+les tests peuvent être exécutés en local (`./gradlew test`, `functionalTest`,
+`cucumberTest`, `check`). Consigner les résultats locaux dans le rapport de
+session et re-passer la CI dès que le quota est rétabli.
