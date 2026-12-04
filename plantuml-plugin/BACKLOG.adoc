@@ -1,6 +1,15 @@
 = BACKLOG — PlantUML Gradle Plugin (HTOWN)
 :toc:
 :last_update: 2026-11-13 (Session 253 — **CNV-17 : JitPack canal unique** : contrats N0 + plateforme BOM en coordonnées JitPack `0.0.136`, garde alignée, CI `43473410522` verte ; réserve `0.0.16` ≠ Central → release `0.0.17` depuis HEAD en US-3c. Historique : S-252 MEM-WARN-ZERO US-4 ✅, S-250 release 0.0.17 préparée/bloquée quota Sonatype.
+== ✅ S-261 — PLT-OUT-5 : résidu ciblé par langue + shield chemin (2026-12-04)
+
+* `SourceLanguageResidue.TARGET_NATIVE_DIACRITICS` (vi/es/pt/it/de/nl/tr) :
+  un diacritique natif de la langue cible n’est plus un résidu français.
+* `PlantumlTermShield` : fin de mot obligatoire pour un chemin
+  (`coût/efficacité` non masqué, `src/main/kotlin` protégé).
+* Release `plantuml-plugin 0.0.20` (Central `6c45f172` + Portal), catalogue
+  `0.0.161` ; CI `47272251577` verte. Rapport `.agents/sessions/261-plt-out-5-target-aware-residue.adoc`.
+
 _Historique 250_ : 2026-11-09 — Session 250 (**release 0.0.17 préparée, BLOQUÉE quota Sonatype** : DAG MEMPHIS `0.0.129` prêt (CI `42541458784` ✅), publication Central refusée « monthly release count limit … resets 2026-12-01 », revert `b1c9910` ; gouvernance corrigée (PLT-DIAGRAM-OWNERSHIP 6/8, PL-3 lint résolu). Historique : S-249 PLT-OUT-4 ✅, S-248 PLT-OUT-3 ✅, S-247 PLT-OUT-2 ✅, S-246 PLT-OUT-1 ✅.)
 
 '''

@@ -1,0 +1,37 @@
+= Session 261 — PLT-OUT-5 : résidu ciblé par langue + shield chemin
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: PLT-I18N-OUTPUT (extension)
+
+== Contexte
+
+Convergence C6 de cheroliv.com : la traduction vietnamienne correcte
+`Tỷ lệ chi phí/hiệu quả — …` était rejetée par `SourceLanguageResidue` à cause
+de `diacritic:ô`, et `PlantumlTermShield` coupait `coût/efficacité` en protégeant
+`/efficacit` (le fournisseur recevait un mot cassé).
+
+== Livré
+
+* `SourceLanguageResidue` : `TARGET_NATIVE_DIACRITICS` (vi/es/pt/it/de/nl/tr) —
+  un diacritique natif de la **langue cible** n'est plus un indice de résidu
+  français ; `ç` reste un indice pour `vi`, `Créer` reste un mot fort.
+  Ajout des verbes français fréquents (`créer`, `traduire`, `lancer`…).
+* `PlantumlTermShield` : le motif chemin refuse une fin au milieu d'un mot
+  (`(?![\p{L}\p{N}])`) ; `coût/efficacité` n'est plus masqué, `src/main/kotlin`
+  reste protégé.
+* Tests : `SourceLanguageResidueTest` +5, `PlantumlTermShieldTest` +2,
+  `PlantumlTranslationPortAdapterTest` +1 (traduction vi avec `ô` acceptée).
+* **Release `plantuml-plugin 0.0.20`** (Central bundle `6c45f172`, Portal) ;
+  catalogue/BOM MEMPHIS `0.0.161`.
+
+== Preuves
+
+* CI `47272251577` VERTE (re-run après propagation du catalogue).
+* Port dogfood : `PlantumlTranslationPortAdapter` traduit le titre
+  `Rapport coût/efficacité …` en vietnamien (plus de `Preserved`).
+* Convergence cheroliv : `vi` 8→1 `PENDING` (`vi/0122` soldé), `ar` 1→0.
+
+== Suivant
+
+* C6 « diagrammes cassés » (syntaxe) et autres langues.

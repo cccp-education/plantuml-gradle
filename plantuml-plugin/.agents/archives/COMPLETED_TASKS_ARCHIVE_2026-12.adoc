@@ -1,5 +1,16 @@
 = Archive des tâches complétées — Décembre 2026 (plantuml)
 
+== Session 261 — 2026-12-04 — PLT-OUT-5 : résidu ciblé + shield chemin
+
+=== Fait
+* Diacritiques natifs par langue cible ; verbes français en mots forts.
+* Chemin protégé seulement si la fin de mot est nette.
+* Release `0.0.20` (Central `6c45f172` + Portal), catalogue `0.0.161` ;
+  convergence cheroliv `vi` 8→1, `ar` 1→0.
+
+=== Prochaine session
+* C6 diagrammes cassés (syntaxe).
+
 == Session 258 — 2026-12-01 — audit d'état + CI réparée
 
 * Dernière release `0.0.16` (Central + Portal, tag `v0.0.16`, PLT-OUT inclus).
