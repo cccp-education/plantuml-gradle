@@ -171,6 +171,14 @@ class PlantumlTranslationPortAdapter(
                 // such a block is preserved as defense in depth.
                 PlantumlTermShield.introducesPlaceholder(raw, block.raw) ->
                     PlantUmlTranslationOutcome.Preserved("placeholder leak — source block preserved")
+                // PLT-QUOTE-GUARD — a provider can DROP the closing quote of a
+                // label (`"83px`). PlantUML then fails and the block degrades to
+                // a literal listing. Never write an unbalanced block: preserve
+                // the source (a deterministic quote closer handles a finite
+                // historical corpus without a metered retry).
+                PlantumlLabelIntegrity.hasUnbalancedQuotes(raw) &&
+                    !PlantumlLabelIntegrity.hasUnbalancedQuotes(block.raw) ->
+                    PlantUmlTranslationOutcome.Preserved("unbalanced quote — source block preserved")
                 // US-3 — round-trip gate (D5): a translated block that no longer
                 // parses must NOT be published. The source block is preserved.
                 validator != null && validator.validate(translated.raw) is SyntaxValidationResult.Invalid ->

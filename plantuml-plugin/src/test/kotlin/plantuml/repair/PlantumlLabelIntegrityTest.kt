@@ -70,4 +70,19 @@ class PlantumlLabelIntegrityTest {
     fun `escapeQuotes is idempotent on an already escaped quote`() {
         assertThat(PlantumlLabelIntegrity.escapeQuotes("Hello \\\"World\\\"")).isEqualTo("Hello \\\"World\\\"")
     }
+
+    @Test
+    fun `balanced quotes are accepted`() {
+        assertThat(PlantumlLabelIntegrity.hasUnbalancedQuotes("JS -> DOM: x = \"83px\"")).isFalse
+    }
+
+    @Test
+    fun `a dropped closing quote is unbalanced`() {
+        assertThat(PlantumlLabelIntegrity.hasUnbalancedQuotes("JS -> DOM: x = \"83px")).isTrue
+    }
+
+    @Test
+    fun `an escaped quote is not a delimiter`() {
+        assertThat(PlantumlLabelIntegrity.hasUnbalancedQuotes("a \\\" b \"c\"")).isFalse
+    }
 }

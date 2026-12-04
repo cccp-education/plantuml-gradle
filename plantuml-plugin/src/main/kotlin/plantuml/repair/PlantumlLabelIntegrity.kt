@@ -79,6 +79,32 @@ object PlantumlLabelIntegrity {
     }
 
     /**
+     * True when a line leaves an **unescaped** double quote open — a closing quote
+     * dropped by the provider (`JS -> DOM: x = "83px`). PlantUML cannot render
+     * such a label; the translation port must never write it.
+     *
+     * Escaped quotes (`\"`) are part of the label, not delimiters. A quoted label
+     * never spans a raw newline, so a line ending with an open quote is malformed
+     * by definition.
+     */
+    fun hasUnbalancedQuotes(text: String): Boolean = text.lineSequence().any { lineLeavesQuoteOpen(it) }
+
+    private fun lineLeavesQuoteOpen(line: String): Boolean {
+        var open = false
+        var i = 0
+        while (i < line.length) {
+            val c = line[i]
+            if (c == '\\' && i + 1 < line.length) {
+                i += 2
+                continue
+            }
+            if (c == '"') open = !open
+            i++
+        }
+        return open
+    }
+
+    /**
      * Re-escapes every raw newline **inside a quoted label**, leaving the rest of
      * the block byte-identical. Directive values (`title …`) are out of scope: the
      * port handles them separately and PlantUML's directive grammar differs.

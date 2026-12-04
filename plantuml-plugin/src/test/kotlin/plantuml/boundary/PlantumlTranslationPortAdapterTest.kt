@@ -687,4 +687,18 @@ class PlantumlTranslationPortAdapterTest {
         assertTrue(raw.contains("<b>--></b>"), "markup cell must be preserved: $raw")
         assertTrue(raw.contains("Relation visible in the code"), raw)
     }
+
+    @Test
+    fun `a translation that drops a closing quote preserves the source block`() {
+        // PLT-QUOTE-GUARD — the provider returned `"83px` without its closing
+        // quote; writing it would break PlantUML (cheroliv.com 0082/0098/0103).
+        val source = "valeur = \"83px\""
+        val dropped = "value = \"83px"
+        val adapter = port(mapOf(source to dropped))
+        val block = PlantUmlBlock("@startuml\nJS -> DOM: $source\n@enduml")
+
+        val outcome = adapter.translate(PlantUmlTranslationRequest(block, "fr", "en"))
+
+        assertTrue(outcome is PlantUmlTranslationOutcome.Preserved, "an unbalanced translation must never be written")
+    }
 }
