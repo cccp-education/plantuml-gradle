@@ -1,0 +1,37 @@
+= Session 263 — PLT-SPLIT-SURFACES : découpage des labels/notes/parenthèses
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: PLT-I18N-OUTPUT / C6 (cheroliv.com)
+
+== Contexte
+
+Le port traduisait les labels/notes d'un seul bloc. Sur `0104`/`0123`, le
+fournisseur renvoyait une partie en français ; le port préservait alors le bloc.
+S-102 a cadré le découpage des surfaces (US-2/US-3).
+
+== Livré
+
+* `PlantumlTranslationPortAdapter` : après échec de résidu, découpe la surface
+  sur `\n` (réel/échappé) puis sur les parenthèses ; traduit chaque segment ;
+  recompose avec le séparateur d'origine ; `MAX_SPLIT_DEPTH=2`.
+* Une **parenthèse française** est détectée même quand le ratio du label entier
+  est trop faible ; on traduit le **texte intérieur** (jamais la surface
+  parenthésée, qui re-déclencherait la récursion).
+* Tests : `PlantumlTranslationPortAdapterTest` +2 avec stub **préservant les
+  placeholders** ; 27 tests du port + intégrité label VERTS.
+* `ktlintCheck`, `validatePlugins`, `PlantumlPluginPublicationTest` VERTS.
+* **Release `plantuml-plugin 0.0.22`** : Central bundle `4230f5dd` + Portal ;
+  POM/JAR repo1 200, miroir Portal 200.
+* Commits `890a3dd` (code), `03dc0fb` (release/pins).
+
+== DAG / preuves
+
+* MEMPHIS `0.0.164` (bundle `fbe0ed0e`) : catalogue/BOM, plantuml `0.0.22`.
+* Runner `0.0.164` : `buildEnvironment` résout plantuml `0.0.22`.
+* cheroliv.com : `0123` résolu (note multi-ligne), `0104` reste `PENDING`
+  (fournisseur renvoie la source, bloc 63). Suites site VERT 7m32s, bake VERT.
+
+== Suivant
+
+* `0104` : prompt `document`/`bakery` ou reprise manuelle ciblée (cheroliv).
