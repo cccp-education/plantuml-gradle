@@ -1,0 +1,41 @@
+= Session 262 — PLT-QUOTE-GUARD : jamais écrire un label PlantUML déséquilibré
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: PLT-I18N-OUTPUT / C6 (cheroliv.com)
+
+== Contexte
+
+La convergence C6 de cheroliv.com a révélé que la traduction pouvait **perdre un
+guillemet fermant** (`JS -> DOM: value = "83px`). PlantUML échoue alors et
+asciidoctor-diagram dégrade le bloc en listing ; le site a corrigé son corpus
+historique (S-100), mais la classe de défaut doit être fermée à la source.
+
+== Livré
+
+* `PlantumlLabelIntegrity.hasUnbalancedQuotes(text)` : détecte une ligne dont un
+  guillemet non échappé reste ouvert (échappés `\"` honorés).
+* `PlantumlTranslationPortAdapter` : si la source est équilibrée et la traduction
+  ne l'est plus, le bloc est **`Preserved`** (« unbalanced quote — source block
+  preserved ») — jamais écrit. Placé après le placeholder leak, avant le
+  round-trip validator.
+* Tests : `PlantumlLabelIntegrityTest` +3 (équilibré, perdu, échappé) ;
+  `PlantumlTranslationPortAdapterTest` +1 (traduction qui perd un guillemet →
+  `Preserved`).
+* **Release `plantuml-plugin 0.0.21`** : Central bundle `85846bf4` + Portal ;
+  POM/JAR repo1 HTTP 200, miroir Portal 200.
+
+== DAG / preuves
+
+* MEMPHIS `0.0.163` (bundle `513938bb`) : catalogue/BOM, `plantuml-plugin 0.0.21`,
+  projections main + central alignées. `0.0.162` (projection stale) non consommé.
+* Runner `0.0.163` : catalogue/BOM, résout plantuml `0.0.21` + document `0.0.37`.
+* Local : `ktlintCheck`, `validatePlugins`, `assemble`, `publishToMavenLocal`,
+  `PlantumlPluginPublicationTest` VERTS ; `publishPlugins` VERT.
+* Site cheroliv.com : 21/21 langues convergées, `bakeLocalSite` vert.
+* Commits : plantuml `2140f2f`, MEMPHIS `85201ab`, runner `0a9d3e9`.
+* Zéro secret ; English only dans le code/tests.
+
+== Suivant
+
+* Campagnes de contenu cheroliv.com (483 résidus FR, 399 divergents).

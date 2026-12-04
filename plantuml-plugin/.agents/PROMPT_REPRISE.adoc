@@ -1,38 +1,27 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 259
-:date: 2026-12-01
-:etat: ✅ S-258 — audit d'état : `0.0.16` = dernière release (Central + Portal), HEAD en avance (canal dual + wrapper 9.9.3 + refactor ConfigLoader) → **release `0.0.17` en attente** ; CI réparée (`ktlint`).
+:session: 263
+:date: 2026-12-04
+:etat: ✅ S-262 — PLT-QUOTE-GUARD livré ; release `0.0.21` (Central + Portal), catalogue MEMPHIS `0.0.163`.
 :epic_actif: aucun
-:epic_suivant: release 0.0.17 si demandé, sinon maintenance
+:epic_suivant: campagnes de contenu cheroliv.com (hors borough) / maintenance
 
-== État (S-258, 2026-12-01)
+== État (S-262, 2026-12-04)
 
-* Publication servie : **`plantuml-plugin 0.0.16`** (Central + Portal,
-  2026-11-02, tag `v0.0.16` = `30dbfdc`). Le tag inclut PLT-OUT-1→4.
-* HEAD `d991fdc` : canal dual (JitPack désactivé), wrapper Gradle 9.9.3,
-  conventions 0.0.22, refactor `ConfigLoader` (`dcfe168`) — **au-dessus** de
-  `v0.0.16`, donc **release `0.0.17` à faire** pour aligner version == contenu.
-* CI : `dcfe168` était rouge (3 violations ktlint dans `ConfigLoader.kt`) ;
-  corrigé `d991fdc`, `ktlintCheck` + compiles 3 source sets VERTS.
-* Consommateur bakery : catalogue `0.0.144` déclare `plantuml-plugin 0.0.16` /
-  `plantuml-contracts 0.0.136` ; bakery résout **0.0.16** (dernière publiée).
-* Rapport `.agents/sessions/258-audit-state-and-ktlint-fix.adoc`.
+* `PlantumlLabelIntegrity.hasUnbalancedQuotes` (échappés-aware) + garde du port :
+  une traduction qui perd un guillemet est **préservée**, jamais écrite.
+* **`plantuml-plugin 0.0.21`** publié : Central bundle `85846bf4` + Portal ;
+  POM/JAR repo1 200, miroir Portal 200.
+* Catalogue/BOM MEMPHIS `0.0.163` (bundle `513938bb`) ; runner `0.0.163` résout
+  plantuml `0.0.21` via le force BOM.
+* Note : MEMPHIS `0.0.162` a été uploadé avec une projection stale et n'est
+  **pas consommé** (version sautée, jamais republiée).
+* `0.0.16` reste la dernière version « PLT-OUT-1→4 » ; `0.0.21` est la courante.
+* Rapport `.agents/sessions/262-plt-quote-guard-0.0.21.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI (aucune suite lancée en local).
+* Local = Build, Tests = CI ; **exception quota** : tests locaux autorisés,
+  consigner et re-passer la CI ensuite.
 * Publication canal dual Central + Portal ; `-Pchannel=central` ; ne jamais
-  republier une version.
+  republier une version servie.
 * Zéro secret ; English only code/tests/features.
-
-== Session 260 — Adoption convention (clôture)
-
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `plantuml-gradle/plantuml-plugin/.agents/sessions/260-conventions-adoption.adoc`.
-
-== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
-
-Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
-« Local = Build, Tests = CI » est **temporairement suspendue pour plantuml** :
-les tests peuvent être exécutés en local (`./gradlew test`, `functionalTest`,
-`cucumberTest`, `check`). Consigner les résultats locaux dans le rapport de
-session et re-passer la CI dès que le quota est rétabli.

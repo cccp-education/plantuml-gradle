@@ -349,3 +349,5 @@ Zéro code métier, zéro bump, zéro publication, zéro secret. Rapport
 [2026-12-01] Session 260 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `plantuml-gradle/plantuml-plugin/.agents/sessions/260-conventions-adoption.adoc`.
 
 [2026-12-04] Session 261 — PLT-OUT-5 : `SourceLanguageResidue` cible les diacritiques natifs par langue, `PlantumlTermShield` sans coupure de mot ; release `0.0.20` (Central `6c45f172` + Portal), catalogue `0.0.161`, CI `47272251577` verte ; convergence cheroliv `vi` 8→1, `ar` 1→0. Rapport `.agents/sessions/261-plt-out-5-target-aware-residue.adoc`.
+
+[2026-12-04] Session 262 — PLT-QUOTE-GUARD : `PlantumlLabelIntegrity.hasUnbalancedQuotes` + garde du port (une traduction qui perd un guillemet est préservée, jamais écrite) ; release `0.0.21` (Central `85846bf4` + Portal), catalogue MEMPHIS `0.0.163`, runner `0.0.163` ; convergence cheroliv.com 21/21. Rapport `.agents/sessions/262-plt-quote-guard-0.0.21.adoc`.
