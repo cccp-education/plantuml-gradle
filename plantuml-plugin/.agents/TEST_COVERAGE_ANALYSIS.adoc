@@ -1,6 +1,16 @@
 = Test Coverage Analysis — PlantUML Gradle Plugin
 
-_Dernière mise à jour_ : Session 258 (2026-12-01) — audit d'état + fix lint.
+_Dernière mise à jour_ : Session 263 (2026-12-04) — PLT-SPLIT-SURFACES.
+`PlantumlTranslationPortAdapterTest` +2 : note mono-ligne partiellement FR
+découpée (`\n`) et parenthèse française traduite séparément ; stub préservant
+les placeholders. Les 27 tests du port + `PlantumlLabelIntegrityTest` restent
+VERTS ; `ktlintCheck`, `validatePlugins`, `PlantumlPluginPublicationTest` VERTS.
+
+_Dernière mise à jour (antérieure)_ : Session 262 (2026-12-04) — PLT-QUOTE-GUARD.
+`PlantumlLabelIntegrityTest` +3 (`hasUnbalancedQuotes` : équilibré, perdu,
+échappé) ; `PlantumlTranslationPortAdapterTest` +1 (guillemet perdu → `Preserved`).
+
+_Dernière mise à jour (antérieure)_ : Session 258 (2026-12-01) — audit d'état + fix lint.
 Aucun test ajouté/modifié/supprimé ; `ktlintCheck` + compiles 3 source sets VERTS
 (commit `d991fdc`). Couverture inchangée.
 

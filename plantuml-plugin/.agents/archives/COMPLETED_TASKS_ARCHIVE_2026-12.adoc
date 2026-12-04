@@ -1,5 +1,27 @@
 = Archive des tâches complétées — Décembre 2026 (plantuml)
 
+== Session 263 — 2026-12-04 — PLT-SPLIT-SURFACES : découpage labels/notes/parenthèses
+
+=== Fait
+* Port : découpage `\n`/parenthèses après échec de résidu, texte intérieur des
+  parenthèses, `MAX_SPLIT_DEPTH=2` ; stub placeholder réaliste.
+* Release `0.0.22` (Central `4230f5dd` + Portal), catalogue `0.0.164`, runner
+  `0.0.164` ; cheroliv `0123` résolu, `0104` fournisseur.
+
+=== Prochaine session
+* `0104` : prompt document/bakery ou reprise manuelle (cheroliv).
+
+== Session 262 — 2026-12-04 — PLT-QUOTE-GUARD : guillemet déséquilibré jamais écrit
+
+=== Fait
+* `hasUnbalancedQuotes` + garde du port (traduction qui perd un guillemet →
+  `Preserved`).
+* Release `0.0.21` (Central `85846bf4` + Portal), catalogue `0.0.163`, runner
+  `0.0.163`.
+
+=== Prochaine session
+* C6 : convergence 21/21 cheroliv.
+
 == Session 261 — 2026-12-04 — PLT-OUT-5 : résidu ciblé + shield chemin
 
 === Fait
