@@ -67,7 +67,7 @@ class SourceLanguageResidueTest {
 
     @Test
     fun `the pour function word is a strong French marker (site alignment)`() {
-        // S-094 — cheroliv.com's DiagramFrenchResidue already treats `pour` as a
+        // S-094 — cccp.education's DiagramFrenchResidue already treats `pour` as a
         // strong French word; the gate now aligns so a label left with a single
         // `pour` is a residue and the bounded retry cleans it. The English verb is
         // rare in a French-sourced diagram label; bias is to preserve, never a
@@ -85,7 +85,7 @@ class SourceLanguageResidueTest {
     fun `a Vietnamese translation sharing French diacritics is not a residue`() {
         // PLT-OUT-5 — `ô`/`é` are native Vietnamese characters; flagging them
         // rejected every correct translation and preserved the French block
-        // (measured on cheroliv.com vi/0122 block 92).
+        // (measured on cccp.education vi/0122 block 92).
         assertFalse(
             detected(
                 "Tỷ lệ chi phí/hiệu quả — đội xe của tôi so với thị trường (tháng 5 năm 2026)",

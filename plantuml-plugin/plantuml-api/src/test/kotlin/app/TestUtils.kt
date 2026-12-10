@@ -708,7 +708,7 @@ object TestUtils {
             "Friedrich Engels",
             "Voltaire",
         )
-        const val OFFICIAL_SITE = "https://cheroliv.com/"
+        const val OFFICIAL_SITE = "https://cccp.education/"
         const val DEFAULT_IMAGE_URL = "https://placehold.it/50x50"
         val admin: User by lazy { userFactory(ADMIN) }
         val user: User by lazy { userFactory(USER) }

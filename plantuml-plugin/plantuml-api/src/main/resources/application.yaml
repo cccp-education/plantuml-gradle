@@ -1,7 +1,7 @@
 app:
   message: hello
   item: item
-  go-visit-message: https://cheroliv.com/
+  go-visit-message: https://cccp.education/
   clientApp:
     name: 'server'
 
