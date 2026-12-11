@@ -744,10 +744,12 @@ gradlePlugin {
     testSourceSets(functionalTest)
 }
 
-// CNV-19.3 — the proven Configuration Cache support is declared through the
-// convention (single source), not a hand-rolled `compatibility { }` block.
+// CNV-19.3 — declare the feature through the convention (single source), not a
+// hand-rolled `compatibility { }` block. Keep the honest default (`false`)
+// until a consumer build proves Configuration Cache support in CI: a
+// false-positive would get the Portal compatibility badge revoked.
 gradlePluginConventions {
-    configurationCache = true
+    configurationCache = false
 }
 
 publishingConventions {
