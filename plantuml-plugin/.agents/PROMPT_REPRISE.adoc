@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 264
+:session: 265
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. ✅ S-263 — PLT-SPLIT-SURFACES livré ; release `0.0.22` (Central + Portal), catalogue MEMPHIS `0.0.164`.
 :epic_actif: aucun
