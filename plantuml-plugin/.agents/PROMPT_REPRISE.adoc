@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — plantuml-plugin
 :session: 264
-:date: 2026-12-04
-:etat: ✅ S-263 — PLT-SPLIT-SURFACES livré ; release `0.0.22` (Central + Portal), catalogue MEMPHIS `0.0.164`.
+:date: 2026-12-11
+:etat: Kotlin 2.5.0 aligné. ✅ S-263 — PLT-SPLIT-SURFACES livré ; release `0.0.22` (Central + Portal), catalogue MEMPHIS `0.0.164`.
 :epic_actif: aucun
 :epic_suivant: maintenance / campagnes de contenu cheroliv.com (hors borough)
 
@@ -22,3 +22,8 @@
 * Publication canal dual Central + Portal ; `-Pchannel=central` ; ne jamais
   republier une version servie.
 * Zéro secret ; English only code/tests/features.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
