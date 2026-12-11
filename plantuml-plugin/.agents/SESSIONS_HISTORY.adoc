@@ -353,3 +353,13 @@ Zéro code métier, zéro bump, zéro publication, zéro secret. Rapport
 [2026-12-04] Session 262 — PLT-QUOTE-GUARD : `PlantumlLabelIntegrity.hasUnbalancedQuotes` + garde du port (une traduction qui perd un guillemet est préservée, jamais écrite) ; release `0.0.21` (Central `85846bf4` + Portal), catalogue MEMPHIS `0.0.163`, runner `0.0.163` ; convergence cheroliv.com 21/21. Rapport `.agents/sessions/262-plt-quote-guard-0.0.21.adoc`.
 
 [2026-12-04] Session 263 — PLT-SPLIT-SURFACES : découpage labels/notes (`\n`) + parenthèses après échec de résidu, texte intérieur des parenthèses, `MAX_SPLIT_DEPTH=2` ; release `0.0.22` (Central `4230f5dd` + Portal), catalogue MEMPHIS `0.0.164`, runner `0.0.164` ; cheroliv `0123` résolu, `0104` fournisseur. Rapport `.agents/sessions/263-plt-split-surfaces-0.0.22.adoc`.
+
+
+text:::
+
+== Kotlin 2.5.0 alignment (2026-12-11)
+
+* Toml/forces `2.5.0`, conventions `0.0.28`, catalogue MEMPHIS `0.0.176`.
+* Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
+
+text:::
