@@ -14,7 +14,7 @@ buildscript {
         maven("https://plugins.gradle.org/m2/")
     }
     dependencies {
-        extra["kotlinVersion"] = "2.3.0"
+        extra["kotlinVersion"] = "2.5.0"
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:${extra["kotlinVersion"]}")
     }
 }

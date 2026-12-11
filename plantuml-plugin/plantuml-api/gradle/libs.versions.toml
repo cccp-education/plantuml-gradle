@@ -1,6 +1,6 @@
 [versions]
 api = "0.0.1"
-kotlin = "2.3.0"
+kotlin = "2.5.0"
 #langchain4j = "0.36.2"
 langchain4j = "1.14.1"
 #langchain4j = "1.0.0-beta1"
@@ -32,7 +32,7 @@ junit-platform-launcher = { group = "org.junit.platform", name = "junit-platform
 commons-beanutils = { group = "commons-beanutils", name = "commons-beanutils", version = "1.9.4" }
 google-api-services-forms = { group = "com.google.apis", name = "google-api-services-forms", version = "v1-rev20220908-2.0.0" }
 google-api-services-drive = { group = "com.google.apis", name = "google-api-services-drive", version = "v3-rev197-1.25.0" }
-google-api-client-jackson2 = { group = "com.google.api-client", name = "google-api-client-jackson2", version = "2.3.0" }
+google-api-client-jackson2 = { group = "com.google.api-client", name = "google-api-client-jackson2", version = "2.5.0" }
 google-auth-library-oauth2-http = { group = "com.google.auth", name = "google-auth-library-oauth2-http", version = "1.23.0" }
 xz = { group = "org.tukaani", name = "xz", version = "1.9" }
 poi-ooxml = { group = "org.apache.poi", name = "poi-ooxml", version = "5.2.5" }

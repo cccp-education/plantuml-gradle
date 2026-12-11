@@ -10,18 +10,18 @@ buildscript {
     configurations.all {
         resolutionStrategy {
             force("org.jetbrains:annotations:26.0.2-1")
-            force("org.jetbrains.kotlin:kotlin-stdlib:2.3.21")
-            force("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.3.21")
+            force("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
+            force("org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.5.0")
         }
     }
 }
 
 plugins {
     `java-library`
-    id("education.cccp.build.gradle-plugin") version "0.0.27"
-    id("education.cccp.build.publishing") version "0.0.27"
-    id("education.cccp.build.lint") version "0.0.27"
-    id("education.cccp.build.kover") version "0.0.27"
+    id("education.cccp.build.gradle-plugin") version "0.0.28"
+    id("education.cccp.build.publishing") version "0.0.28"
+    id("education.cccp.build.lint") version "0.0.28"
+    id("education.cccp.build.kover") version "0.0.28"
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
 }
