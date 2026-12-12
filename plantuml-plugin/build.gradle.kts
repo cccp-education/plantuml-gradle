@@ -18,10 +18,10 @@ buildscript {
 
 plugins {
     `java-library`
-    id("education.cccp.build.gradle-plugin") version "0.0.28"
-    id("education.cccp.build.publishing") version "0.0.28"
-    id("education.cccp.build.lint") version "0.0.28"
-    id("education.cccp.build.kover") version "0.0.28"
+    id("education.cccp.build.gradle-plugin") version "0.0.29"
+    id("education.cccp.build.publishing") version "0.0.29"
+    id("education.cccp.build.lint") version "0.0.29"
+    id("education.cccp.build.kover") version "0.0.29"
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
 }
