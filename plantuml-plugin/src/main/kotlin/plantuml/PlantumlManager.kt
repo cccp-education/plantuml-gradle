@@ -175,6 +175,11 @@ object PlantumlManager {
                     project.findProperty("plantuml.corpusSourceLanguage")?.toString()
                         ?: CORPUS_DEFAULT_SOURCE_LANGUAGE,
                 )
+                // S-107 — opt-in real evaluation (render + recover PlantUML's error).
+                task.evaluate.set(
+                    project.findProperty("plantuml.corpusEvaluate")?.toString()?.toBooleanStrictOrNull()
+                        ?: false,
+                )
                 task.reportFile.set(
                     project.layout.buildDirectory.file("plantuml/plantuml-corpus-report.txt"),
                 )

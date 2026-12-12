@@ -14,6 +14,7 @@ import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
 import plantuml.PlantumlManager
 import plantuml.PlantumlMessages
+import plantuml.boundary.PlantumlEvaluatingSyntaxValidator
 import plantuml.boundary.PlantumlSyntaxValidatorAdapter
 import plantuml.corpus.PlantumlCorpusBaseline
 import plantuml.corpus.PlantumlCorpusGate
@@ -75,6 +76,14 @@ abstract class ValidatePlantumlCorpusTask : DefaultTask() {
     @get:Input
     abstract val sourceLanguage: Property<String>
 
+    /**
+     * When true, actually **renders** every block to recover PlantUML's own error
+     * text (diagnostic run, `-Pplantuml.corpusEvaluate=true`). Default false: the
+     * gate stays the cheap structural check.
+     */
+    @get:Input
+    abstract val evaluate: Property<Boolean>
+
     /** Human-readable, deterministic corpus report. */
     @get:OutputFile
     abstract val reportFile: RegularFileProperty
@@ -100,7 +109,7 @@ abstract class ValidatePlantumlCorpusTask : DefaultTask() {
         val report =
             PlantumlCorpusGate.evaluate(
                 documents,
-                PlantumlSyntaxValidatorAdapter(),
+                if (evaluate.get()) PlantumlEvaluatingSyntaxValidator() else PlantumlSyntaxValidatorAdapter(),
                 baseline,
                 sourceLanguage = sourceLanguage.get(),
             )

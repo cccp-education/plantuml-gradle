@@ -2,6 +2,8 @@ package plantuml.service
 
 import contracts.plantuml.PlantUmlSyntaxValidator
 import contracts.plantuml.SyntaxValidationResult
+import net.sourceforge.plantuml.FileFormat
+import net.sourceforge.plantuml.FileFormatOption
 import net.sourceforge.plantuml.SourceStringReader
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -70,6 +72,99 @@ class PlantumlService {
         return starts.zip(ends).all { (start, end) -> start == end }
     }
 
+    /**
+     * **Real evaluation** of a PlantUML block (not only a structural check):
+     * renders the diagram to SVG and, when PlantUML reports a syntax error,
+     * recovers the *official* error text it draws in the diagram — the
+     * `[From string (line N)]` header and the offending source line just before
+     * `Syntax Error? (Assumed diagram type: …)`.
+     *
+     * Why render: `SourceStringReader(plantUmlCode)` does not throw on most
+     * semantic/syntax errors, so [validateSyntax] alone marks a broken diagram
+     * `Valid` and the bake later ships a red error image. This method is the
+     * diagnostic gate (audit) and covers the whole documented syntax spectrum
+     * through [PlantUmlDiagramCatalog] and a generic `@start…/@end…` match.
+     */
+    fun evaluateSyntax(plantumlCode: String): SyntaxValidationResult {
+        if (!hasMatchingDiagramDelimiters(plantumlCode)) {
+            return SyntaxValidationResult.Invalid(
+                "Missing or mismatched diagram delimiters",
+                "PlantUML code must be wrapped in a matching @start<type> and @end<type> pair",
+            )
+        }
+        return try {
+            val reader = SourceStringReader(plantumlCode)
+            val sink = ByteArrayOutputStream()
+            reader.outputImage(sink, FileFormatOption(FileFormat.SVG))
+            val error = extractRenderError(sink.toString(Charsets.UTF_8)) ?: return SyntaxValidationResult.Valid
+            val location = error.line?.let { " at source line $it" }.orEmpty()
+            val offending =
+                error.offending
+                    .takeIf { it.isNotBlank() }
+                    ?.let { " — offending line: $it" }
+                    .orEmpty()
+            SyntaxValidationResult.Invalid(
+                "PlantUML ${error.message}$location$offending",
+                "diagram family: ${PlantUmlDiagramCatalog.label(plantumlCode)}\n${error.details}",
+            )
+        } catch (e: Exception) {
+            SyntaxValidationResult.Invalid(
+                "PlantUML evaluation failed: ${e.message}",
+                e.stackTraceToString(),
+            )
+        }
+    }
+
+    /**
+     * PlantUML draws a syntax error in the produced SVG: a header
+     * `[From string (line N) ]`, the offending source line, then
+     * `Syntax Error? (Assumed diagram type: …)`. This extracts those text nodes.
+     */
+    private fun extractRenderError(svg: String): RenderError? {
+        val texts =
+            TEXT_ELEMENT
+                .findAll(svg)
+                .map { decodeXmlEntities(it.groupValues[1]).trim() }
+                .filter { it.isNotEmpty() }
+                .toList()
+        val errorIndex = texts.indexOfFirst { it.contains("Syntax Error", ignoreCase = true) }
+        if (errorIndex < 0) return null
+        val header = texts.firstOrNull { it.contains("(line ") }
+        val line =
+            header
+                ?.let { LINE_NUMBER.find(it) }
+                ?.groupValues
+                ?.get(1)
+                ?.toIntOrNull()
+        val offending = if (errorIndex > 0) texts[errorIndex - 1] else ""
+        return RenderError(
+            message = texts[errorIndex],
+            line = line,
+            offending = offending,
+            details = texts.take(errorIndex + 1).joinToString("\n"),
+        )
+    }
+
+    private fun decodeXmlEntities(value: String): String {
+        if ('&' !in value) return value
+        return NUMERIC_ENTITY
+            .replace(value) { match ->
+                val code = match.groupValues[1].toIntOrNull()
+                if (code != null) String(Character.toChars(code)) else match.value
+            }.replace("&quot;", "\"")
+            .replace("&apos;", "'")
+            .replace("&lt;", "<")
+            .replace("&gt;", ">")
+            .replace("&amp;", "&")
+    }
+
+    private data class RenderError(
+        val message: String,
+        val line: Int?,
+        val offending: String,
+        val details: String,
+    )
+
     fun generateImage(
         plantumlCode: String,
         outputFile: File,
@@ -119,5 +214,14 @@ class PlantumlService {
 
         /** `@end<type>` at the beginning of a line (`@enduml`, `@endmindmap`…). */
         val DIAGRAM_END = Regex("""(?m)^\s*@end(\w+)\b""")
+
+        /** A drawn SVG text node (the error is rendered as text). */
+        val TEXT_ELEMENT = Regex("""<text[^>]*>([^<]*)</text>""")
+
+        /** The `(line N)` of the PlantUML error header. */
+        val LINE_NUMBER = Regex("""\(line (\d+)\)""")
+
+        /** A numeric XML entity (`&#233;`, `&#160;`). */
+        val NUMERIC_ENTITY = Regex("""&#(\d+);""")
     }
 }

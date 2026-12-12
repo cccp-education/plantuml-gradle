@@ -32,7 +32,7 @@ val centralChannel = providers.gradleProperty("channel").getOrElse("central") ==
 
 dependencies {
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.164"))
+        implementation(platform("education.cccp:workspace-bom:0.0.183"))
     } else {
         implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
     }
