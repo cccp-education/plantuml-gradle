@@ -778,5 +778,10 @@ tasks.register<JavaExec>("auditPlantumlCorpus") {
     providers.gradleProperty("plantuml.corpusRepair").orNull?.let { args("--repair=$it") }
     // Ink Economy — memoise the render per block SHA-256 so a re-run only renders
     // the blocks whose content changed. The cache lives in the build output.
-    args("--cache=" + layout.buildDirectory.file("plantuml/audit-cache.txt").get().asFile.absolutePath)
+    val auditCache =
+        layout.buildDirectory
+            .file("plantuml/audit-cache.txt")
+            .get()
+            .asFile
+    args("--cache=" + auditCache.absolutePath)
 }
