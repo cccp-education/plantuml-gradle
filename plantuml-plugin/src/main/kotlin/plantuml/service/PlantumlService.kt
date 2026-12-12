@@ -61,15 +61,29 @@ class PlantumlService {
 
     /**
      * True when every `@start<type>` is closed by the matching `@end<type>` in
-     * document order. Pure structural guard (the parser above catches real syntax
-     * errors); it only prevents a plain-text block from being accepted as a
-     * diagram.
+     * **nesting order** (a stack).
+     *
+     * A simple `zip(starts, ends)` is wrong for a valid nested block such as
+     * `@startuml … @startsalt … @endsalt … @enduml` (cheroliv `0095`): the
+     * document-order pairing mismatches `uml` with `endsalt` and rejected a
+     * diagram PlantUML actually renders. The stack accepts nesting and still
+     * rejects an unclosed or crossed pair for every documented family
+     * ([PlantUmlDiagramCatalog]).
      */
     private fun hasMatchingDiagramDelimiters(code: String): Boolean {
-        val starts = DIAGRAM_START.findAll(code).map { it.groupValues[1].lowercase() }.toList()
-        val ends = DIAGRAM_END.findAll(code).map { it.groupValues[1].lowercase() }.toList()
-        if (starts.isEmpty() || starts.size != ends.size) return false
-        return starts.zip(ends).all { (start, end) -> start == end }
+        val stack = ArrayDeque<String>()
+        var starts = 0
+        DELIMITER_TOKEN.findAll(code).forEach { match ->
+            val kind = match.groupValues[1].lowercase()
+            val token = match.groupValues[2].lowercase()
+            if (kind == "start") {
+                stack.addLast(token)
+                starts++
+            } else {
+                if (stack.isEmpty() || stack.removeLast() != token) return false
+            }
+        }
+        return starts > 0 && stack.isEmpty()
     }
 
     /**
@@ -209,11 +223,12 @@ class PlantumlService {
     fun syntaxValidator(): PlantUmlSyntaxValidator = PlantUmlSyntaxValidator { code -> validateSyntax(code) }
 
     private companion object {
-        /** `@start<type>` at the beginning of a line (`@startuml`, `@startmindmap`…). */
-        val DIAGRAM_START = Regex("""(?m)^\s*@start(\w+)\b""")
-
-        /** `@end<type>` at the beginning of a line (`@enduml`, `@endmindmap`…). */
-        val DIAGRAM_END = Regex("""(?m)^\s*@end(\w+)\b""")
+        /**
+         * A diagram delimiter in document order: `@start<type>` or `@end<type>`
+         * (`@startuml`, `@endmindmap`, `@startsalt`…). Matching is done with a
+         * stack, so nested families are accepted.
+         */
+        val DELIMITER_TOKEN = Regex("""(?m)^\s*@(start|end)(\w+)\b""")
 
         /** A drawn SVG text node (the error is rendered as text). */
         val TEXT_ELEMENT = Regex("""<text[^>]*>([^<]*)</text>""")

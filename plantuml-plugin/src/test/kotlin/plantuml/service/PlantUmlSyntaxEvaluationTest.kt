@@ -64,6 +64,24 @@ class PlantUmlSyntaxEvaluationTest {
     }
 
     @Test
+    fun `a nested salt diagram inside uml is accepted (stack delimiters)`() {
+        val result =
+            service.evaluateSyntax(
+                """
+                @startuml
+                @startsalt
+                {
+                  + item
+                }
+                @endsalt
+                @enduml
+                """.trimIndent(),
+            )
+
+        assertEquals(SyntaxValidationResult.Valid, result)
+    }
+
+    @Test
     fun `a missing end delimiter is rejected`() {
         val result =
             service.evaluateSyntax(

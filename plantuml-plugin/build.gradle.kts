@@ -763,3 +763,20 @@ publishing {
         mavenCentral()
     }
 }
+
+// S-107 — corpus audit of the real `[plantuml]` blocks (AsciiDoc scanner, not a
+// regex guess). Renders every block and recovers PlantUML's own error; with
+// `-Pplantuml.referenceDir=<dir>` it also reports the deterministic treatment
+// (repair / fallback to the valid reference / initial malformation).
+tasks.register<JavaExec>("auditPlantumlCorpus") {
+    group = "verification"
+    description = "Renders every [plantuml] block of a corpus and reports PlantUML's real error"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("plantuml.corpus.AuditPlantumlCorpusMainKt")
+    args("--dir=" + (providers.gradleProperty("plantuml.corpusDir").getOrElse(".")))
+    providers.gradleProperty("plantuml.referenceDir").orNull?.let { args("--reference=$it") }
+    providers.gradleProperty("plantuml.corpusRepair").orNull?.let { args("--repair=$it") }
+    // Ink Economy — memoise the render per block SHA-256 so a re-run only renders
+    // the blocks whose content changed. The cache lives in the build output.
+    args("--cache=" + layout.buildDirectory.file("plantuml/audit-cache.txt").get().asFile.absolutePath)
+}
