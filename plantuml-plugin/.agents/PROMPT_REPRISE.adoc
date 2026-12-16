@@ -1,9 +1,13 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 265
-:date: 2026-12-11
-:etat: Kotlin 2.5.0 aligné. ✅ S-263 — PLT-SPLIT-SURFACES livré ; release `0.0.22` (Central + Portal), catalogue MEMPHIS `0.0.164`.
+:session: 266
+:date: 2026-12-16
+:etat: ✅ S-266 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc, TEST_COVERAGE_ANALYSIS.adoc). Kotlin 2.5.0 aligné. ✅ S-263 — PLT-SPLIT-SURFACES livré ; release `0.0.22` (Central + Portal), catalogue MEMPHIS `0.0.164`.
 :epic_actif: aucun
 :epic_suivant: maintenance / campagnes de contenu cheroliv.com (hors borough)
+
+== Session 266 — Hygiène AsciiDoc (2026-12-16)
+* Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`).
+* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
 
 == État (S-263, 2026-12-04)
 

@@ -2,6 +2,7 @@
 
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
+_Derniere mise a jour_ : 2026-12-16 — Session 266 — hygiène AsciiDoc (0 ERROR/0 WARNING sur `INDEX.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`)._
 _Derniere mise a jour_ : 2026-12-04 — Session 263 — **PLT-SPLIT-SURFACES** ✅ : découpage labels/notes (`\n`) + parenthèses après échec de résidu, texte intérieur des parenthèses ; release **0.0.22** (Central `4230f5dd` + Portal), catalogue MEMPHIS `0.0.164`, runner `0.0.164`. cheroliv `0123` résolu, `0104` fournisseur. Rapport `.agents/sessions/263-plt-split-surfaces-0.0.22.adoc`.
 
 _Derniere mise a jour (anterieure) : 2026-12-04 — Session 262 — **PLT-QUOTE-GUARD** ✅ : `hasUnbalancedQuotes` + port préserve un bloc dont un guillemet est perdu ; release **0.0.21** (Central `85846bf4` + Portal), catalogue MEMPHIS `0.0.163`, runner `0.0.163`. Convergence cheroliv.com 21/21. Rapport `.agents/sessions/262-plt-quote-guard-0.0.21.adoc`.

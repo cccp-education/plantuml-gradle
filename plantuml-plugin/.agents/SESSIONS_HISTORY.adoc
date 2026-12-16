@@ -367,3 +367,9 @@ Zéro code métier, zéro bump, zéro publication, zéro secret. Rapport
 == Session 388 — maintenance transverse (2026-12-12)
 
 BUMP-KLG-3 : `langchain4j 1.22.0` / beta `1.22.0-beta32` ; CI verte.
+
+== Session 266 (2026-12-16) — Hygiène AsciiDoc
+
+`INDEX.adoc` + `TEST_COVERAGE_ANALYSIS.adoc` réparés (structure AsciiDoc),
+chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commits `175ad5d`,
+`3cc7c69`. Rapport `.agents/sessions/266-hygiene-asciidoc.adoc`.
