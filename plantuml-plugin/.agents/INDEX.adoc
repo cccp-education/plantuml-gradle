@@ -209,22 +209,23 @@ _Leçon Session 033_ : L'agent a tenté de modifier `/home/cheroliv/.gitconfig` 
 
 == 🎯 Roadmap — État Actuel
 
-| EPIC PLT-DIAGRAM-OWNERSHIP (GBL-007) : le borough possède le bloc diagramme | 🟡 75% (6/8 US) | 6/8 | 🟡 EN COURS — US-0 cadrage ✅ S-219, US-1 contrat N0 ✅ S-280, US-2 port ✅ S-220, US-3 round-trip ✅ S-221, US-4 délégation document/bakery ✅ S-283/S-284, US-5 toolchain gouvernée ✅ S-222. **Reste US-6 (E2E bakery) / US-7 (dogfooding cheroliv)** — cadrées S-241, hors plantuml. |
-| EPIC PLT-I18N-OUTPUT : le validateur devient une gate de corpus | ✅ 100% | 4/4 | ✅ TERMINÉ — PLT-OUT-1 ✅ S-246 (`validatePlantumlCorpus`), PLT-OUT-2 ✅ S-247 (notes), PLT-OUT-3 ✅ S-248 (`SourceLanguageResidue` + garde port + retry borné 2), PLT-OUT-4 ✅ S-249 (mesure langue corpus non bloquante + JSON + dogfooding 43 blocs/23 docs). **Release `0.0.17` préparée mais bloquée quota Sonatype jusqu'au 2026-12-01** (S-250). |
-| EPIC PLT-VALIDATION-CONTRACT : Extraction SyntaxValidationResult standalone → débloque DOC-PLANTUML-VALIDATE (document-gradle) | ✅ 100% | 4/4 | ✅ TERMINÉ — Session 185 (SyntaxValidationResult standalone + KDoc + Cucumber non-régression). document-gradle DOC-PLANTUML-VALIDATE ✅ terminé S040 (5/5 US). |
-| EPIC Alliance i18n : PlantumlTranslationServiceAdapter wrappant TranslationResolver | ✅ 100% | — | ✅ TERMINÉ — Session 184 (dépendance i18n-contracts:0.0.2, compileKotlin ✅) |
-| EPIC RAG DocKnowledgeBase : PlantUML câblé dans GraphifyPromptAdapter | ✅ 100% | — | ✅ TERMINÉ — Session 183 (keyword matching in-memory, doc officielle PlantUML) |
-| EPIC Incremental Processing : Checksum-based skip + cleanup + force reprocess | ✅ 100% | 5/5 | ✅ TERMINÉ — Session 172 (domaine `plantuml.incremental`, 14 tests unitaires + 5 Cucumber PASS) |
-| EP-1 Maturité plantuml.incremental : events + audit log + config YAML | ✅ 100% | 4/4 | ✅ TERMINÉ — S174 (d) events, (b) audit log, (a) config YAML + S175 (c) RAG reindex |
-| EP-2 Tests production-close : workflow CI + feature @realllm | ✅ 100% | — | ✅ TERMINÉ — Session 179 (workflow `real_llm_test.yml` opt-in + feature `22_real_llm.feature` 3 scénarios + fix `AmbiguousStepDefinitionsException`) |
-| EP-3 Pool freemium ratio dynamique : FreemiumWeightCalculator | ✅ 100% | — | ✅ TERMINÉ — Session 176 (FreemiumWeightCalculator + TieredRotationStrategy + 4/4 Cucumber `@freemium` PASS) |
-| EPIC PLT-BOUNDARY : Translation Boundary (8 US, ~26 pts) | ✅ 100% | 8/8 | ✅ TERMINÉ — Session 166 (US-BND-7 Cucumber full pipeline end-to-end) |
-| EPIC rattrapage i18n : Traduction 196 lignes × 9 langues | ✅ 100% | — | ✅ TERMINÉ — 9 fichiers `Messages_*.properties` traduits, 9 tests `Messages*TranslationTest.kt` PASS |
-| Bug Feature 18 : Quoting MessageFormat `''plantuml''` vs `'plantuml'` | ✅ 100% | — | ✅ FIXÉ — Session 167 (1 ligne `I18nErrorSteps.kt`) |
-| BOM upgrade : `workspace-bom:0.0.1` → `0.0.8` | ✅ 100% | — | ✅ TERMINÉ — Session 168 (1 ligne `build.gradle.kts:25`) |
-| Kover ≥ 75% : Vérification seuil main source set | ✅ 100% | — | ✅ FIXÉ — Session 170 (koverThresholdCheck PASS 83.26%, functionalTest exclu du calcul) |
-| EPIC 13 : Multi-provider API Pool (tiers + cross-provider) | ✅ 100% | 6/6 | ✅ TERMINÉ — S161 5/6 tâches (KeyTier, TieredRotationStrategy, getNextKey descente, fallbackEnabled, YAML schema) + S162 cross-provider fallback (`CrossProviderFallbackOrchestrator`) |
-| CNV-6 : Migration conventions plugins education.cccp.build.* | ✅ 100% | — | ✅ TERMINÉ — Session 155 (build.gradle.kts 616→570, -46 lignes, variantes gardées) |
+|===
+| EPIC PLT-DIAGRAM-OWNERSHIP (GBL-007) : le borough possède le bloc diagramme | 🟡 75% (6/8 US) | 6/8 | 🟡 EN COURS — US-0 cadrage ✅ S-219, US-1 contrat N0 ✅ S-280, US-2 port ✅ S-220, US-3 round-trip ✅ S-221, US-4 délégation document/bakery ✅ S-283/S-284, US-5 toolchain gouvernée ✅ S-222. **Reste US-6 (E2E bakery) / US-7 (dogfooding cheroliv)** — cadrées S-241, hors plantuml. 
+| EPIC PLT-I18N-OUTPUT : le validateur devient une gate de corpus | ✅ 100% | 4/4 | ✅ TERMINÉ — PLT-OUT-1 ✅ S-246 (`validatePlantumlCorpus`), PLT-OUT-2 ✅ S-247 (notes), PLT-OUT-3 ✅ S-248 (`SourceLanguageResidue` + garde port + retry borné 2), PLT-OUT-4 ✅ S-249 (mesure langue corpus non bloquante + JSON + dogfooding 43 blocs/23 docs). **Release `0.0.17` préparée mais bloquée quota Sonatype jusqu'au 2026-12-01** (S-250). 
+| EPIC PLT-VALIDATION-CONTRACT : Extraction SyntaxValidationResult standalone → débloque DOC-PLANTUML-VALIDATE (document-gradle) | ✅ 100% | 4/4 | ✅ TERMINÉ — Session 185 (SyntaxValidationResult standalone + KDoc + Cucumber non-régression). document-gradle DOC-PLANTUML-VALIDATE ✅ terminé S040 (5/5 US). 
+| EPIC Alliance i18n : PlantumlTranslationServiceAdapter wrappant TranslationResolver | ✅ 100% | — | ✅ TERMINÉ — Session 184 (dépendance i18n-contracts:0.0.2, compileKotlin ✅) 
+| EPIC RAG DocKnowledgeBase : PlantUML câblé dans GraphifyPromptAdapter | ✅ 100% | — | ✅ TERMINÉ — Session 183 (keyword matching in-memory, doc officielle PlantUML) 
+| EPIC Incremental Processing : Checksum-based skip + cleanup + force reprocess | ✅ 100% | 5/5 | ✅ TERMINÉ — Session 172 (domaine `plantuml.incremental`, 14 tests unitaires + 5 Cucumber PASS) 
+| EP-1 Maturité plantuml.incremental : events + audit log + config YAML | ✅ 100% | 4/4 | ✅ TERMINÉ — S174 (d) events, (b) audit log, (a) config YAML + S175 (c) RAG reindex 
+| EP-2 Tests production-close : workflow CI + feature @realllm | ✅ 100% | — | ✅ TERMINÉ — Session 179 (workflow `real_llm_test.yml` opt-in + feature `22_real_llm.feature` 3 scénarios + fix `AmbiguousStepDefinitionsException`) 
+| EP-3 Pool freemium ratio dynamique : FreemiumWeightCalculator | ✅ 100% | — | ✅ TERMINÉ — Session 176 (FreemiumWeightCalculator + TieredRotationStrategy + 4/4 Cucumber `@freemium` PASS) 
+| EPIC PLT-BOUNDARY : Translation Boundary (8 US, ~26 pts) | ✅ 100% | 8/8 | ✅ TERMINÉ — Session 166 (US-BND-7 Cucumber full pipeline end-to-end) 
+| EPIC rattrapage i18n : Traduction 196 lignes × 9 langues | ✅ 100% | — | ✅ TERMINÉ — 9 fichiers `Messages_*.properties` traduits, 9 tests `Messages*TranslationTest.kt` PASS 
+| Bug Feature 18 : Quoting MessageFormat `''plantuml''` vs `'plantuml'` | ✅ 100% | — | ✅ FIXÉ — Session 167 (1 ligne `I18nErrorSteps.kt`) 
+| BOM upgrade : `workspace-bom:0.0.1` → `0.0.8` | ✅ 100% | — | ✅ TERMINÉ — Session 168 (1 ligne `build.gradle.kts:25`) 
+| Kover ≥ 75% : Vérification seuil main source set | ✅ 100% | — | ✅ FIXÉ — Session 170 (koverThresholdCheck PASS 83.26%, functionalTest exclu du calcul) 
+| EPIC 13 : Multi-provider API Pool (tiers + cross-provider) | ✅ 100% | 6/6 | ✅ TERMINÉ — S161 5/6 tâches (KeyTier, TieredRotationStrategy, getNextKey descente, fallbackEnabled, YAML schema) + S162 cross-provider fallback (`CrossProviderFallbackOrchestrator`) 
+| CNV-6 : Migration conventions plugins education.cccp.build.* | ✅ 100% | — | ✅ TERMINÉ — Session 155 (build.gradle.kts 616→570, -46 lignes, variantes gardées) 
 | BKY-PUB-1 ✅ : Publication Maven Central | ✅ 100% | 9/10 | ✅ TERMINÉ — Session 147 (nmcp, 0.0.1)
 |===
 
