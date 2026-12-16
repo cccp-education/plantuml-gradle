@@ -16,7 +16,7 @@ Aucun test ajouté/modifié/supprimé ; `ktlintCheck` + compiles 3 source sets V
 
 _Dernière mise à jour (antérieure)_ : Session 249 (5 novembre 2026) — PLT-OUT-4 (preuve corpus langue)
 
-=== Session 249 — PLT-OUT-4 (preuve corpus langue)
+== Session 249 — PLT-OUT-4 (preuve corpus langue)
 
 * **+** `PlantumlCorpusLanguageProbeTest` (11 unit : label FR, note FR, message
   de séquence FR, bloc EN propre, document FR non mesuré, source sans profil,
@@ -36,7 +36,7 @@ _Dernière mise à jour (antérieure)_ : Session 249 (5 novembre 2026) — PLT-O
 * Local = Build (compile ×3 + `ktlintCheck` + `assemble` + `validatePlugins` +
   `publishToMavenLocal` VERT) ; preuve = CI du commit poussé.
 
-=== Session 248 — PLT-OUT-3 (shield + langue)
+== Session 248 — PLT-OUT-3 (shield + langue)
 
 * **+** `SourceLanguageResidueTest` (17 unit : label FR court, diacritique,
   phrase à mots-outils, activité, anglais non flaggé, mot ambigu `Service`,
@@ -64,7 +64,7 @@ _Dernière mise à jour (antérieure)_ : Session 249 (5 novembre 2026) — PLT-O
 * Local = Build (compile ×3 + `ktlintCheck` + `assemble` + `validatePlugins` +
   `publishToMavenLocal` VERT) ; preuve = CI du commit poussé.
 
-=== Session 247 — PLT-OUT-2 (notes couvertes et correction avant écriture)
+== Session 247 — PLT-OUT-2 (notes couvertes et correction avant écriture)
 
 * **+** `PlantumlNoteExtractorTest` (5 unit : note flottante quotée, `:` dans
   les guillemets, raw intérieur exact, échappement `\n` littéral, non-avalement
@@ -90,7 +90,7 @@ _Dernière mise à jour (antérieure)_ : Session 249 (5 novembre 2026) — PLT-O
   (unit + 2 functional + 7 BDD + coverage mergée) ; TestKit aligné sur le
   wrapper 9.8.2 (`workspace.gradle.version`).
 
-=== Session 246 — PLT-OUT-1 (gate de corpus)
+== Session 246 — PLT-OUT-1 (gate de corpus)
 
 * **+** `src/test/kotlin/plantuml/corpus/AsciiDocPlantumlCorpusScannerTest.kt`
   (14 unit : id explicite/quote/hash, repli ligne, délimiteur `.`, ancre
@@ -113,7 +113,7 @@ _Dernière mise à jour (antérieure)_ : Session 249 (5 novembre 2026) — PLT-O
 * Local = Build (compile ×3 + `ktlintCheck` + `assemble` + `validatePlugins` +
   `publishToMavenLocal` VERT) ; preuve = CI du commit poussé.
 
-=== Session 243 — PLT-TERM-PROTECTION (term shield + prose)
+== Session 243 — PLT-TERM-PROTECTION (term shield + prose)
 
 * **+** `PlantumlTermShieldTest` (13 unit : types, fichiers, chemins, options,
   identifiants, versions, couleurs, backticks, appels, registre, restauration,
@@ -128,7 +128,7 @@ _Dernière mise à jour (antérieure)_ : Session 249 (5 novembre 2026) — PLT-O
   `@plantuml-term-protection`) + `PlantumlTermProtectionSteps`.
 * Local = Build (compile ×3 VERT) ; preuve = CI `40284555439` ✅.
 
-=== Session 242 — PLT-MAINTAIN (découplage test/prod)
+== Session 242 — PLT-MAINTAIN (découplage test/prod)
 
 Session 242 (2026-10-13) : seam `plantuml.runtime.RuntimeEnvironment` + purge de stubs morts.
 
@@ -142,7 +142,7 @@ Session 242 (2026-10-13) : seam `plantuml.runtime.RuntimeEnvironment` + purge de
   `should save for rag training` retiré (méthode no-op `saveForRagTraining` supprimée).
 * Net unit : **+5**. Local = Build (compile ×3 VERT) ; preuve = CI.
 
-=== Session 240 — FIX-BASELINE `FilePermission` (durcissement environnemental)
+== Session 240 — FIX-BASELINE `FilePermission` (durcissement environnemental)
 
 Session 240 (2026-10-12) : dette S-030 soldée.
 
@@ -154,7 +154,7 @@ Session 240 (2026-10-12) : dette S-030 soldée.
 * Preuve CI run `38282908466` (commit `7778e68`) — **4/4 `File permissions` PASSED** (non skippés).
 * Local = Build : `compileFunctionalTestKotlin` VERT. **Tests = CI**.
 
-=== Session 239 — GBL-010 G-3 (câblage des notes dans le port de traduction)
+== Session 239 — GBL-010 G-3 (câblage des notes dans le port de traduction)
 
 Session 239 (2026-10-12) : le port de traduction traduit le texte des notes PlantUML.
 
@@ -167,7 +167,7 @@ Session 239 (2026-10-12) : le port de traduction traduit le texte des notes Plan
 * Local = Build : 3 source sets `compile*Kotlin` + `assemble` + `validatePlugins` **VERTS**.
   **Tests = CI** (preuve = run CI).
 
-=== Session 238 — Notes PlantUML + FT preflight (PLT-AGENT) + drift
+== Session 238 — Notes PlantUML + FT preflight (PLT-AGENT) + drift
 
 Session 238 (2026-10-12).
 
@@ -183,7 +183,7 @@ Session 238 (2026-10-12).
 * Local = Build : 3 source sets `compile*Kotlin` + `assemble` + `validatePlugins` **VERTS**.
   **Tests = CI** (preuve = run CI).
 
-=== Session 237 — GBL-010 G-3 (correction d'un bloc PlantUML : déterministe + IA)
+== Session 237 — GBL-010 G-3 (correction d'un bloc PlantUML : déterministe + IA)
 
 Session 237 (2026-10-12) : la feuille `[plantuml]` corrige les blocs non convergés.
 Baby-step DDD/TDD/BDD.
@@ -199,7 +199,7 @@ Baby-step DDD/TDD/BDD.
 * Local = Build : 3 source sets `compile*Kotlin` + `assemble` + `validatePlugins` **VERTS**.
   **Tests = CI** (preuve = run CI).
 
-=== Session 236 — GBL-010 G-3b (feuille PlantUML : statut par bloc + version toolchain)
+== Session 236 — GBL-010 G-3b (feuille PlantUML : statut par bloc + version toolchain)
 
 Session 236 (2026-10-12) : la feuille `[plantuml]` expose son statut + la version toolchain
 à l'arbre unifié (G-4). Baby-step DDD/TDD/BDD.
@@ -215,7 +215,7 @@ Session 236 (2026-10-12) : la feuille `[plantuml]` expose son statut + la versio
 * Local = Build : 3 source sets `compile*Kotlin` + `assemble` + `validatePlugins` **VERTS**.
   **Tests = CI** (preuve = run CI).
 
-=== Session 235 — PLT-CONTEXT US-4 (CTX-04 wiring `DiagramProcessor`)
+== Session 235 — PLT-CONTEXT US-4 (CTX-04 wiring `DiagramProcessor`)
 
 Session 235 (2026-10-12) : injection du contexte augmenté dans le prompt de génération ;
 clôt l'EPIC PLT-CONTEXT 4/4. Baby-step DDD/TDD/BDD 3 niveaux.
@@ -234,7 +234,7 @@ clôt l'EPIC PLT-CONTEXT 4/4. Baby-step DDD/TDD/BDD 3 niveaux.
 * Local = Build : 3 source sets `compile*Kotlin` + `assemble` + `validatePlugins`
   **VERTS**. **Tests = CI** (preuve = run CI).
 
-=== Session 234 — PLT-CONTEXT US-3 (CTX-03 collecteur `collectPlantumlAugmentedContext`)
+== Session 234 — PLT-CONTEXT US-3 (CTX-03 collecteur `collectPlantumlAugmentedContext`)
 
 Session 234 (2026-10-12) : collecteur du contexte augmenté + provenance (D-6),
 patron capsule. Baby-step DDD/TDD/BDD 3 niveaux.
@@ -254,7 +254,7 @@ patron capsule. Baby-step DDD/TDD/BDD 3 niveaux.
 * Local = Build : `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`
   + `assemble` + `validatePlugins` **VERTS**. **Tests = CI** (preuve = run CI).
 
-=== Session 226 — GBL-010 G-3 (intégrité de label PlantUML)
+== Session 226 — GBL-010 G-3 (intégrité de label PlantUML)
 
 Session 226 (2026-10-11) : feuille `[plantuml]` de l'arbre de traduction.
 `plantuml.repair.PlantumlLabelIntegrity` (objet pur) — `escapeNewlines`
@@ -271,7 +271,7 @@ Session 226 (2026-10-11) : feuille `[plantuml]` de l'arbre de traduction.
 * Preuve réelle : source EN 0125 gelée avec label cassé (retour-ligne réel) vs FR `\n`.
 * Comportement du port inchangé (round-trip `@plantuml-roundtrip` préservé).
 
-=== Session 217 — FIX-BASELINE (fixtures cucumber, TEST-only)
+== Session 217 — FIX-BASELINE (fixtures cucumber, TEST-only)
 
 Session 217 (2026-09-10) : les 3 échecs cucumber **préexistants** de HEAD
 sont corrigés — baseline cucumber désormais VERTE. Correctifs **TEST-only**
@@ -299,7 +299,7 @@ Couverture non impactée : Kover 83.26% (aucun code production modifié).
 Le FAIL functional préexistant `PlantumlFunctionalSuite$FilePermission`
 (S-030) reste hors périmètre FIX-BASELINE (hors cucumber).
 
-=== Session 216 — RENAME-5 (fixtures + KDoc)
+== Session 216 — RENAME-5 (fixtures + KDoc)
 
 Session 216 (2026-09-08) : RENAME-5 exécuté — `"FPA"` → `"QUALIOPI"` dans
 2 fixtures tests (`NonTranslatableTermRegistryTest`, `NonTranslatableTermRegistryLoaderTest`)
@@ -310,14 +310,14 @@ préexistant connu S-030), `cucumberTest` 131 tests / 3 FAIL **préexistants**
 (Attempt History Tracking ×2, RAG Pipeline ×1 — stash-confirmés à HEAD)
 / 12 SKIP. Kover 83.26% ≥ 75%. `publishToMavenLocal` VERT. Zéro régression.
 
-=== Session 188 — Gouvernance pure
+== Session 188 — Gouvernance pure
 
 Session 188 (2026-08-15) : audit version + EPIC PUB publish 0.0.3 ajouté
 au backlog. Zéro code de production modifié, zéro test modifié. Baseline
 préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 (SKIPPED si Ollama absent). Kover 83.26% ≥ 75%. Zéro régression.
 
-=== Résumé Global
+== Résumé Global
 
 * **Total tests unitaires** : 2537/2537 PASS (0 failure) Session 176 — +9 FreemiumWeightCalculator vs S174 ✅
 * **Tests fonctionnels GradleRunner KG** : 15/15 PASSED ✅
@@ -341,7 +341,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 * **Kover main+functionalTest** : N/A — functionalTest exclu du calcul
 * **Cucumber** : 128 PASS, 0 FAIL, 9 SKIP (Session 176), timeout 15min + 3 @realllm SKIPPED (S179)
 
-=== Nouveaux Tests — Session 179 (EP-2 Tests production-close)
+== Nouveaux Tests — Session 179 (EP-2 Tests production-close)
 
 * **Feature 22 `22_real_llm.feature`** (3 scénarios Cucumber `@realllm`) :
   - Generate class diagram from real Ollama model
@@ -356,7 +356,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
   `realOllamaInstanceIsRunningWithSmollmModel()` (redondant avec
   `realOllamaInstanceIsRunningWithModel({word})`) supprimé. 1 step definition retirée.
 
-=== Nouveaux Tests — Session 176 (EP-3 FreemiumWeightCalculator)
+== Nouveaux Tests — Session 176 (EP-3 FreemiumWeightCalculator)
 
 * **FreemiumWeightCalculatorTest** (9 tests unitaires) : disabled quand ratio=0, enabled quand ratio>0, static weight quand disabled, rejet ratio invalide, FREE key × freemiumRatio, ENTERPRISE key × (1-freemiumRatio), PRO key × (1-freemiumRatio), weight décroît avec usage, floor à 0 quota épuisé, ratio=1.0 FREE full/paid zero
 * **14_api_key_pool.feature** (+4 scénarios `@freemium`) : ratio disabled → ENTERPRISE, ratio 0.5 → ENTERPRISE, ratio 1.0 → FREE, usage 50% → second key
@@ -364,7 +364,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 * 4/4 Cucumber @freemium PASS ✅
 * Suite unitaire apikey complète verte (zéro régression) ✅
 
-=== Nouveaux Tests — Session 176 (EP-2 RealLlmSteps)
+== Nouveaux Tests — Session 176 (EP-2 RealLlmSteps)
 
 * **RealLlmSteps.kt** (nouveau, ~150 lignes) : step definitions pour `@real-llm` Cucumber scenarios
   - `ensureOllama()` + `assumeTrue()` pour skip si Ollama indisponible
@@ -372,7 +372,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
   - Assertions : valid diagram, PNG, embeddings, prompt deleted, BUILD SUCCESSFUL
 * Steps renommés pour éviter collisions avec steps mock existants
 
-=== Nouveaux Tests — Session 174 (QW-1 + QW-2 + EP-1 incremental maturity)
+== Nouveaux Tests — Session 174 (QW-1 + QW-2 + EP-1 incremental maturity)
 
 * **DiagramProcessorErrorHandlingTest.kt** (+2 tests) :
   - `should parse LLM JSON validation response into ValidationFeedback` — parse score=9, feedback, recommendations
@@ -388,7 +388,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 * **Cucumber complet** : 122 PASS / 0 FAIL / 9 SKIP (zéro échec — première fois depuis S169)
 * `./gradlew koverThresholdCheck` PASS 83.26%
 
-=== Nouveaux Tests — Session 167 (Fix Bug Feature 18 MessageFormat Quoting)
+== Nouveaux Tests — Session 167 (Fix Bug Feature 18 MessageFormat Quoting)
 
 * **I18nErrorSteps.kt** (1 ligne modifiée) : `PlantumlMessages.get()` → `PlantumlMessages.format(key, language, "")` — aligne le test sur le comportement de production (MessageFormat résout `''plantuml''` → `'plantuml'`)
 * Zéro fichier de production modifié
@@ -401,7 +401,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 * Zéro régression : 1312 unitaires 0 failure, 12/12 Cucumber boundary PASS (111 steps)
 * Zéro production modifié : US-BND-7 est pure vérification BDD end-to-end (le pipeline existait déjà)
 
-=== Nouveaux Tests — Session 165 (US-BND-6 NonTranslatableTermRegistry)
+== Nouveaux Tests — Session 165 (US-BND-6 NonTranslatableTermRegistry)
 
 * **NonTranslatableTermRegistryTest** (3 tests unitaires) : register+detect, not-detected unregistered, bulk registration
 * **NonTranslatableTermRegistryLoaderTest** (3 tests unitaires) : single term YAML, multiple terms YAML, blank YAML → registry vide
@@ -410,7 +410,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 * **BoundarySteps.kt** (+2 Given steps) : `aTranslationResolverWithFrGlossaryAndNonTranslatableTerm`, `aTranslationResolverWithFrGlossaryRegisteringBorrowAndNonTranslatableTerm` + import `NonTranslatableTermRegistry`
 * Zéro régression : param `nonTranslatableRegistry? = null` optionnel, suite unitaire complète verte (1303+)
 
-=== Nouveaux Tests — Session 164 (US-BND-5 DiagramProcessor structural strings i18n)
+== Nouveaux Tests — Session 164 (US-BND-5 DiagramProcessor structural strings i18n)
 
 * **DiagramProcessorBoundaryTest** (3 tests unitaires) : titre "Generated Diagram" traduit quand resolver fourni, label "System" rectangle traduit, prompt préservé en description
 * **21_i18n_translation_boundary.feature** (+1 scénario `@boundary @diagram-processor`) : DiagramProcessor structural labels via resolver (5 steps Given/When/Then)
@@ -424,7 +424,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 * **20_cross_provider_fallback.feature** (5 scénarios Cucumber `@cross-provider` EN only) : primary provider retourné, fallback au suivant, fallback à travers 2 saturés vers 3e, null si tout saturé, skip providers absents
 * **CrossProviderFallbackSteps.kt** (12 steps Given/When/Then) : orchestrateur + provider pools + sélection + assertions ordinales
 
-=== Nouveaux Tests — Session 161 (EPIC 13 TieredRotationStrategy, 4 étapes A→B→C→D)
+== Nouveaux Tests — Session 161 (EPIC 13 TieredRotationStrategy, 4 étapes A→B→C→D)
 
 * **KeyTierTest** (6 tests) : enum 3 valeurs, noms corrects, `ApiKeyEntry.tier` défaut FREE, tier explicite ENTERPRISE, `weight` défaut 1, weight explicite 5
 * **TieredRotationStrategyTest** (5 tests) : ENTERPRISE d'abord, PRO si pas Enterprise, FREE si seulement FREE, weight intra-tier descendant, `IllegalArgumentException` si liste vide
@@ -434,7 +434,7 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 * **TieredRotationFunctionalTest** (5 tests fonctionnels) : ENTERPRISE d'abord + audit log, descente complète ent→pro→free, weight intra-tier, quota exceeded loggé, retourne clé même si tout saturé
 * **19_tiered_rotation.feature** (7 scénarios Cucumber `@tiered`) : Enterprise d'abord, PRO fallback, FREE si seulement FREE, weight intra-tier, descente ent→pro, fallback FREE quand enabled, blocage descente FREE quand disabled
 
-=== Nouveaux Tests — Session 160 (Fix 5 tests unitaires régression)
+== Nouveaux Tests — Session 160 (Fix 5 tests unitaires régression)
 
 * **GenerateDiagramDocsTaskTest** (ligne 136) : `assertEquals("plantuml", docsTask.group)` → `assertEquals("info", ...)` — group i18nisé par US-I18N-2 (task.docs.group=info)
 * **ModelsDataClassTest** (ligne 49) : `assertEquals("smollm:135m", config.modelName)` → `assertEquals("gpt-oss:120b-cloud", ...)` — défaut SEC-1 purge deepseek
@@ -444,29 +444,29 @@ préservée : 2537 unitaires + 128 Cucumber (0 FAIL, 9 SKIP) + 3 @realllm
 * **0 fichier de production modifié** — 5 fichiers de test adaptés au nouveau comportement (i18n + SEC-1)
 * **1210/1210 PASS** validé via `./gradlew test --rerun-tasks` + parsing XML `tests=1210 failures=0 errors=0`
 
-=== Nouveaux Tests — Session 151 (PLT-I18N US-3 Lifecycle Messages)
+== Nouveaux Tests — Session 151 (PLT-I18N US-3 Lifecycle Messages)
 
 * **LifecycleMessagesI18nTest** : 760 tests unitaires (74 clés lifecycle × 10 langues + 20 format tests) — 760/760 PASS
 * **17_i18n_lifecycle_messages.feature** : 2 scénarios Cucumber (fr + en) — compile OK, Cucumber runner timeout (mock LLM lent)
 * **I18nSteps.kt** : +1 step definition (outputShouldContainI18nLifecycleMessage)
 
-=== Nouveaux Tests — Session 150 (PLT-I18N US-2 Task Descriptions)
+== Nouveaux Tests — Session 150 (PLT-I18N US-2 Task Descriptions)
 
 * **TaskDescriptionsI18nTest** : 16 tests unitaires (6 tâches × 10 langues) — 16/16 PASS
 * **16_i18n_task_descriptions.feature** : 2 scénarios Cucumber (fr + en) — compile OK, non exécuté (Cucumber runner timeout mock LLM)
 * **I18nSteps.kt** : +2 step definitions (runTask, outputShouldContainI18nTaskDescription)
 
-=== Nouveaux Tests — Session 149 (PLT-I18N US-0 BDD + US-1)
+== Nouveaux Tests — Session 149 (PLT-I18N US-0 BDD + US-1)
 
 * **PlantumlMessagesTest** : 23 tests unitaires (forLanguage 10 langues, get, format, fallback, MissingResourceException) — 23/23 PASS
 * **15_i18n_language_switch.feature** : 8 scénarios Cucumber (default en, CLI override fr, YAML zh, gradle.properties es, env var hi, fallback xx, fallback YAML invalid, supportedLanguages) — compilent, non exécutables (blocage codebase-plugin:0.0.2 dans includeBuild)
 * **I18nSteps.kt** : 6 step definitions Cucumber
 
-=== Blocage résolu — Plugin ID mismatch
+== Blocage résolu — Plugin ID mismatch
 
 Plugin ID `com.cheroliv.plantuml` → `education.cccp.plantuml` répercuté dans 11 fichiers de test (PlantumlWorld.kt + 10 tests). 37 occurrences corrigées. ✅
 
-=== Knowledge Graph — Couverture par Composant
+== Knowledge Graph — Couverture par Composant
 
 |===
 | Composant | Tests | Scénarios couverts
@@ -477,14 +477,14 @@ Plugin ID `com.cheroliv.plantuml` → `education.cccp.plantuml` répercuté dans
 | KnowledgeGraphDiagramFunctionalTest | 15 | GradleRunner — graph.json absent, format graphify natif, labels propres (régression toString), confidence string, résolution ID→label, filtres (community/edgeTypes/maxNodes/minConfidence/nodeTypes/outputDir), PNG générée, graph vide, format legacy, JSON corrompu, filtre community inexistant
 |===
 
-=== Bugs découverts par les tests (Session 127-128)
+== Bugs découverts par les tests (Session 127-128)
 
 1. **Renderer** : `$node.name` string interpolation → `${node.name}` (affichait toString()) — détecté visuellement, pas par les tests unitaires (code source correct, JAR mavenLocal périmé)
 2. **Parser** : Résolution ID→label manquante (edges référençaient des IDs, pas des labels)
 3. **Parser** : `confidence` asDouble() sur string retournait 0.0 (Jackson default, pas null)
 4. **JAR mavenLocal** : Code source corrigé mais JAR non republié → consommateur utilisait ancienne version buggée
 
-=== Couverture fonctionnelle (Session 128)
+== Couverture fonctionnelle (Session 128)
 
 Les 15 tests fonctionnels GradleRunner couvrent les user journeys critiques :
 
@@ -505,7 +505,7 @@ Les 15 tests fonctionnels GradleRunner couvrent les user journeys critiques :
 | JSON corrompu → échec | test 14 | ✅
 | Filtre community inexistant → diagramme vide | test 15 | ✅
 
-=== Couche fine-tuning SmolLM2 (Session 142)
+== Couche fine-tuning SmolLM2 (Session 142)
 
 3 tests testcontainers Python (@Tag("fine-tune"), `-Ptest.tags="fine-tune"`):
 
@@ -516,7 +516,7 @@ Les 15 tests fonctionnels GradleRunner couvrent les user journeys critiques :
 | missing model directory → non-zero exit | ✅ PASS (Session 143)
 |===
 
-=== Couche real-llm (Session 142)
+== Couche real-llm (Session 142)
 
 6 tests Ollama local (@Tag("real-llm"), `-Ptest.tags="real-llm"`):
 
@@ -528,7 +528,7 @@ Les 15 tests fonctionnels GradleRunner couvrent les user journeys critiques :
 | HealthCheck | 3 | Non exécuté
 |===
 
-=== Lacunes identifiees (Session 142)
+== Lacunes identifiees (Session 142)
 
 * ✅ Testcontainer wait strategy fixe Session 143 — Wait.forLogMessage + echo READY, migration trl 1.4.0, logging stdout, pip→uv
 * **Compilation warnings** : `@Order` ineffective sur nested classes sans `@TestClassOrder(OrderAnnotation::class)`
@@ -536,7 +536,7 @@ Les 15 tests fonctionnels GradleRunner couvrent les user journeys critiques :
 * ~~**Tests unitaires renderer** : `cleanLabel()`, `nodeTypes` filter, `isMethodNode()` non couverts~~ ✅ **COMBLÉS Session 130** — 15 tests ajoutés
 * **Test de régression mavenLocal** : Aucun test ne vérifie que le JAR publié correspond au code source — c'est un problème de processus, pas de code
 
-=== Session 224 — PLT-CR3-2 probe de sortie diagramme (6 unit + 4 BDD)
+== Session 224 — PLT-CR3-2 probe de sortie diagramme (6 unit + 4 BDD)
 
 |===
 | Couche | Tests | État
@@ -546,7 +546,7 @@ Les 15 tests fonctionnels GradleRunner couvrent les user journeys critiques :
 
 Couverture : +1 fichier production (`DiagramOutputProbe.kt`), +6 unit, +1 feature, +1 steps.
 
-=== Session 223 — PLT-CR3-1 modèles HuggingFace/Groq (4 unit + 4 BDD)
+== Session 223 — PLT-CR3-1 modèles HuggingFace/Groq (4 unit + 4 BDD)
 
 |===
 | Couche | Tests | État
@@ -556,7 +556,7 @@ Couverture : +1 fichier production (`DiagramOutputProbe.kt`), +6 unit, +1 featur
 
 Couverture : +1 fichier production (`ProviderModelResolver.kt`), +4 unit, +1 feature, +1 steps.
 
-=== Session 222 — US-5 toolchain gouvernée (3 unit + 2 BDD)
+== Session 222 — US-5 toolchain gouvernée (3 unit + 2 BDD)
 
 Nouveau domaine `plantuml.toolchain` : garde anti-drift de la version
 asciidoctor-diagram/plantuml de référence (D6).
@@ -571,7 +571,7 @@ Couverture : +1 fichier production (`PlantUmlToolchain.kt`, objet pur + value
 object), +1 fichier test unit, +1 feature, +1 steps. Tags non filtrés →
 feature exécuté (contrôle anti « test fantôme », leçon Queens S-269).
 
-=== Session 233 — PLT-CONTEXT US-1/2 (6 unit + 3 BDD)
+== Session 233 — PLT-CONTEXT US-1/2 (6 unit + 3 BDD)
 
 Nouveau domaine `plantuml.context` (EPIC PLT-CONTEXT) : le contrat N0
 `contracts.context.*` est adopté (CTX-01) et l'assembleur pur `PlantumlContextBuilder`
@@ -587,7 +587,7 @@ Couverture : +2 fichiers production (`PlantumlContextBuilder.kt`, `PlantumlConte
 data class), +6 unit, +1 feature, +1 steps. Contrat N0 `codebase-contracts:0.0.2`
 (seam provider-agnostique ; moteur = N1 codebase, wiring = CTX-03/04 à venir).
 
-=== Session 230 — PLT-AGENT DIA-01→07 (+37 unit + 18 BDD)
+== Session 230 — PLT-AGENT DIA-01→07 (+37 unit + 18 BDD)
 
 Nouveau domaine pur `plantuml.agent` (EPIC PLT-AGENT) : techniques portées de
 `docToolChain/diag-agent` sur l'infra HTOWN native (Kroki/MCP rejetés).
