@@ -31,10 +31,14 @@ plugins {
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
 dependencies {
+    // Issue #5 — build-time only: publishing the platform pushed its
+    // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.248"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.248"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.248"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
     }
 }
 
@@ -45,7 +49,8 @@ version =
         .get()
 
 dependencies {
-    implementation(kotlin("stdlib-jdk8"))
+    // Issue #5 — the stdlib is provided by the Gradle runtime; never publish it.
+    compileOnly(kotlin("stdlib-jdk8"))
 
     implementation(gradleApi())
     implementation(gradleKotlinDsl())
@@ -72,10 +77,11 @@ dependencies {
     // Testcontainers for RAG integration (CollectPlantumlIndexTask uses PostgreSQLContainer)
     implementation(libs.testcontainers.pg)
 
-    // Jackson for JSON serialization (using BOM versions)
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
-    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+    // Jackson for JSON serialization (versions pinned in the local catalogue: the
+    // BOM is build-time only now, so no dependency may stay versionless).
+    implementation(libs.jackson.module.kotlin)
+    implementation(libs.jackson.dataformat.yaml)
+    implementation(libs.jackson.datatype.jsr310)
 
     // Coroutines - IMPORTANT for the asynchronous tests
     testImplementation(libs.bundles.coroutines)
