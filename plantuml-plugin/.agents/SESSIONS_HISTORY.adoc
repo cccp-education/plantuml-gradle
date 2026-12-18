@@ -1,5 +1,10 @@
 = Historique des Sessions
 
+== Session 269 — 2026-12-18
+
+Titre:: Release 0.0.24 (train 0.0.250)
+Correctif issue #5 publié Central + Portal (bundle bab7f52e), tag v0.0.24 ; CI 50277476943 verte.
+
 == Session 250 (2026-11-09) — Release 0.0.17 préparée, bloquée quota Sonatype
 
 Tentative de propagation de PLT-OUT-1→4 via le DAG MEMPHIS. **Gouvernance corrigée**

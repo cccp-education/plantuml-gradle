@@ -1,5 +1,8 @@
 = Index des Sessions — PlantUML Gradle Plugin
 
+
+
+_Derniere mise a jour_ : 2026-12-18 — Session 269 — Release 0.0.24 (train 0.0.250). Correctif issue #5 publié Central + Portal (bundle bab7f52e), tag v0.0.24 ; CI 50277476943 verte.
 _Regles absolues_ : voir `AGENT.adoc` section "Regles Absolues"
 
 _Derniere mise a jour_ : 2026-12-16 — Session 266 — hygiène AsciiDoc (0 ERROR/0 WARNING sur `INDEX.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`)._

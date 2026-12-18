@@ -1,0 +1,21 @@
+= Session 269 — Release 0.0.24 (train 0.0.250)
+:session: 269
+:borough: HTOWN — plantuml-gradle
+:date: 2026-12-18
+
+== Mission
+Publier le correctif issue #5 (frontière `kotlin-stdlib`) au train `0.0.250`,
+en tête du sous-graphe document/bakery.
+
+== Livré
+* Re-pin catalogue/BOM `0.0.249 → 0.0.250` ; toml local `plantuml 0.0.23 → 0.0.24`.
+* `plantuml-plugin 0.0.24` publié **Central** (bundle `bab7f52e`) + **Portal**,
+  tag `v0.0.24`.
+* POM : aucune dépendance `kotlin-stdlib`, aucun `dependencyManagement`.
+
+== Preuves
+* `compileKotlin`/`compileTestKotlin` VERTS.
+* CI `test.yml` `50277476943` ✅.
+
+== Reste
+* Document `0.0.47` et bakery `0.0.84` re-pinnés dans la même vague.

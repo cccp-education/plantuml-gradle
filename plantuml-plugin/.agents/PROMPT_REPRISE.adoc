@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 266
+:session: 269
 :date: 2026-12-16
 :etat: ✅ S-266 — hygiène AsciiDoc : 0 ERROR/0 WARNING (INDEX.adoc, TEST_COVERAGE_ANALYSIS.adoc). Kotlin 2.5.0 aligné. ✅ S-263 — PLT-SPLIT-SURFACES livré ; release `0.0.22` (Central + Portal), catalogue MEMPHIS `0.0.164`.
 :epic_actif: aucun
@@ -35,3 +35,8 @@
 == Cloture session — catalogue 0.0.249 (2026-12-18)
 * Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `90b7c0c`), CI verte. Surface consommateur modifiee ? oui (build pin).
 * Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
+
+== Clôture S-269 — Release 0.0.24 (train 0.0.250)
+
+Correctif issue #5 publié Central + Portal (bundle bab7f52e), tag v0.0.24 ; CI 50277476943 verte.
+Rapport : `.agents/sessions/269-release-0.0.24-train-0.0.250.adoc`.

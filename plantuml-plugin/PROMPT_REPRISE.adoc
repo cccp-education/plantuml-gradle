@@ -1,5 +1,5 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 262
+:session: 269
 :date: 2026-12-04
 :etat: ✅ S-261 — PLT-OUT-5 : résidu ciblé par langue + shield chemin ; release 0.0.20 (Central + Portal).
 :epic_actif: aucun
@@ -19,3 +19,8 @@
 
 * Local = Build, Tests = CI ; canal dual Central + Portal (`-Pchannel=central`).
 * Zéro secret ; English only code/tests/features.
+
+== Clôture S-269 — Release 0.0.24 (train 0.0.250)
+
+Correctif issue #5 publié Central + Portal (bundle bab7f52e), tag v0.0.24 ; CI 50277476943 verte.
+Rapport : `.agents/sessions/269-release-0.0.24-train-0.0.250.adoc`.
