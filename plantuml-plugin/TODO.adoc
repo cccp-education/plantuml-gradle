@@ -90,3 +90,4 @@ des mocks.
 → **EP-2** ✅ TERMINÉ S179 : `plantuml.real.test` + `plantuml-real-context.yml`
 (gitignoré) + workflow `real_llm_test.yml` (secrets). Les scénarios `@real-llm` /
 `@realllm` s'exécutent sur demande (`-Ptest.tags="real-llm"`, `-Pcucumber.tags="@realllm"`).
+* [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-270.

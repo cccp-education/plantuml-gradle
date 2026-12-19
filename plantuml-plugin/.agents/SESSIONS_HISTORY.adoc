@@ -378,3 +378,5 @@ BUMP-KLG-3 : `langchain4j 1.22.0` / beta `1.22.0-beta32` ; CI verte.
 `INDEX.adoc` + `TEST_COVERAGE_ANALYSIS.adoc` réparés (structure AsciiDoc),
 chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commits `175ad5d`,
 `3cc7c69`. Rapport `.agents/sessions/266-hygiene-asciidoc.adoc`.
+
+[2026-12-19] Session 270 — **Re-pin catalogue/BOM 0.0.251** (train bakery 0.0.85) : `workspace-catalog` et `workspace-bom` 0.0.250 → 0.0.251 ; `help` VERT ; aucun code modifié. Rapport `.agents/sessions/270-catalog-0.0.251.adoc`.

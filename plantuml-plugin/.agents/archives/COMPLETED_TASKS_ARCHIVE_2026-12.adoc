@@ -1,5 +1,13 @@
 = Archive des tâches complétées — Décembre 2026 (plantuml)
 
+== Session 270 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
+
+=== Fait
+* Catalogue/BOM `0.0.250 → 0.0.251` (train bakery `0.0.85`) ; `help` VERT.
+
+=== Prochaine session
+* Suivre le prochain delta bakery (`0.0.86`) si la surface change.
+
 == Session 263 — 2026-12-04 — PLT-SPLIT-SURFACES : découpage labels/notes/parenthèses
 
 === Fait

@@ -1098,3 +1098,5 @@ depuis un commit antérieur à la garde de langue `PLT-OUT-3` (contenu ≠ Centr
 → revert de la consommation bakery ; release `0.0.17` depuis HEAD planifiée
 (US-3c). Rapport `.agents/sessions/253-cnv-17-jitpack-channel.adoc`. EPIC
 transversal : `conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.adoc`.
+
+* [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-270.
