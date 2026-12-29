@@ -17,3 +17,8 @@
 * `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
   VERTS (1 warning de test préexistant). Aucun test local, zéro secret.
 * Aucun bump/publication/tag. Surface consommateur : **non**.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/plantuml-gradle` → run `52453627117`
+  **verte** (commit `9a1cbe7`).
