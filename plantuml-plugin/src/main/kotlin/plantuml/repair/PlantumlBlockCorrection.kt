@@ -9,7 +9,7 @@ package plantuml.repair
  *                    when a correction converged, otherwise the initial status).
  * @property strategy the rule that produced the correction.
  */
-data class PlantumlBlockCorrection(
+public data class PlantumlBlockCorrection(
     val source: String,
     val status: PlantumlBlockStatus,
     val strategy: PlantumlCorrectionStrategy,

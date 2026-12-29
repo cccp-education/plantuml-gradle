@@ -22,7 +22,7 @@ import java.io.File
  *
  * @param graphFile Path to the graph JSON file (typically `graphify-out/graph.json`)
  */
-class KnowledgeGraphParser(
+public class KnowledgeGraphParser(
     private val graphFile: File,
 ) {
     private val mapper = ObjectMapper()
@@ -33,7 +33,7 @@ class KnowledgeGraphParser(
      * @return The parsed knowledge graph
      * @throws IllegalArgumentException if the graph file does not exist
      */
-    fun parse(): KnowledgeGraph =
+    public fun parse(): KnowledgeGraph =
         parseEither().fold(
             ifLeft = { error -> throw error.toException() },
             ifRight = { graph -> graph },
@@ -46,7 +46,7 @@ class KnowledgeGraphParser(
      * once by [parse] (same messages, same `JsonParseException` for malformed
      * input).
      */
-    fun parseEither(): Either<KnowledgeGraphParseError, KnowledgeGraph> {
+    public fun parseEither(): Either<KnowledgeGraphParseError, KnowledgeGraph> {
         if (!graphFile.exists()) {
             return KnowledgeGraphParseError
                 .FileNotFound(

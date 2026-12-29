@@ -46,7 +46,7 @@ class PlantumlNoteTranslationFunctionalTest {
         val outcome = translate(adapter, "@startuml\nnote \"Bonjour\" as N1\nA -> B\n@enduml")
 
         assertTrue(outcome is PlantUmlTranslationOutcome.Translated)
-        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        val raw = outcome.block.raw
         assertTrue(raw.contains("note \"Hello \\\"World\\\"\" as N1"), raw)
         assertTrue(raw.contains("A -> B"), "the rest of the diagram must survive: $raw")
     }
@@ -62,7 +62,7 @@ class PlantumlNoteTranslationFunctionalTest {
         val outcome = translate(adapter, "@startuml\nnote \"Warning: see below\" as N1\nA -> B\n@enduml")
 
         assertTrue(outcome is PlantUmlTranslationOutcome.Translated)
-        val raw = (outcome as PlantUmlTranslationOutcome.Translated).block.raw
+        val raw = outcome.block.raw
         assertTrue(raw.contains("note \"Attention : voir ci-dessous\" as N1"), raw)
         assertTrue(PlantumlSyntaxValidatorAdapter().validate(raw) is SyntaxValidationResult.Valid)
     }
@@ -84,7 +84,7 @@ class PlantumlNoteTranslationFunctionalTest {
         assertTrue(outcome is PlantUmlTranslationOutcome.Preserved)
         assertEquals(
             "translation breaks PlantUML syntax — source block preserved",
-            (outcome as PlantUmlTranslationOutcome.Preserved).reason,
+            outcome.reason,
         )
     }
 }

@@ -10,11 +10,11 @@ import plantuml.agent.DiagramSubtypeDetector.Subtype
  * are classpath resources under `plantuml/examples` (one `.puml` per subtype), so
  * the object is I/O-free beyond a bundled resource read.
  */
-object DiagramExampleCatalog {
+public object DiagramExampleCatalog {
     private const val DIR = "/plantuml/examples"
 
     /** Resource file name for a subtype, or `null` when there is no example. */
-    fun resourceName(subtype: Subtype): String? =
+    public fun resourceName(subtype: Subtype): String? =
         when (subtype) {
             Subtype.CONTEXT -> "context.puml"
             Subtype.CONTAINER -> "container.puml"
@@ -26,7 +26,7 @@ object DiagramExampleCatalog {
         }
 
     /** Returns the canonical example for [subtype], or `null` when none applies. */
-    fun selectExample(subtype: Subtype): String? {
+    public fun selectExample(subtype: Subtype): String? {
         val name = resourceName(subtype) ?: return null
         return DiagramExampleCatalog::class.java
             .getResourceAsStream("$DIR/$name")

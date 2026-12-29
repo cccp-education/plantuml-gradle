@@ -16,7 +16,7 @@ package plantuml.repair
  *                   newline (the D2 / CHE-DIAGRAM defect). Repairable by
  *                   [PlantumlLabelIntegrity.repair].
  */
-enum class PlantumlBlockStatus {
+public enum class PlantumlBlockStatus {
     MISSING,
     PENDING,
     TRANSLATED,

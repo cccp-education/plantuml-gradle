@@ -8,9 +8,9 @@ package plantuml.agent
  * two consecutive reviews carry the same feedback (no progress), honouring the Loi de
  * l'Économie d'Encre: never burn an LLM/vision call that cannot change the outcome.
  */
-object DesignConvergence {
+public object DesignConvergence {
     /** True when the current feedback is identical to the previous one (no progress). */
-    fun isConverged(
+    public fun isConverged(
         previous: String?,
         current: String,
     ): Boolean {

@@ -16,7 +16,7 @@ package plantuml.context
  * @property tokens     estimated token count (N0
  *                      [contracts.context.ContextChannel.estimateTokens]).
  */
-data class ProvenanceSource(
+public data class ProvenanceSource(
     val fileName: String,
     val chars: Int = 0,
     val tokens: Int = 0,

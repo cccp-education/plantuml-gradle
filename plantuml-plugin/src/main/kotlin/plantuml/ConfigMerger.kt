@@ -7,7 +7,7 @@ import java.io.File
  * Merges configuration from three sources with priority:
  * gradle.properties < YAML file < CLI parameters
  */
-object ConfigMerger {
+public object ConfigMerger {
     /**
      * Source precedence for a scalar field: CLI > env > YAML > gradle.properties.
      * A source whose value equals [default] is treated as "unset" (this is the
@@ -69,13 +69,13 @@ object ConfigMerger {
             modelName = firstNonEmpty(cli["langchain4j.$provider.modelName"]?.toString(), env.modelName, yaml.modelName, props.modelName),
         )
 
-    fun merge(
+    public fun merge(
         project: Project,
         yamlConfig: PlantumlConfig,
         cliParams: Map<String, Any?>,
     ): PlantumlConfig = merge(project.projectDir, yamlConfig, cliParams)
 
-    fun merge(
+    public fun merge(
         projectDir: File,
         yamlConfig: PlantumlConfig,
         cliParams: Map<String, Any?>,

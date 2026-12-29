@@ -15,14 +15,14 @@ package plantuml.service
  * rejected by the syntax gate on that ground: it is evaluated by PlantUML like
  * every other block.
  */
-object PlantUmlDiagramCatalog {
-    data class DiagramSyntax(
+public object PlantUmlDiagramCatalog {
+    public data class DiagramSyntax(
         val token: String,
         val name: String,
         val documentation: String,
     )
 
-    val SYNTAXES: List<DiagramSyntax> =
+    public val SYNTAXES: List<DiagramSyntax> =
         listOf(
             DiagramSyntax(
                 "uml",
@@ -56,13 +56,13 @@ object PlantUmlDiagramCatalog {
     private val START = Regex("""(?m)^\s*@start(\w+)\b""")
 
     /** The documented family for [token], or `null` for a family not yet listed here. */
-    fun of(token: String?): DiagramSyntax? = token?.lowercase()?.let(BY_TOKEN::get)
+    public fun of(token: String?): DiagramSyntax? = token?.lowercase()?.let(BY_TOKEN::get)
 
     /** The first `@start<token>` token of [plantumlCode], or `null`. */
-    fun firstToken(plantumlCode: String): String? = START.find(plantumlCode)?.groupValues?.get(1)
+    public fun firstToken(plantumlCode: String): String? = START.find(plantumlCode)?.groupValues?.get(1)
 
     /** Human label of [plantumlCode]'s family (documented name, else `@start<token>`). */
-    fun label(plantumlCode: String): String {
+    public fun label(plantumlCode: String): String {
         val token = firstToken(plantumlCode) ?: return "PlantUML"
         return of(token)?.name ?: "@start$token (undocumented in the catalog)"
     }

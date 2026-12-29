@@ -13,7 +13,7 @@ package plantuml.repair
  * @property status audited translation status.
  * @property owner leaf owner — always `plantuml`.
  */
-data class PlantumlBlockEntry(
+public data class PlantumlBlockEntry(
     val ref: String,
     val status: PlantumlBlockStatus,
     val owner: String = OWNER,
@@ -22,8 +22,8 @@ data class PlantumlBlockEntry(
         require(ref.isNotBlank()) { "ref must not be blank" }
     }
 
-    companion object {
+    public companion object {
         /** The single owner of the `[plantuml]` leaf in the unified tree. */
-        const val OWNER: String = "plantuml"
+        public const val OWNER: String = "plantuml"
     }
 }

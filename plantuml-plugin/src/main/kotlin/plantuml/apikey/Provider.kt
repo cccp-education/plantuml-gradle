@@ -5,7 +5,7 @@ package plantuml.apikey
  *
  * Represents supported API providers for the rotation pool.
  */
-enum class Provider {
+public enum class Provider {
     GOOGLE,
     HUGGINGFACE,
     GROQ,
@@ -23,7 +23,7 @@ enum class Provider {
  *
  * Represents different AI/ML services available from providers.
  */
-enum class ServiceType {
+public enum class ServiceType {
     TEXT_GENERATION,
     IMAGE_GENERATION,
     CODE_GENERATION,
@@ -41,7 +41,7 @@ enum class ServiceType {
  *
  * Defines how API keys are rotated within the pool.
  */
-enum class RotationStrategy {
+public enum class RotationStrategy {
     ROUND_ROBIN,
     WEIGHTED,
     LEAST_USED,
@@ -55,7 +55,7 @@ enum class RotationStrategy {
  * Represents the priority tier of an API key for tiered rotation.
  * Higher priority tiers are consumed first; lower tiers act as fallback.
  */
-enum class KeyTier {
+public enum class KeyTier {
     ENTERPRISE,
     PRO,
     FREE,

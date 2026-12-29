@@ -19,7 +19,7 @@ import com.fasterxml.jackson.module.kotlin.kotlinModule
  *     strategy: TRANSLATE
  * ```
  */
-class IdiomaticGlossaryLoader {
+public class IdiomaticGlossaryLoader {
     private val mapper =
         ObjectMapper(YAMLFactory()).apply {
             registerModule(kotlinModule())
@@ -31,7 +31,7 @@ class IdiomaticGlossaryLoader {
      * @param yaml The YAML content; blank input returns an empty glossary
      * @return The populated glossary
      */
-    fun load(yaml: String): IdiomaticGlossary {
+    public fun load(yaml: String): IdiomaticGlossary {
         val glossary = IdiomaticGlossary()
         if (yaml.isBlank()) return glossary
 

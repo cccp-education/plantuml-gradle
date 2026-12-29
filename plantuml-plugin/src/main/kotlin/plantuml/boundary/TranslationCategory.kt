@@ -7,7 +7,7 @@ package plantuml.boundary
  * - [SEMANTIC_IDENTITY]: Identifiers, class names, technical symbols — never translated
  * - [LEXICAL_FIELD]: Domain jargon (e.g., "pipeline", "rollback") — idiomatic choice
  */
-enum class TranslationCategory {
+public enum class TranslationCategory {
     PRESENTATION,
     SEMANTIC_IDENTITY,
     LEXICAL_FIELD,

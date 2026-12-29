@@ -7,7 +7,7 @@ package plantuml.boundary
  * @property line the complete physical line (the exact substring to rewrite)
  * @property text the prose part of the line (replaced in [line])
  */
-data class PlantumlProseLabel(
+public data class PlantumlProseLabel(
     val line: String,
     val text: String,
 )
@@ -32,7 +32,7 @@ data class PlantumlProseLabel(
  * owner). A code-only message is returned too; the term shield decides it has no
  * prose and skips the provider call. Pure: no I/O, no LLM, no rendering.
  */
-object PlantumlProseLabelExtractor {
+public object PlantumlProseLabelExtractor {
     /** `prefix -> suffix : message` (prefix without a colon, so notes are excluded). */
     private val SEQUENCE_MESSAGE =
         Regex("""^\s*(?<prefix>[^:]*?(?:->|<-|--|\.\.|==)[^:]*?)\s*:\s*(?<text>.+?)\s*$""")
@@ -81,7 +81,7 @@ object PlantumlProseLabelExtractor {
         )
 
     /** The prose labels of [source], in document order, distinct. */
-    fun occurrences(source: String): List<PlantumlProseLabel> {
+    public fun occurrences(source: String): List<PlantumlProseLabel> {
         val found = mutableListOf<PlantumlProseLabel>()
         var inLegend = false
         var inMindmap = false
@@ -191,5 +191,5 @@ object PlantumlProseLabelExtractor {
             .filter { it.isNotEmpty() && it.any { character -> character.isLetter() } }
 
     /** The prose texts of [source], distinct and in document order. */
-    fun texts(source: String): List<String> = occurrences(source).map { it.text }.distinct()
+    public fun texts(source: String): List<String> = occurrences(source).map { it.text }.distinct()
 }

@@ -14,7 +14,7 @@ import plantuml.service.PlantumlService
  * translation-time validator stays structural ([PlantumlSyntaxValidatorAdapter])
  * — rendering every block at translation time would be needlessly expensive.
  */
-class PlantumlEvaluatingSyntaxValidator(
+public class PlantumlEvaluatingSyntaxValidator(
     private val service: PlantumlService = PlantumlService(),
 ) : PlantUmlSyntaxValidator {
     override fun validate(plantumlCode: String): SyntaxValidationResult = service.evaluateSyntax(plantumlCode)

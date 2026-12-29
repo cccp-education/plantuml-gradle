@@ -1,0 +1,50 @@
+= Cadrage — CNV-21-4 : adoption de la convention `quality` (conventions 0.0.57)
+:session: 273
+:date: 2026-12-29
+:borough: Htown — plantuml-gradle (N2)
+
+== Contexte
+
+La convention gelée `education.cccp.build.quality` (livrée par
+`conventions-gradle 0.0.57`, cf. `CADRAGE_EPIC_CNV_21_4_SETTINGS_QUALITY.adoc`
+côté ABIDJAN) applique aux boroughs publiés les gardes jusqu'ici recopiées à la
+main : `allWarningsAsErrors`, explicit API strict sur la compilation `main`
+(`-Xexplicit-api=strict`), validation ABI Kotlin (`abiValidation()`), et
+verrouillage des dépendances (`dependencyLocking.lockAllConfigurations()`).
+
+Pattern pilote : `document-gradle` (S-347) et `bureau-gradle` (S-009) ont déjà
+adopté la convention. Le settings plugin `education.cccp.build.workspace`
+(0.0.57, catalogue 0.0.268) a été déployé sur plantuml en session 272.
+
+== Décisions
+
+* Appliquer `id("education.cccp.build.quality")` dans le bloc `plugins {}` de
+  `plantuml-plugin/build.gradle.kts` uniquement (aucune version — le jar des
+  conventions est sur le classpath via le settings plugin).
+* Aucun autre changement de build (pas de bump, pas de publication, pas de tag).
+* Rendre la surface publique explicite (modificateurs `public`, types de retour
+  et de propriétés explicites) dans `plantuml-plugin/src/main/kotlin` jusqu'à
+  `compileKotlin` vert avec `-Xexplicit-api=strict`.
+* Corriger les warnings (compilation = erreurs) en `main`, `test` et
+  `functionalTest`.
+* Générer `api/plantuml-plugin.api` via `updateKotlinAbi` et le commiter.
+* Générer `gradle.lockfile` + `settings-gradle.lockfile` via `--write-locks`.
+* Local = Build, Tests = CI : seules les tâches de compilation et les gates
+  statiques (`compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`) sont exécutées localement.
+
+== Inventaire initial
+
+* 95 fichiers Kotlin en `src/main/kotlin` répartis en 14 packages (`plantuml.*`).
+* Source sets : `main`, `test`, `functionalTest`.
+* 0 fichier `api/*.api`, 0 lockfile présent.
+* Tâches d'écriture : `updateKotlinAbi`, `dependencies --write-locks`.
+
+== Critères d'acceptation
+
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` VERTS
+  sous `allWarningsAsErrors` + explicit API strict.
+* `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS.
+* `api/plantuml-plugin.api` + lockfiles commités.
+* CI manuelle `test.yml` verte sur `cccp-education/plantuml-gradle`.
+* Surface consommateur modifiée : **non**.

@@ -49,34 +49,34 @@ import java.io.File
  * audit trail (decision D-6), mirroring the capsule patron.
  */
 @DisableCachingByDefault(because = "Augmented context collection — governance files, non-cacheable")
-abstract class CollectPlantumlAugmentedContextTask : DefaultTask() {
+public abstract class CollectPlantumlAugmentedContextTask : DefaultTask() {
     /** EAGER governance files of the consumer project (missing files skipped). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val eagerFiles: ConfigurableFileCollection
+    public abstract val eagerFiles: ConfigurableFileCollection
 
     /** RAG pgvector section content (optional). */
     @get:Input
     @get:Optional
-    abstract val ragContent: Property<String>
+    public abstract val ragContent: Property<String>
 
     /** Graphify relations section content (optional). */
     @get:Input
     @get:Optional
-    abstract val graphifyContent: Property<String>
+    public abstract val graphifyContent: Property<String>
 
     /** Codex/documentary section content (optional). */
     @get:Input
     @get:Optional
-    abstract val docsContent: Property<String>
+    public abstract val docsContent: Property<String>
 
     /** Total token budget applied across the channels. */
     @get:Input
-    abstract val tokenBudget: Property<Int>
+    public abstract val tokenBudget: Property<Int>
 
     /** Rendered augmented context artefact. */
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     /**
      * Provenance artefact (decision D-6): `build/plantuml/context-provenance.json`.
@@ -86,10 +86,10 @@ abstract class CollectPlantumlAugmentedContextTask : DefaultTask() {
      * trail of the augmented context.
      */
     @get:OutputFile
-    abstract val provenanceFile: RegularFileProperty
+    public abstract val provenanceFile: RegularFileProperty
 
     @TaskAction
-    fun run() {
+    public fun run() {
         val eager =
             eagerFiles.files
                 .filter { it.exists() }

@@ -1,5 +1,19 @@
 = Historique des Sessions
 
+== Session 273 — 2026-12-29
+
+Titre:: CNV-21-4 — adoption convention `quality` (explicit API, ABI, locking)
+`education.cccp.build.quality` (0.0.57) appliquée : 390 `public`, 9 types
+ explicites, `api/plantuml-plugin.api`, `gradle.lockfile` +
+ `settings-gradle.lockfile`, 4 warnings corrigés ; gates statiques VERTS.
+ Rapport `.agents/sessions/273-cnv-21-4-quality-adoption.adoc`.
+
+== Session 272 — 2026-12-29
+
+Titre:: CNV-21-4 rollout settings plugin `build.workspace` (0.0.57)
+Settings plugin + catalogue 0.0.268 ; CI 52453627117 verte.
+ Rapport `.agents/sessions/272-cnv-21-4-settings-plugin-rollout.adoc`.
+
 == Session 269 — 2026-12-18
 
 Titre:: Release 0.0.24 (train 0.0.250)

@@ -15,7 +15,7 @@ package plantuml.repair
  * (`"text"`) and never touches the alias. A translated quote is re-escaped
  * deterministically before writing.
  */
-data class PlantumlNote(
+public data class PlantumlNote(
     val raw: String,
     val text: String,
     val singleLine: Boolean,
@@ -45,13 +45,13 @@ data class PlantumlNote(
  *
  * Distinct, in first-seen order. Pure: no I/O, no LLM, no rendering.
  */
-object PlantumlNoteExtractor {
+public object PlantumlNoteExtractor {
     private val NOTE_START = Regex("""^\s*note\b(.*)$""")
     private val QUOTED_START = Regex("^\\s*note\\s+\"((?:[^\"\\\\]|\\\\.)*)\"")
     private val END_NOTE = Regex("""^\s*end\s*note\b""")
 
     /** The note occurrences of [source], in first-seen order. */
-    fun occurrences(source: String): List<PlantumlNote> {
+    public fun occurrences(source: String): List<PlantumlNote> {
         val collected = mutableListOf<PlantumlNote>()
         var inNote = false
         val rawBody = StringBuilder()
@@ -108,10 +108,10 @@ object PlantumlNoteExtractor {
     }
 
     /** The translatable note texts of [source], distinct and in first-seen order. */
-    fun notes(source: String): List<String> = occurrences(source).map { it.text }.distinct()
+    public fun notes(source: String): List<String> = occurrences(source).map { it.text }.distinct()
 
     /** Whether [source] carries at least one note. */
-    fun hasNotes(source: String): Boolean = occurrences(source).isNotEmpty()
+    public fun hasNotes(source: String): Boolean = occurrences(source).isNotEmpty()
 
     private fun flushInto(
         collected: MutableList<PlantumlNote>,

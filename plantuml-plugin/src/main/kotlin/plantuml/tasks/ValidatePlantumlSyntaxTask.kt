@@ -31,7 +31,7 @@ import plantuml.service.PlantumlService
  * - Missing file parameter: Logs usage instructions
  */
 @DisableCachingByDefault(because = "Validation results depend on file content which may change")
-abstract class ValidatePlantumlSyntaxTask : DefaultTask() {
+public abstract class ValidatePlantumlSyntaxTask : DefaultTask() {
     private val lang: String = PlantumlManager.resolveLanguage(project)
 
     init {
@@ -41,7 +41,7 @@ abstract class ValidatePlantumlSyntaxTask : DefaultTask() {
 
     @get:Input
     @get:Optional
-    abstract val diagramFile: Property<String>
+    public abstract val diagramFile: Property<String>
 
     /**
      * Main task action: validates PlantUML syntax for the specified diagram file.
@@ -52,7 +52,7 @@ abstract class ValidatePlantumlSyntaxTask : DefaultTask() {
      * @throws GradleException if diagram file does not exist or syntax is invalid
      */
     @TaskAction
-    fun validateSyntax() {
+    public fun validateSyntax() {
         val diagramPath =
             project.findProperty("plantuml.diagram") as? String
                 ?: diagramFile.orNull

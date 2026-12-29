@@ -8,18 +8,18 @@ package plantuml.service
  * now `Left` values of [KnowledgeGraphParser.parseEither]; `parse()` keeps the
  * historical exception contract by folding, exactly once, at the boundary.
  */
-sealed interface KnowledgeGraphParseError {
+public sealed interface KnowledgeGraphParseError {
     /** Human-readable, already-localized message. */
-    val message: String
+    public val message: String
 
     /** The graph file does not exist at [path]. */
-    data class FileNotFound(
+    public data class FileNotFound(
         val path: String,
         override val message: String,
     ) : KnowledgeGraphParseError
 
     /** The file exists but is not valid JSON for a knowledge graph. */
-    data class Malformed(
+    public data class Malformed(
         val cause: Throwable?,
         override val message: String,
     ) : KnowledgeGraphParseError

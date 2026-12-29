@@ -9,7 +9,7 @@ import java.time.LocalDateTime
  *
  * @param enabled Enable audit logging (default: true)
  */
-class QuotaAuditLogger(
+public class QuotaAuditLogger(
     private val enabled: Boolean = true,
 ) {
     private val logs = mutableListOf<AuditLogEntry>()
@@ -20,7 +20,7 @@ class QuotaAuditLogger(
      * @param entry The API key entry that was used
      * @param usageCount The current usage count after this event
      */
-    fun logUsage(
+    public fun logUsage(
         entry: ApiKeyEntry,
         usageCount: Long,
     ) {
@@ -48,7 +48,7 @@ class QuotaAuditLogger(
      * @param entry The API key entry that exceeded quota
      * @param usageCount The current usage count
      */
-    fun logQuotaExceeded(
+    public fun logQuotaExceeded(
         entry: ApiKeyEntry,
         usageCount: Long,
     ) {
@@ -77,7 +77,7 @@ class QuotaAuditLogger(
      * @param resetCount The total number of resets for this key
      * @param isManual Whether the reset was manual or automatic
      */
-    fun logReset(
+    public fun logReset(
         entryId: String,
         resetCount: Int,
         isManual: Boolean,
@@ -105,7 +105,7 @@ class QuotaAuditLogger(
      * @param toEntry The API key entry that was rotated to
      * @param reason The reason for rotation
      */
-    fun logRotation(
+    public fun logRotation(
         fromEntry: ApiKeyEntry,
         toEntry: ApiKeyEntry,
         reason: String,
@@ -131,7 +131,7 @@ class QuotaAuditLogger(
     /**
      * Get all audit logs.
      */
-    fun getLogs(): List<AuditLogEntry> = logs.toList()
+    public fun getLogs(): List<AuditLogEntry> = logs.toList()
 
     /**
      * Get logs for a specific API key.
@@ -139,7 +139,7 @@ class QuotaAuditLogger(
      * @param entryId The ID of the API key entry
      * @return List of audit logs for the specified key
      */
-    fun getLogsForEntry(entryId: String): List<AuditLogEntry> = logs.filter { it.entryId == entryId }
+    public fun getLogsForEntry(entryId: String): List<AuditLogEntry> = logs.filter { it.entryId == entryId }
 
     /**
      * Get logs by event type.
@@ -147,7 +147,7 @@ class QuotaAuditLogger(
      * @param eventType The type of event to filter by
      * @return List of audit logs matching the event type
      */
-    fun getLogsByType(eventType: AuditEventType): List<AuditLogEntry> = logs.filter { it.eventType == eventType }
+    public fun getLogsByType(eventType: AuditEventType): List<AuditLogEntry> = logs.filter { it.eventType == eventType }
 
     /**
      * Log an info event.
@@ -155,7 +155,7 @@ class QuotaAuditLogger(
      * @param provider The API provider
      * @param message Human-readable message describing the event
      */
-    fun logInfo(
+    public fun logInfo(
         provider: Provider,
         message: String,
     ) {
@@ -179,7 +179,7 @@ class QuotaAuditLogger(
      * @param message Human-readable message describing the error
      * @param error Optional throwable with error details
      */
-    fun logError(
+    public fun logError(
         provider: Provider,
         message: String,
         error: Throwable? = null,
@@ -200,14 +200,14 @@ class QuotaAuditLogger(
     /**
      * Clear all audit logs.
      */
-    fun clear() {
+    public fun clear() {
         logs.clear()
     }
 
     /**
      * Get the total number of audit logs.
      */
-    fun getLogCount(): Int = logs.size
+    public fun getLogCount(): Int = logs.size
 }
 
 /**
@@ -220,7 +220,7 @@ class QuotaAuditLogger(
  * @property message Human-readable message describing the event
  * @property details Additional details about the event
  */
-data class AuditLogEntry(
+public data class AuditLogEntry(
     val timestamp: LocalDateTime,
     val eventType: AuditEventType,
     val entryId: String,
@@ -232,7 +232,7 @@ data class AuditLogEntry(
 /**
  * Types of audit events.
  */
-enum class AuditEventType {
+public enum class AuditEventType {
     USAGE,
     QUOTA_EXCEEDED,
     AUTO_RESET,

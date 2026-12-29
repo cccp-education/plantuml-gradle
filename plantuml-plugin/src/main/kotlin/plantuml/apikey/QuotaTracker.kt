@@ -6,7 +6,7 @@ package plantuml.apikey
  * Monitors usage per key and provides quota threshold checking
  * for automatic rotation triggers.
  */
-class QuotaTracker {
+public class QuotaTracker {
     private val usageCounts = mutableMapOf<String, Long>()
 
     /**
@@ -14,7 +14,7 @@ class QuotaTracker {
      *
      * @param entryId The ID of the API key entry
      */
-    fun trackUsage(entryId: String) {
+    public fun trackUsage(entryId: String) {
         usageCounts[entryId] = (usageCounts[entryId] ?: 0) + 1
     }
 
@@ -24,7 +24,7 @@ class QuotaTracker {
      * @param entryId The ID of the API key entry
      * @return The current usage count
      */
-    fun getUsage(entryId: String): Long = usageCounts[entryId] ?: 0
+    public fun getUsage(entryId: String): Long = usageCounts[entryId] ?: 0
 
     /**
      * Check if the API key has exceeded its quota threshold.
@@ -32,7 +32,7 @@ class QuotaTracker {
      * @param entry The API key entry to check
      * @return true if quota threshold is exceeded, false otherwise
      */
-    fun isQuotaExceeded(entry: ApiKeyEntry): Boolean {
+    public fun isQuotaExceeded(entry: ApiKeyEntry): Boolean {
         val quota = entry.quota
         val currentUsage = usageCounts[entry.id] ?: 0
         val threshold = (quota.limitValue * quota.thresholdPercent) / 100
@@ -44,14 +44,14 @@ class QuotaTracker {
      *
      * @param entryId The ID of the API key entry to reset
      */
-    fun reset(entryId: String) {
+    public fun reset(entryId: String) {
         usageCounts[entryId] = 0
     }
 
     /**
      * Reset all usage counts.
      */
-    fun resetAll() {
+    public fun resetAll() {
         usageCounts.clear()
     }
 
@@ -61,7 +61,7 @@ class QuotaTracker {
      * @param entry The API key entry
      * @return The usage percentage (0.0 to 100.0)
      */
-    fun getUsagePercentage(entry: ApiKeyEntry): Double {
+    public fun getUsagePercentage(entry: ApiKeyEntry): Double {
         val currentUsage = usageCounts[entry.id] ?: 0
         val percentage = (currentUsage.toDouble() / entry.quota.limitValue) * 100.0
         return percentage.coerceIn(0.0, 100.0)

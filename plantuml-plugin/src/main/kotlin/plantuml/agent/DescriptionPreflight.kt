@@ -3,10 +3,10 @@ package plantuml.agent
 /**
  * Verdict of the description pre-flight (EPIC PLT-AGENT, DIA-02).
  */
-sealed interface PreflightVerdict {
-    data object Valid : PreflightVerdict
+public sealed interface PreflightVerdict {
+    public data object Valid : PreflightVerdict
 
-    data class NeedsClarification(
+    public data class NeedsClarification(
         val questions: String,
     ) : PreflightVerdict
 }
@@ -23,7 +23,7 @@ sealed interface PreflightVerdict {
  * The object is pure (prompt building + response parsing); the LLM call lives at the
  * call site ([plantuml.tasks.PreflightPlantumlDescriptionTask]).
  */
-object DescriptionPreflight {
+public object DescriptionPreflight {
     private const val VALID = "VALID"
     private const val INVALID = "INVALID"
 
@@ -32,7 +32,7 @@ object DescriptionPreflight {
      * (e.g. the detected subtype). Instructs the model to answer `VALID`, or
      * `INVALID` followed by numbered questions.
      */
-    fun prompt(
+    public fun prompt(
         description: String,
         diagramHint: String? = null,
     ): String =
@@ -56,7 +56,7 @@ object DescriptionPreflight {
      * Parses the LLM response. Fail-safe: anything that is not an explicit `INVALID`
      * verdict yields [PreflightVerdict.Valid].
      */
-    fun parse(response: String): PreflightVerdict {
+    public fun parse(response: String): PreflightVerdict {
         val content = response.trim()
         return when {
             content.startsWith(INVALID, ignoreCase = true) -> {

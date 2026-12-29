@@ -1,0 +1,63 @@
+= Session 273 — CNV-21-4 : adoption de la convention `quality`
+:session: 273
+:date: 2026-12-29
+:borough: Htown — plantuml-gradle (N2)
+:type: adoption convention qualité (conventions 0.0.57)
+
+== Mission
+
+Adopter la convention gelée `education.cccp.build.quality` (conventions
+0.0.57) dans `plantuml-plugin`, sur le pattern pilote `document-gradle` (S-347)
+et `bureau-gradle` (S-009) : `allWarningsAsErrors`, explicit API strict sur
+`compileKotlin`, `abiValidation()`, `dependencyLocking.lockAllConfigurations()`.
+
+== Livré
+
+* `plantuml-plugin/build.gradle.kts` : `id("education.cccp.build.quality")`
+  ajouté au bloc `plugins {}` (sans version — jar conventions sur le classpath
+  via le settings plugin `education.cccp.build.workspace:0.0.57`). Aucun autre
+  changement de build.
+* **Explicit API** : 390 modificateurs `public` ajoutés sur les déclarations
+  publiques des 95 fichiers `src/main/kotlin/plantuml/**` + 9 types explicites
+  ajoutés sur des propriétés/constantes inférées (`SUPPORTED_LANGS`, `NONE`,
+  `EMPTY`, `SOURCE`, `SEPARATOR`, `CONFIG_FILE_NAME`, `HUGGING_FACE_DEFAULT`,
+  `GROQ_DEFAULT`, `EMPTY`). `compileKotlin` VERT sous `-Xexplicit-api=strict`.
+* **Warnings-as-errors** : 4 warnings corrigés — 3 casts redondants dans
+  `PlantumlNoteTranslationFunctionalTest` (test functional) et 1 valeur de
+  retour `getOrElse` inutilisée dans `TestCleanupExtension` (test). `main`,
+  `test` et `functionalTest` compilent avec 0 warning.
+* **ABI** : `api/plantuml-plugin.api` généré par `updateKotlinAbi` et commité.
+* **Locks** : `./gradlew dependencies --write-locks` →
+  `plantuml-plugin/gradle.lockfile` (projet, 394 lignes) +
+  `plantuml-plugin/settings-gradle.lockfile` (catalogue
+  `education.cccp:workspace-catalog:0.0.268`).
+* Hygiène ktlint : 1 ligne trop longue (`PlantumlCorpusGate.accepts`) découpée
+  après ajout de `public`.
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `compileKotlin` VERT.
+* `compileTestKotlin` VERT.
+* `compileFunctionalTestKotlin` VERT.
+* `ktlintCheck` VERT.
+* `validatePlugins` VERT.
+* `checkKotlinAbi` VERT.
+* Aucun `test`/`check`/`build`/`functionalTest`/`cucumberTest` exécuté.
+* Aucun bump/publication/tag ; zéro secret ; zéro Python.
+
+== Fichiers
+
+* `plantuml-plugin/build.gradle.kts`
+* `plantuml-plugin/src/main/kotlin/plantuml/**` (95 fichiers, surface explicite)
+* `plantuml-plugin/src/test/scenarios/plantuml/scenarios/TestCleanupExtension.kt`
+* `plantuml-plugin/src/functionalTest/kotlin/plantuml/PlantumlNoteTranslationFunctionalTest.kt`
+* `plantuml-plugin/api/plantuml-plugin.api` (nouveau)
+* `plantuml-plugin/gradle.lockfile` (nouveau)
+* `plantuml-plugin/settings-gradle.lockfile` (nouveau)
+* `.agents/CADRAGE_CNV_21_4_QUALITY.adoc` (nouveau)
+* `BACKLOG.adoc`, `PROMPT_REPRISE.adoc`, `.agents/**` (gouvernance)
+
+== Preuve CI
+
+* En attente du run manuel `test.yml`.
+* Surface consommateur modifiée ? **non**.

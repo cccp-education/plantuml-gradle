@@ -16,7 +16,7 @@ import java.util.Base64
  * without vision capability raises on the call — the caller degrades (review skipped),
  * so the design loop is never a hard prerequisite of `check`.
  */
-class VisionDesignReviewer(
+public class VisionDesignReviewer(
     private val chatModel: ChatModel,
 ) : DesignReviewer {
     override fun review(

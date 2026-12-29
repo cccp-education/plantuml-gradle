@@ -22,7 +22,7 @@ import plantuml.toolchain.PlantUmlToolchainReference
  * @property toolchain the PlantUML toolchain versions of reference (owner plantuml).
  * @property owner     leaf owner — always `plantuml`.
  */
-data class PlantumlBlockReport(
+public data class PlantumlBlockReport(
     val blocks: List<PlantumlBlockEntry> = emptyList(),
     val toolchain: PlantUmlToolchainReference = PlantUmlToolchain.reference,
     val owner: String = PlantumlBlockEntry.OWNER,
@@ -37,12 +37,12 @@ data class PlantumlBlockReport(
         PlantumlBlockStatus.entries.associate { status -> status.name to count(status) }
 
     /** Number of blocks in [status]. */
-    fun count(status: PlantumlBlockStatus): Int = blocks.count { it.status == status }
+    public fun count(status: PlantumlBlockStatus): Int = blocks.count { it.status == status }
 
     /** Serialises this report as pretty-printed JSON (Jackson `INDENT_OUTPUT`). */
-    fun toJson(): String = mapper.writeValueAsString(this)
+    public fun toJson(): String = mapper.writeValueAsString(this)
 
-    companion object {
+    public companion object {
         private val mapper: ObjectMapper =
             jacksonObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
     }

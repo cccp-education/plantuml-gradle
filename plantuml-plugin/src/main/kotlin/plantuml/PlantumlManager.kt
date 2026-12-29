@@ -25,18 +25,18 @@ import java.io.File
  * - [Tasks] — Task registration and configuration
  * - [Extensions] — Extension point management
  */
-object PlantumlManager {
+public object PlantumlManager {
     /**
      * Manages plugin configuration.
      */
-    object Configuration {
+    public object Configuration {
         private val MAPPER: ObjectMapper =
             ObjectMapper(YAMLFactory())
                 .registerKotlinModule()
 
-        const val CONFIG_FILE_NAME = "plantuml-context.yml"
+        public const val CONFIG_FILE_NAME: String = "plantuml-context.yml"
 
-        fun load(
+        public fun load(
             project: Project,
             cliParams: Map<String, Any?> = emptyMap(),
         ): PlantumlConfig {
@@ -119,8 +119,8 @@ object PlantumlManager {
     /**
      * Registers all PlantUML-specific Gradle tasks.
      */
-    object Tasks {
-        fun registerTasks(project: Project) {
+    public object Tasks {
+        public fun registerTasks(project: Project) {
             project.tasks.register("generatePlantumlDiagrams", GeneratePlantumlDiagramsTask::class.java)
             project.tasks.register("validatePlantumlSyntax", ValidatePlantumlSyntaxTask::class.java)
             project.tasks.register("collectPlantumlIndex", CollectPlantumlIndexTask::class.java)
@@ -254,7 +254,7 @@ object PlantumlManager {
         }
     }
 
-    fun resolveLanguage(project: Project): String {
+    public fun resolveLanguage(project: Project): String {
         val config = Configuration.load(project)
         return config.language
     }
@@ -262,8 +262,8 @@ object PlantumlManager {
     /**
      * Manages plugin extension points.
      */
-    object Extensions {
-        fun configureExtensions(project: Project) {
+    public object Extensions {
+        public fun configureExtensions(project: Project) {
             // Configure any additional extensions needed
         }
     }

@@ -17,7 +17,7 @@ import plantuml.boundary.TranslationResolver
  * - Legend showing edge type conventions
  * - Optional i18n via [TranslationResolver]
  */
-class KnowledgeGraphRenderer {
+public class KnowledgeGraphRenderer {
     private val communityColors =
         listOf(
             "#E8F4FD",
@@ -76,7 +76,7 @@ class KnowledgeGraphRenderer {
      * @param language Target language code for i18n
      * @return Valid PlantUML source code wrapped in @startuml/@enduml
      */
-    fun render(
+    public fun render(
         graph: KnowledgeGraph,
         communityFilter: String? = null,
         edgeTypes: Set<EdgeType> = EdgeType.entries.toSet(),
@@ -390,7 +390,7 @@ class KnowledgeGraphRenderer {
      * @param name The raw node name
      * @return A valid PlantUML identifier
      */
-    fun sanitizeId(name: String): String {
+    public fun sanitizeId(name: String): String {
         val sanitized =
             cleanLabel(name)
                 .replace(" ", "_")
@@ -421,5 +421,5 @@ class KnowledgeGraphRenderer {
      * @param node The node to check
      * @return true if the node matches method naming patterns
      */
-    fun isMethodNode(node: KnowledgeGraphNode): Boolean = methodPatterns.any { it.matches(node.name) }
+    public fun isMethodNode(node: KnowledgeGraphNode): Boolean = methodPatterns.any { it.matches(node.name) }
 }

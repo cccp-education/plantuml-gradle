@@ -10,10 +10,10 @@ import contracts.i18n.LanguageCatalog
  * first segment matching a supported N0 language wins; a document without a
  * language directory is the source (pivot) variant.
  */
-object CorpusLanguageResolver {
-    const val SOURCE = "source"
+public object CorpusLanguageResolver {
+    public const val SOURCE: String = "source"
 
-    fun resolve(
+    public fun resolve(
         document: String,
         supportedCodes: Set<String> = LanguageCatalog.supportedCodes(),
     ): String {

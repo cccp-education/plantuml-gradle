@@ -12,24 +12,24 @@ package plantuml.runtime
  * environment variables as before, so the Gradle `-D`/`-P` contract used by
  * functional tests is preserved.
  */
-interface RuntimeEnvironment {
+public interface RuntimeEnvironment {
     /** `plantuml.test.mode=true` or `TEST_ENV=true`. */
-    val isTestMode: Boolean
+    public val isTestMode: Boolean
 
     /** `plantuml.real.test=true` — bypasses the chat-model null guard. */
-    val isRealLlmTest: Boolean
+    public val isRealLlmTest: Boolean
 
     /** `plantuml.test.disk.full=true` — simulated disk-full failure. */
-    val isDiskFullSimulated: Boolean
+    public val isDiskFullSimulated: Boolean
 
     /** `plugin.project.dir`, falling back to `user.dir`, then `"."`. */
-    val projectDir: String
+    public val projectDir: String
 
     /** Provider timeout: 5s under `TEST_ENV=true`, 60s otherwise. */
-    val providerTimeoutSeconds: Long
+    public val providerTimeoutSeconds: Long
 
-    companion object {
-        fun system(
+    public companion object {
+        public fun system(
             property: (String) -> String? = System::getProperty,
             environment: (String) -> String? = System::getenv,
         ): RuntimeEnvironment = SystemRuntimeEnvironment(property, environment)

@@ -15,7 +15,7 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
  *   - RFC
  * ```
  */
-class NonTranslatableTermRegistryLoader {
+public class NonTranslatableTermRegistryLoader {
     private val mapper = ObjectMapper(YAMLFactory())
 
     /**
@@ -24,7 +24,7 @@ class NonTranslatableTermRegistryLoader {
      * @param yaml The YAML content; blank input returns an empty registry
      * @return The populated registry
      */
-    fun load(yaml: String): NonTranslatableTermRegistry {
+    public fun load(yaml: String): NonTranslatableTermRegistry {
         val registry = NonTranslatableTermRegistry()
         if (yaml.isBlank()) return registry
 

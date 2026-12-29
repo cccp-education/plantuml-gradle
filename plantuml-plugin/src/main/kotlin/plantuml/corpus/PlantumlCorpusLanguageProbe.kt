@@ -19,14 +19,14 @@ import plantuml.repair.PlantumlNoteExtractor
  * @property line 1-based line of the `[plantuml]` attribute
  * @property evidence stable markers (`word:…`, `ratio:n/m`, `diacritic:…`)
  */
-data class PlantumlCorpusLanguageFinding(
+public data class PlantumlCorpusLanguageFinding(
     val document: String,
     val language: String,
     val blockId: String,
     val line: Int,
     val evidence: List<String>,
 ) {
-    fun render(): String = "$document [$language] $blockId:$line — source-language residue (${evidence.joinToString(", ")})"
+    public fun render(): String = "$document [$language] $blockId:$line — source-language residue (${evidence.joinToString(", ")})"
 }
 
 /**
@@ -42,7 +42,7 @@ data class PlantumlCorpusLanguageFinding(
  * @property totalBlocks diagram blocks scanned
  * @property findings one entry per block with a residue, ordered deterministically
  */
-data class PlantumlCorpusLanguageReport(
+public data class PlantumlCorpusLanguageReport(
     val sourceLanguage: String,
     val totalDocuments: Int,
     val totalBlocks: Int,
@@ -53,7 +53,7 @@ data class PlantumlCorpusLanguageReport(
     val total: Int get() = findings.size
 
     /** Human-readable section appended to the corpus report. */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             appendLine("source-language: $sourceLanguage")
             appendLine("language residue (non-blocking): $total")
@@ -65,13 +65,13 @@ data class PlantumlCorpusLanguageReport(
         }
 
     /** Pretty-printed, deterministic JSON for a re-translation session. */
-    fun toJson(): String = mapper.writeValueAsString(this)
+    public fun toJson(): String = mapper.writeValueAsString(this)
 
-    companion object {
+    public companion object {
         private val mapper: ObjectMapper =
             jacksonObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
 
-        val EMPTY = PlantumlCorpusLanguageReport(sourceLanguage = "", totalDocuments = 0, totalBlocks = 0)
+        public val EMPTY: PlantumlCorpusLanguageReport = PlantumlCorpusLanguageReport(sourceLanguage = "", totalDocuments = 0, totalBlocks = 0)
     }
 }
 
@@ -84,12 +84,12 @@ data class PlantumlCorpusLanguageReport(
  * like [sourceLanguage]. No LLM, no I/O, no render: a corpus can be measured
  * for free, in CI, on every document.
  */
-object PlantumlCorpusLanguageProbe {
+public object PlantumlCorpusLanguageProbe {
     /**
      * @return the finding when the block has at least one source-language
      *   residue surface, `null` otherwise
      */
-    fun examine(
+    public fun examine(
         block: PlantumlCorpusBlock,
         documentLanguage: String,
         sourceLanguage: String = "fr",

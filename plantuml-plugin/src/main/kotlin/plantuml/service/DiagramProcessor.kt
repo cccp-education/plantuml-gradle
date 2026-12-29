@@ -40,7 +40,7 @@ import java.time.format.DateTimeFormatter
  * @property errorMessage Syntax error message if [isValid] is false
  * @property timestamp When this attempt was made
  */
-data class AttemptEntry(
+public data class AttemptEntry(
     val prompt: String,
     val response: String,
     val iteration: Int,
@@ -64,7 +64,7 @@ data class AttemptEntry(
  * @param chatModel LangChain4j chat model for LLM inference (null for test mode)
  * @param config PlantUML configuration for output directories and settings
  */
-class DiagramProcessor(
+public class DiagramProcessor(
     internal val plantumlService: PlantumlService,
     private val chatModel: ChatModel?,
     private val config: PlantumlConfig?,
@@ -98,7 +98,7 @@ class DiagramProcessor(
      * @return A [PlantumlDiagram] with conversation history and valid code,
      *         or null if all iterations fail
      */
-    fun processPrompt(
+    public fun processPrompt(
         prompt: String,
         maxIterations: Int = 5,
         logger: Logger,
@@ -588,7 +588,7 @@ class DiagramProcessor(
      * @param diagram The [PlantumlDiagram] to validate
      * @return [ValidationFeedback] with score, feedback, and recommendations
      */
-    fun validateDiagram(diagram: PlantumlDiagram): ValidationFeedback {
+    public fun validateDiagram(diagram: PlantumlDiagram): ValidationFeedback {
         // For testing purposes, return a simulated response when chatModel is null
         if (chatModel == null || config == null) {
             return ValidationFeedback(

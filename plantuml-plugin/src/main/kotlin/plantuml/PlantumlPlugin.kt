@@ -14,7 +14,7 @@ import javax.inject.Inject
  * It watches prompt files, generates diagrams through LLM interaction, validates
  * syntax, and produces images from valid diagrams.
  */
-class PlantumlPlugin : Plugin<Project> {
+public class PlantumlPlugin : Plugin<Project> {
     /** Applies the plugin by registering tasks and configuring extensions. */
     override fun apply(project: Project) {
         with(project) {
@@ -44,13 +44,13 @@ class PlantumlPlugin : Plugin<Project> {
      * }
      * ```
      */
-    open class PlantumlExtension
+    public open class PlantumlExtension
         @Inject
         constructor(
             objects: ObjectFactory,
         ) {
-            val configPath: Property<String> = objects.property(String::class.java)
-            val language: Property<String> = objects.property(String::class.java)
-            val supportedLanguages: ListProperty<String> = objects.listProperty(String::class.java)
+            public val configPath: Property<String> = objects.property(String::class.java)
+            public val language: Property<String> = objects.property(String::class.java)
+            public val supportedLanguages: ListProperty<String> = objects.listProperty(String::class.java)
         }
 }

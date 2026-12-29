@@ -1,0 +1,1895 @@
+public final class plantuml/ApiKeyConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lplantuml/ApiKeyConfig;
+	public static synthetic fun copy$default (Lplantuml/ApiKeyConfig;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplantuml/ApiKeyConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getApiKey ()Ljava/lang/String;
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getModelName ()Ljava/lang/String;
+	public final fun getPool ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/ApiKeyPoolEntry {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lplantuml/PoolQuotaConfig;Ljava/lang/String;I)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lplantuml/PoolQuotaConfig;Ljava/lang/String;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Lplantuml/PoolQuotaConfig;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lplantuml/PoolQuotaConfig;Ljava/lang/String;I)Lplantuml/ApiKeyPoolEntry;
+	public static synthetic fun copy$default (Lplantuml/ApiKeyPoolEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;Lplantuml/PoolQuotaConfig;Ljava/lang/String;IILjava/lang/Object;)Lplantuml/ApiKeyPoolEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getEmail ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKeyRef ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProvider ()Ljava/lang/String;
+	public final fun getQuota ()Lplantuml/PoolQuotaConfig;
+	public final fun getServices ()Ljava/util/List;
+	public final fun getTier ()Ljava/lang/String;
+	public final fun getWeight ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/ConfigLoader {
+	public static final field INSTANCE Lplantuml/ConfigLoader;
+	public final fun load (Ljava/io/File;)Lplantuml/PlantumlConfig;
+	public final fun resolveEnvironmentVariables (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class plantuml/ConfigMerger {
+	public static final field INSTANCE Lplantuml/ConfigMerger;
+	public final fun merge (Ljava/io/File;Lplantuml/PlantumlConfig;Ljava/util/Map;)Lplantuml/PlantumlConfig;
+	public final fun merge (Lorg/gradle/api/Project;Lplantuml/PlantumlConfig;Ljava/util/Map;)Lplantuml/PlantumlConfig;
+}
+
+public final class plantuml/DiagramDocsConfig {
+	public fun <init> ()V
+	public fun <init> (ZLjava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+	public synthetic fun <init> (ZLjava/lang/String;Ljava/util/List;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (ZLjava/lang/String;Ljava/util/List;Ljava/lang/String;)Lplantuml/DiagramDocsConfig;
+	public static synthetic fun copy$default (Lplantuml/DiagramDocsConfig;ZLjava/lang/String;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/DiagramDocsConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEnabled ()Z
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getOutputDir ()Ljava/lang/String;
+	public final fun getSubgraphs ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/EdgeType : java/lang/Enum {
+	public static final field AMBIGUOUS Lplantuml/EdgeType;
+	public static final field EXTRACTED Lplantuml/EdgeType;
+	public static final field INFERRED Lplantuml/EdgeType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/EdgeType;
+	public static fun values ()[Lplantuml/EdgeType;
+}
+
+public final class plantuml/GitConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lplantuml/GitConfig;
+	public static synthetic fun copy$default (Lplantuml/GitConfig;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplantuml/GitConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommitMessage ()Ljava/lang/String;
+	public final fun getUserEmail ()Ljava/lang/String;
+	public final fun getUserName ()Ljava/lang/String;
+	public final fun getWatchedBranches ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/InputConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lplantuml/InputConfig;
+	public static synthetic fun copy$default (Lplantuml/InputConfig;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/InputConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDefaultLang ()Ljava/lang/String;
+	public final fun getPrompts ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/KnowledgeGraph {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;Ljava/util/List;)Lplantuml/KnowledgeGraph;
+	public static synthetic fun copy$default (Lplantuml/KnowledgeGraph;Ljava/util/List;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lplantuml/KnowledgeGraph;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommunities ()Ljava/util/List;
+	public final fun getEdges ()Ljava/util/List;
+	public final fun getNodes ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/KnowledgeGraphCommunity {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lplantuml/KnowledgeGraphCommunity;
+	public static synthetic fun copy$default (Lplantuml/KnowledgeGraphCommunity;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lplantuml/KnowledgeGraphCommunity;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getColor ()Ljava/lang/String;
+	public final fun getEdges ()Ljava/util/List;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getNodes ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/KnowledgeGraphEdge {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lplantuml/EdgeType;D)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lplantuml/EdgeType;DILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lplantuml/EdgeType;
+	public final fun component5 ()D
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lplantuml/EdgeType;D)Lplantuml/KnowledgeGraphEdge;
+	public static synthetic fun copy$default (Lplantuml/KnowledgeGraphEdge;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lplantuml/EdgeType;DILjava/lang/Object;)Lplantuml/KnowledgeGraphEdge;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfidence ()D
+	public final fun getLabel ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getTarget ()Ljava/lang/String;
+	public final fun getType ()Lplantuml/EdgeType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/KnowledgeGraphNode {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lplantuml/KnowledgeGraphNode;
+	public static synthetic fun copy$default (Lplantuml/KnowledgeGraphNode;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplantuml/KnowledgeGraphNode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/List;
+	public final fun getCommunity ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getType ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/LangchainConfig {
+	public fun <init> ()V
+	public fun <init> (IJZZZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZDLplantuml/OllamaConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;)V
+	public synthetic fun <init> (IJZZZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZDLplantuml/OllamaConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component10 ()Z
+	public final fun component11 ()D
+	public final fun component12 ()Lplantuml/OllamaConfig;
+	public final fun component13 ()Lplantuml/ApiKeyConfig;
+	public final fun component14 ()Lplantuml/ApiKeyConfig;
+	public final fun component15 ()Lplantuml/ApiKeyConfig;
+	public final fun component16 ()Lplantuml/ApiKeyConfig;
+	public final fun component17 ()Lplantuml/ApiKeyConfig;
+	public final fun component18 ()Lplantuml/ApiKeyConfig;
+	public final fun component2 ()J
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Z
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (IJZZZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZDLplantuml/OllamaConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;)Lplantuml/LangchainConfig;
+	public static synthetic fun copy$default (Lplantuml/LangchainConfig;IJZZZLjava/lang/String;ZLjava/lang/String;Ljava/lang/String;ZDLplantuml/OllamaConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;Lplantuml/ApiKeyConfig;ILjava/lang/Object;)Lplantuml/LangchainConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getClaude ()Lplantuml/ApiKeyConfig;
+	public final fun getDesignValidation ()Z
+	public final fun getExamples ()Z
+	public final fun getFallbackEnabled ()Z
+	public final fun getFreemiumRatio ()D
+	public final fun getGemini ()Lplantuml/ApiKeyConfig;
+	public final fun getGroq ()Lplantuml/ApiKeyConfig;
+	public final fun getHuggingface ()Lplantuml/ApiKeyConfig;
+	public final fun getMaxIterations ()I
+	public final fun getMaxSeconds ()J
+	public final fun getMistral ()Lplantuml/ApiKeyConfig;
+	public final fun getModel ()Ljava/lang/String;
+	public final fun getOllama ()Lplantuml/OllamaConfig;
+	public final fun getOpenai ()Lplantuml/ApiKeyConfig;
+	public final fun getPreflight ()Z
+	public final fun getRotationStrategy ()Ljava/lang/String;
+	public final fun getValidation ()Z
+	public final fun getValidationPrompt ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/OllamaConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lplantuml/OllamaConfig;
+	public static synthetic fun copy$default (Lplantuml/OllamaConfig;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplantuml/OllamaConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaseUrl ()Ljava/lang/String;
+	public final fun getModelName ()Ljava/lang/String;
+	public final fun getPool ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/OutputConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lplantuml/OutputConfig;
+	public static synthetic fun copy$default (Lplantuml/OutputConfig;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/OutputConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagrams ()Ljava/lang/String;
+	public final fun getFormat ()Ljava/lang/String;
+	public final fun getImages ()Ljava/lang/String;
+	public final fun getRag ()Ljava/lang/String;
+	public final fun getTheme ()Ljava/lang/String;
+	public final fun getValidations ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/PlantumlCode {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lplantuml/PlantumlCode;
+	public static synthetic fun copy$default (Lplantuml/PlantumlCode;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/PlantumlCode;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getDescription ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/PlantumlConfig {
+	public static final field Companion Lplantuml/PlantumlConfig$Companion;
+	public fun <init> ()V
+	public fun <init> (Lplantuml/InputConfig;Lplantuml/OutputConfig;Lplantuml/LangchainConfig;Lplantuml/GitConfig;Lplantuml/RagConfig;Lplantuml/DiagramDocsConfig;Lplantuml/incremental/IncrementalConfig;Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Lplantuml/InputConfig;Lplantuml/OutputConfig;Lplantuml/LangchainConfig;Lplantuml/GitConfig;Lplantuml/RagConfig;Lplantuml/DiagramDocsConfig;Lplantuml/incremental/IncrementalConfig;Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lplantuml/InputConfig;
+	public final fun component2 ()Lplantuml/OutputConfig;
+	public final fun component3 ()Lplantuml/LangchainConfig;
+	public final fun component4 ()Lplantuml/GitConfig;
+	public final fun component5 ()Lplantuml/RagConfig;
+	public final fun component6 ()Lplantuml/DiagramDocsConfig;
+	public final fun component7 ()Lplantuml/incremental/IncrementalConfig;
+	public final fun component8 ()Ljava/lang/String;
+	public final fun component9 ()Ljava/util/List;
+	public final fun copy (Lplantuml/InputConfig;Lplantuml/OutputConfig;Lplantuml/LangchainConfig;Lplantuml/GitConfig;Lplantuml/RagConfig;Lplantuml/DiagramDocsConfig;Lplantuml/incremental/IncrementalConfig;Ljava/lang/String;Ljava/util/List;)Lplantuml/PlantumlConfig;
+	public static synthetic fun copy$default (Lplantuml/PlantumlConfig;Lplantuml/InputConfig;Lplantuml/OutputConfig;Lplantuml/LangchainConfig;Lplantuml/GitConfig;Lplantuml/RagConfig;Lplantuml/DiagramDocsConfig;Lplantuml/incremental/IncrementalConfig;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplantuml/PlantumlConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagramDocs ()Lplantuml/DiagramDocsConfig;
+	public final fun getGit ()Lplantuml/GitConfig;
+	public final fun getIncremental ()Lplantuml/incremental/IncrementalConfig;
+	public final fun getInput ()Lplantuml/InputConfig;
+	public final fun getLangchain4j ()Lplantuml/LangchainConfig;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getOutput ()Lplantuml/OutputConfig;
+	public final fun getRag ()Lplantuml/RagConfig;
+	public final fun getSupportedLanguages ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/PlantumlConfig$Companion {
+	public final fun getSUPPORTED_LANGS ()Ljava/util/Set;
+}
+
+public final class plantuml/PlantumlDiagram {
+	public fun <init> (Ljava/util/List;Lplantuml/PlantumlCode;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lplantuml/PlantumlCode;
+	public final fun copy (Ljava/util/List;Lplantuml/PlantumlCode;)Lplantuml/PlantumlDiagram;
+	public static synthetic fun copy$default (Lplantuml/PlantumlDiagram;Ljava/util/List;Lplantuml/PlantumlCode;ILjava/lang/Object;)Lplantuml/PlantumlDiagram;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConversation ()Ljava/util/List;
+	public final fun getPlantuml ()Lplantuml/PlantumlCode;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/PlantumlManager {
+	public static final field INSTANCE Lplantuml/PlantumlManager;
+	public final fun resolveLanguage (Lorg/gradle/api/Project;)Ljava/lang/String;
+}
+
+public final class plantuml/PlantumlManager$Configuration {
+	public static final field CONFIG_FILE_NAME Ljava/lang/String;
+	public static final field INSTANCE Lplantuml/PlantumlManager$Configuration;
+	public final fun load (Lorg/gradle/api/Project;Ljava/util/Map;)Lplantuml/PlantumlConfig;
+	public static synthetic fun load$default (Lplantuml/PlantumlManager$Configuration;Lorg/gradle/api/Project;Ljava/util/Map;ILjava/lang/Object;)Lplantuml/PlantumlConfig;
+}
+
+public final class plantuml/PlantumlManager$Extensions {
+	public static final field INSTANCE Lplantuml/PlantumlManager$Extensions;
+	public final fun configureExtensions (Lorg/gradle/api/Project;)V
+}
+
+public final class plantuml/PlantumlManager$Tasks {
+	public static final field INSTANCE Lplantuml/PlantumlManager$Tasks;
+	public final fun registerTasks (Lorg/gradle/api/Project;)V
+}
+
+public final class plantuml/PlantumlMessages {
+	public static final field INSTANCE Lplantuml/PlantumlMessages;
+	public final fun forLanguage (Ljava/lang/String;)Ljava/util/ResourceBundle;
+	public final fun format (Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+	public static synthetic fun format$default (Lplantuml/PlantumlMessages;Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun get (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun get$default (Lplantuml/PlantumlMessages;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class plantuml/PlantumlPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public class plantuml/PlantumlPlugin$PlantumlExtension {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getConfigPath ()Lorg/gradle/api/provider/Property;
+	public final fun getLanguage ()Lorg/gradle/api/provider/Property;
+	public final fun getSupportedLanguages ()Lorg/gradle/api/provider/ListProperty;
+}
+
+public final class plantuml/PoolQuotaConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;JI)V
+	public synthetic fun <init> (Ljava/lang/String;JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()J
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;JI)Lplantuml/PoolQuotaConfig;
+	public static synthetic fun copy$default (Lplantuml/PoolQuotaConfig;Ljava/lang/String;JIILjava/lang/Object;)Lplantuml/PoolQuotaConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLimitType ()Ljava/lang/String;
+	public final fun getLimitValue ()J
+	public final fun getThresholdPercent ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/RagConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lplantuml/RagConfig;
+	public static synthetic fun copy$default (Lplantuml/RagConfig;Ljava/lang/String;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/RagConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDatabaseUrl ()Ljava/lang/String;
+	public final fun getPassword ()Ljava/lang/String;
+	public final fun getPort ()I
+	public final fun getTableName ()Ljava/lang/String;
+	public final fun getUsername ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/ValidationFeedback {
+	public fun <init> (ILjava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun copy (ILjava/lang/String;Ljava/util/List;)Lplantuml/ValidationFeedback;
+	public static synthetic fun copy$default (Lplantuml/ValidationFeedback;ILjava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplantuml/ValidationFeedback;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFeedback ()Ljava/lang/String;
+	public final fun getRecommendations ()Ljava/util/List;
+	public final fun getScore ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/agent/DescriptionPreflight {
+	public static final field INSTANCE Lplantuml/agent/DescriptionPreflight;
+	public final fun parse (Ljava/lang/String;)Lplantuml/agent/PreflightVerdict;
+	public final fun prompt (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun prompt$default (Lplantuml/agent/DescriptionPreflight;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class plantuml/agent/DesignConvergence {
+	public static final field INSTANCE Lplantuml/agent/DesignConvergence;
+	public final fun isConverged (Ljava/lang/String;Ljava/lang/String;)Z
+}
+
+public final class plantuml/agent/DesignReview {
+	public static final field INSTANCE Lplantuml/agent/DesignReview;
+	public final fun parse (Ljava/lang/String;)Lplantuml/agent/DesignVerdict;
+	public final fun prompt ()Ljava/lang/String;
+}
+
+public abstract interface class plantuml/agent/DesignReviewer {
+	public abstract fun review ([BLjava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class plantuml/agent/DesignVerdict {
+}
+
+public final class plantuml/agent/DesignVerdict$Approved : plantuml/agent/DesignVerdict {
+	public static final field INSTANCE Lplantuml/agent/DesignVerdict$Approved;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/agent/DesignVerdict$NeedsImprovement : plantuml/agent/DesignVerdict {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lplantuml/agent/DesignVerdict$NeedsImprovement;
+	public static synthetic fun copy$default (Lplantuml/agent/DesignVerdict$NeedsImprovement;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/agent/DesignVerdict$NeedsImprovement;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFeedback ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/agent/DiagramExampleCatalog {
+	public static final field INSTANCE Lplantuml/agent/DiagramExampleCatalog;
+	public final fun resourceName (Lplantuml/agent/DiagramSubtypeDetector$Subtype;)Ljava/lang/String;
+	public final fun selectExample (Lplantuml/agent/DiagramSubtypeDetector$Subtype;)Ljava/lang/String;
+}
+
+public final class plantuml/agent/DiagramSubtypeDetector {
+	public static final field INSTANCE Lplantuml/agent/DiagramSubtypeDetector;
+	public final fun detect (Ljava/lang/String;)Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public final fun hint (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class plantuml/agent/DiagramSubtypeDetector$Subtype : java/lang/Enum {
+	public static final field ACTIVITY Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public static final field CLASS Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public static final field COMPONENT Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public static final field CONTAINER Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public static final field CONTEXT Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public static final field SEQUENCE Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public static final field UNKNOWN Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+	public static fun values ()[Lplantuml/agent/DiagramSubtypeDetector$Subtype;
+}
+
+public final class plantuml/agent/GenerationBudget {
+	public fun <init> (IJ)V
+	public final fun component1 ()I
+	public final fun component2 ()J
+	public final fun copy (IJ)Lplantuml/agent/GenerationBudget;
+	public static synthetic fun copy$default (Lplantuml/agent/GenerationBudget;IJILjava/lang/Object;)Lplantuml/agent/GenerationBudget;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaxIterations ()I
+	public final fun getMaxSeconds ()J
+	public fun hashCode ()I
+	public final fun stopReason (ID)Lplantuml/agent/GenerationStopReason;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/agent/GenerationStopReason : java/lang/Enum {
+	public static final field MAX_ITERATIONS Lplantuml/agent/GenerationStopReason;
+	public static final field MAX_TIME Lplantuml/agent/GenerationStopReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/agent/GenerationStopReason;
+	public static fun values ()[Lplantuml/agent/GenerationStopReason;
+}
+
+public final class plantuml/agent/LlmCodeExtractor {
+	public static final field INSTANCE Lplantuml/agent/LlmCodeExtractor;
+	public final fun rawPlantUml (Ljava/lang/String;)Ljava/lang/String;
+	public final fun stripFences (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class plantuml/agent/PreflightVerdict {
+}
+
+public final class plantuml/agent/PreflightVerdict$NeedsClarification : plantuml/agent/PreflightVerdict {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lplantuml/agent/PreflightVerdict$NeedsClarification;
+	public static synthetic fun copy$default (Lplantuml/agent/PreflightVerdict$NeedsClarification;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/agent/PreflightVerdict$NeedsClarification;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getQuestions ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/agent/PreflightVerdict$Valid : plantuml/agent/PreflightVerdict {
+	public static final field INSTANCE Lplantuml/agent/PreflightVerdict$Valid;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/apikey/ApiKeyEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lplantuml/apikey/Provider;Ljava/util/List;Lplantuml/apikey/KeyTier;ILjava/time/LocalDateTime;Lplantuml/apikey/QuotaConfig;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lplantuml/apikey/Provider;Ljava/util/List;Lplantuml/apikey/KeyTier;ILjava/time/LocalDateTime;Lplantuml/apikey/QuotaConfig;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Lplantuml/apikey/QuotaConfig;
+	public final fun component11 ()Ljava/util/Map;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()Lplantuml/apikey/Provider;
+	public final fun component6 ()Ljava/util/List;
+	public final fun component7 ()Lplantuml/apikey/KeyTier;
+	public final fun component8 ()I
+	public final fun component9 ()Ljava/time/LocalDateTime;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lplantuml/apikey/Provider;Ljava/util/List;Lplantuml/apikey/KeyTier;ILjava/time/LocalDateTime;Lplantuml/apikey/QuotaConfig;Ljava/util/Map;)Lplantuml/apikey/ApiKeyEntry;
+	public static synthetic fun copy$default (Lplantuml/apikey/ApiKeyEntry;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lplantuml/apikey/Provider;Ljava/util/List;Lplantuml/apikey/KeyTier;ILjava/time/LocalDateTime;Lplantuml/apikey/QuotaConfig;Ljava/util/Map;ILjava/lang/Object;)Lplantuml/apikey/ApiKeyEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEmail ()Ljava/lang/String;
+	public final fun getExpirationDate ()Ljava/time/LocalDateTime;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getKeyRef ()Ljava/lang/String;
+	public final fun getMetadata ()Ljava/util/Map;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getProvider ()Lplantuml/apikey/Provider;
+	public final fun getQuota ()Lplantuml/apikey/QuotaConfig;
+	public final fun getServices ()Ljava/util/List;
+	public final fun getTier ()Lplantuml/apikey/KeyTier;
+	public final fun getWeight ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/apikey/ApiKeyPool {
+	public fun <init> (Ljava/util/List;Lplantuml/apikey/RotationStrategy;ZZZD)V
+	public synthetic fun <init> (Ljava/util/List;Lplantuml/apikey/RotationStrategy;ZZZDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getAllKeys ()Ljava/util/List;
+	public final fun getAuditLogger ()Lplantuml/apikey/QuotaAuditLogger;
+	public final fun getAuditLogs ()Ljava/util/List;
+	public final fun getNextKey ()Lplantuml/apikey/ApiKeyEntry;
+	public final fun getResetManager ()Lplantuml/apikey/QuotaResetManager;
+	public final fun getTracker ()Lplantuml/apikey/QuotaTracker;
+	public final fun getUsageCount (Ljava/lang/String;)J
+	public final fun getUsagePercentage (Lplantuml/apikey/ApiKeyEntry;)D
+	public final fun isFallbackEnabled ()Z
+	public final fun isPoolSaturated ()Z
+	public final fun isQuotaExceeded (Lplantuml/apikey/ApiKeyEntry;)Z
+	public final fun manualReset (Ljava/lang/String;)V
+	public final fun resetUsageCounts ()V
+	public final fun size ()I
+}
+
+public final class plantuml/apikey/ApiKeyPoolConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lplantuml/apikey/RotationStrategy;ZZLjava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lplantuml/apikey/RotationStrategy;ZZLjava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lplantuml/apikey/RotationStrategy;
+	public final fun component4 ()Z
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lplantuml/apikey/RotationStrategy;ZZLjava/util/Map;)Lplantuml/apikey/ApiKeyPoolConfig;
+	public static synthetic fun copy$default (Lplantuml/apikey/ApiKeyPoolConfig;Ljava/lang/String;Ljava/lang/String;Lplantuml/apikey/RotationStrategy;ZZLjava/util/Map;ILjava/lang/Object;)Lplantuml/apikey/ApiKeyPoolConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuditEnabled ()Z
+	public final fun getFallbackEnabled ()Z
+	public final fun getPoolName ()Ljava/lang/String;
+	public final fun getProviders ()Ljava/util/Map;
+	public final fun getRotationStrategy ()Lplantuml/apikey/RotationStrategy;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/apikey/AuditEventType : java/lang/Enum {
+	public static final field AUTO_RESET Lplantuml/apikey/AuditEventType;
+	public static final field ERROR Lplantuml/apikey/AuditEventType;
+	public static final field INFO Lplantuml/apikey/AuditEventType;
+	public static final field MANUAL_RESET Lplantuml/apikey/AuditEventType;
+	public static final field QUOTA_EXCEEDED Lplantuml/apikey/AuditEventType;
+	public static final field ROTATION Lplantuml/apikey/AuditEventType;
+	public static final field USAGE Lplantuml/apikey/AuditEventType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/apikey/AuditEventType;
+	public static fun values ()[Lplantuml/apikey/AuditEventType;
+}
+
+public final class plantuml/apikey/AuditLogEntry {
+	public fun <init> (Ljava/time/LocalDateTime;Lplantuml/apikey/AuditEventType;Ljava/lang/String;Lplantuml/apikey/Provider;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/time/LocalDateTime;Lplantuml/apikey/AuditEventType;Ljava/lang/String;Lplantuml/apikey/Provider;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/time/LocalDateTime;
+	public final fun component2 ()Lplantuml/apikey/AuditEventType;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lplantuml/apikey/Provider;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/util/Map;
+	public final fun copy (Ljava/time/LocalDateTime;Lplantuml/apikey/AuditEventType;Ljava/lang/String;Lplantuml/apikey/Provider;Ljava/lang/String;Ljava/util/Map;)Lplantuml/apikey/AuditLogEntry;
+	public static synthetic fun copy$default (Lplantuml/apikey/AuditLogEntry;Ljava/time/LocalDateTime;Lplantuml/apikey/AuditEventType;Ljava/lang/String;Lplantuml/apikey/Provider;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lplantuml/apikey/AuditLogEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetails ()Ljava/util/Map;
+	public final fun getEntryId ()Ljava/lang/String;
+	public final fun getEventType ()Lplantuml/apikey/AuditEventType;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getProvider ()Lplantuml/apikey/Provider;
+	public final fun getTimestamp ()Ljava/time/LocalDateTime;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/apikey/CrossProviderFallbackOrchestrator {
+	public fun <init> (Ljava/util/Map;Ljava/util/List;)V
+	public final fun selectKey ()Lplantuml/apikey/ApiKeyEntry;
+}
+
+public final class plantuml/apikey/FreemiumWeightCalculator {
+	public fun <init> (DLplantuml/apikey/QuotaTracker;)V
+	public synthetic fun <init> (DLplantuml/apikey/QuotaTracker;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun calculateWeight (Lplantuml/apikey/ApiKeyEntry;)I
+	public final fun isEnabled ()Z
+}
+
+public final class plantuml/apikey/KeyTier : java/lang/Enum {
+	public static final field ENTERPRISE Lplantuml/apikey/KeyTier;
+	public static final field FREE Lplantuml/apikey/KeyTier;
+	public static final field PRO Lplantuml/apikey/KeyTier;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/apikey/KeyTier;
+	public static fun values ()[Lplantuml/apikey/KeyTier;
+}
+
+public final class plantuml/apikey/Provider : java/lang/Enum {
+	public static final field ANTHROPIC Lplantuml/apikey/Provider;
+	public static final field GITHUB Lplantuml/apikey/Provider;
+	public static final field GOOGLE Lplantuml/apikey/Provider;
+	public static final field GROK Lplantuml/apikey/Provider;
+	public static final field GROQ Lplantuml/apikey/Provider;
+	public static final field HUGGINGFACE Lplantuml/apikey/Provider;
+	public static final field MISTRAL Lplantuml/apikey/Provider;
+	public static final field OLLAMA Lplantuml/apikey/Provider;
+	public static final field OPENAI Lplantuml/apikey/Provider;
+	public static final field UNKNOWN Lplantuml/apikey/Provider;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/apikey/Provider;
+	public static fun values ()[Lplantuml/apikey/Provider;
+}
+
+public final class plantuml/apikey/QuotaAuditLogger {
+	public fun <init> ()V
+	public fun <init> (Z)V
+	public synthetic fun <init> (ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun clear ()V
+	public final fun getLogCount ()I
+	public final fun getLogs ()Ljava/util/List;
+	public final fun getLogsByType (Lplantuml/apikey/AuditEventType;)Ljava/util/List;
+	public final fun getLogsForEntry (Ljava/lang/String;)Ljava/util/List;
+	public final fun logError (Lplantuml/apikey/Provider;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public static synthetic fun logError$default (Lplantuml/apikey/QuotaAuditLogger;Lplantuml/apikey/Provider;Ljava/lang/String;Ljava/lang/Throwable;ILjava/lang/Object;)V
+	public final fun logInfo (Lplantuml/apikey/Provider;Ljava/lang/String;)V
+	public final fun logQuotaExceeded (Lplantuml/apikey/ApiKeyEntry;J)V
+	public final fun logReset (Ljava/lang/String;IZ)V
+	public final fun logRotation (Lplantuml/apikey/ApiKeyEntry;Lplantuml/apikey/ApiKeyEntry;Ljava/lang/String;)V
+	public final fun logUsage (Lplantuml/apikey/ApiKeyEntry;J)V
+}
+
+public final class plantuml/apikey/QuotaConfig {
+	public fun <init> ()V
+	public fun <init> (Lplantuml/apikey/QuotaType;JJILjava/time/LocalDateTime;Ljava/time/LocalDateTime;Lplantuml/apikey/ResetPolicy;Ljava/time/LocalDateTime;)V
+	public synthetic fun <init> (Lplantuml/apikey/QuotaType;JJILjava/time/LocalDateTime;Ljava/time/LocalDateTime;Lplantuml/apikey/ResetPolicy;Ljava/time/LocalDateTime;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lplantuml/apikey/QuotaType;
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/time/LocalDateTime;
+	public final fun component6 ()Ljava/time/LocalDateTime;
+	public final fun component7 ()Lplantuml/apikey/ResetPolicy;
+	public final fun component8 ()Ljava/time/LocalDateTime;
+	public final fun copy (Lplantuml/apikey/QuotaType;JJILjava/time/LocalDateTime;Ljava/time/LocalDateTime;Lplantuml/apikey/ResetPolicy;Ljava/time/LocalDateTime;)Lplantuml/apikey/QuotaConfig;
+	public static synthetic fun copy$default (Lplantuml/apikey/QuotaConfig;Lplantuml/apikey/QuotaType;JJILjava/time/LocalDateTime;Ljava/time/LocalDateTime;Lplantuml/apikey/ResetPolicy;Ljava/time/LocalDateTime;ILjava/lang/Object;)Lplantuml/apikey/QuotaConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConsumedValue ()J
+	public final fun getLastManualSync ()Ljava/time/LocalDateTime;
+	public final fun getLimitType ()Lplantuml/apikey/QuotaType;
+	public final fun getLimitValue ()J
+	public final fun getPeriodEnd ()Ljava/time/LocalDateTime;
+	public final fun getPeriodStart ()Ljava/time/LocalDateTime;
+	public final fun getResetPolicy ()Lplantuml/apikey/ResetPolicy;
+	public final fun getThresholdPercent ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/apikey/QuotaResetManager {
+	public fun <init> (Lplantuml/apikey/QuotaTracker;Z)V
+	public synthetic fun <init> (Lplantuml/apikey/QuotaTracker;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun checkAndReset (Lplantuml/apikey/ApiKeyEntry;)Z
+	public final fun getLastReset (Ljava/lang/String;)Ljava/time/LocalDateTime;
+	public final fun getResetCount (Ljava/lang/String;)I
+	public final fun manualReset (Ljava/lang/String;)V
+	public final fun resetAll ()V
+}
+
+public final class plantuml/apikey/QuotaTracker {
+	public fun <init> ()V
+	public final fun getUsage (Ljava/lang/String;)J
+	public final fun getUsagePercentage (Lplantuml/apikey/ApiKeyEntry;)D
+	public final fun isQuotaExceeded (Lplantuml/apikey/ApiKeyEntry;)Z
+	public final fun reset (Ljava/lang/String;)V
+	public final fun resetAll ()V
+	public final fun trackUsage (Ljava/lang/String;)V
+}
+
+public final class plantuml/apikey/QuotaType : java/lang/Enum {
+	public static final field CUSTOM Lplantuml/apikey/QuotaType;
+	public static final field DAILY Lplantuml/apikey/QuotaType;
+	public static final field HOURLY Lplantuml/apikey/QuotaType;
+	public static final field MINUTE Lplantuml/apikey/QuotaType;
+	public static final field MONTHLY Lplantuml/apikey/QuotaType;
+	public static final field REQUESTS Lplantuml/apikey/QuotaType;
+	public static final field TOKENS Lplantuml/apikey/QuotaType;
+	public static final field WEEKLY Lplantuml/apikey/QuotaType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/apikey/QuotaType;
+	public static fun values ()[Lplantuml/apikey/QuotaType;
+}
+
+public final class plantuml/apikey/ResetPolicy : java/lang/Enum {
+	public static final field DAILY Lplantuml/apikey/ResetPolicy;
+	public static final field MANUAL Lplantuml/apikey/ResetPolicy;
+	public static final field MONTHLY Lplantuml/apikey/ResetPolicy;
+	public static final field NEVER Lplantuml/apikey/ResetPolicy;
+	public static final field WEEKLY Lplantuml/apikey/ResetPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/apikey/ResetPolicy;
+	public static fun values ()[Lplantuml/apikey/ResetPolicy;
+}
+
+public final class plantuml/apikey/RotationStrategy : java/lang/Enum {
+	public static final field LEAST_USED Lplantuml/apikey/RotationStrategy;
+	public static final field ROUND_ROBIN Lplantuml/apikey/RotationStrategy;
+	public static final field SMART Lplantuml/apikey/RotationStrategy;
+	public static final field TIERED Lplantuml/apikey/RotationStrategy;
+	public static final field WEIGHTED Lplantuml/apikey/RotationStrategy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/apikey/RotationStrategy;
+	public static fun values ()[Lplantuml/apikey/RotationStrategy;
+}
+
+public final class plantuml/apikey/ServiceType : java/lang/Enum {
+	public static final field CHAT_COMPLETION Lplantuml/apikey/ServiceType;
+	public static final field CODE_GENERATION Lplantuml/apikey/ServiceType;
+	public static final field CUSTOM Lplantuml/apikey/ServiceType;
+	public static final field EMBEDDINGS Lplantuml/apikey/ServiceType;
+	public static final field IMAGE_GENERATION Lplantuml/apikey/ServiceType;
+	public static final field SPEECH_TO_TEXT Lplantuml/apikey/ServiceType;
+	public static final field TEXT_GENERATION Lplantuml/apikey/ServiceType;
+	public static final field TEXT_TO_SPEECH Lplantuml/apikey/ServiceType;
+	public static final field TRANSLATION Lplantuml/apikey/ServiceType;
+	public static final field VISION Lplantuml/apikey/ServiceType;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/apikey/ServiceType;
+	public static fun values ()[Lplantuml/apikey/ServiceType;
+}
+
+public final class plantuml/apikey/TieredRotationStrategy {
+	public fun <init> ()V
+	public fun <init> (Lplantuml/apikey/FreemiumWeightCalculator;)V
+	public synthetic fun <init> (Lplantuml/apikey/FreemiumWeightCalculator;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun select (Ljava/util/List;)Lplantuml/apikey/ApiKeyEntry;
+}
+
+public final class plantuml/boundary/ClassifiedText {
+	public fun <init> (Lplantuml/boundary/TranslatableText;Lcontracts/plantuml/PlantUmlStrategy;)V
+	public final fun component1 ()Lplantuml/boundary/TranslatableText;
+	public final fun component2 ()Lcontracts/plantuml/PlantUmlStrategy;
+	public final fun copy (Lplantuml/boundary/TranslatableText;Lcontracts/plantuml/PlantUmlStrategy;)Lplantuml/boundary/ClassifiedText;
+	public static synthetic fun copy$default (Lplantuml/boundary/ClassifiedText;Lplantuml/boundary/TranslatableText;Lcontracts/plantuml/PlantUmlStrategy;ILjava/lang/Object;)Lplantuml/boundary/ClassifiedText;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Lplantuml/boundary/TranslationCategory;
+	public final fun getRecommendedStrategy ()Lcontracts/plantuml/PlantUmlStrategy;
+	public final fun getSource ()Lplantuml/boundary/TranslatableText;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/boundary/GlossaryEntry {
+	public fun <init> (Ljava/lang/String;Lcontracts/plantuml/PlantUmlStrategy;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcontracts/plantuml/PlantUmlStrategy;
+	public final fun copy (Ljava/lang/String;Lcontracts/plantuml/PlantUmlStrategy;)Lplantuml/boundary/GlossaryEntry;
+	public static synthetic fun copy$default (Lplantuml/boundary/GlossaryEntry;Ljava/lang/String;Lcontracts/plantuml/PlantUmlStrategy;ILjava/lang/Object;)Lplantuml/boundary/GlossaryEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStrategy ()Lcontracts/plantuml/PlantUmlStrategy;
+	public final fun getTranslation ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/boundary/IdiomaticGlossary {
+	public fun <init> ()V
+	public final fun contains (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun lookup (Ljava/lang/String;Ljava/lang/String;)Lplantuml/boundary/GlossaryEntry;
+	public final fun register (Ljava/lang/String;Ljava/lang/String;Lplantuml/boundary/GlossaryEntry;)V
+	public final fun registerAll (Ljava/util/Map;)V
+}
+
+public final class plantuml/boundary/IdiomaticGlossaryLoader {
+	public fun <init> ()V
+	public final fun load (Ljava/lang/String;)Lplantuml/boundary/IdiomaticGlossary;
+}
+
+public final class plantuml/boundary/LanguageResidue {
+	public static final field Companion Lplantuml/boundary/LanguageResidue$Companion;
+	public fun <init> (ZLjava/util/List;)V
+	public synthetic fun <init> (ZLjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Z
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (ZLjava/util/List;)Lplantuml/boundary/LanguageResidue;
+	public static synthetic fun copy$default (Lplantuml/boundary/LanguageResidue;ZLjava/util/List;ILjava/lang/Object;)Lplantuml/boundary/LanguageResidue;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetected ()Z
+	public final fun getEvidence ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/boundary/LanguageResidue$Companion {
+	public final fun getNONE ()Lplantuml/boundary/LanguageResidue;
+}
+
+public final class plantuml/boundary/NonTranslatableTermRegistry {
+	public fun <init> ()V
+	public final fun contains (Ljava/lang/String;)Z
+	public final fun register (Ljava/lang/String;)V
+	public final fun registerAll (Ljava/util/List;)V
+	public final fun terms ()Ljava/util/Set;
+}
+
+public final class plantuml/boundary/NonTranslatableTermRegistryLoader {
+	public fun <init> ()V
+	public final fun load (Ljava/lang/String;)Lplantuml/boundary/NonTranslatableTermRegistry;
+}
+
+public final class plantuml/boundary/PlantumlEvaluatingSyntaxValidator : contracts/plantuml/PlantUmlSyntaxValidator {
+	public fun <init> ()V
+	public fun <init> (Lplantuml/service/PlantumlService;)V
+	public synthetic fun <init> (Lplantuml/service/PlantumlService;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun validate (Ljava/lang/String;)Lcontracts/plantuml/SyntaxValidationResult;
+}
+
+public final class plantuml/boundary/PlantumlLabelBatch {
+	public static final field INSTANCE Lplantuml/boundary/PlantumlLabelBatch;
+	public static final field SEPARATOR Ljava/lang/String;
+	public final fun join (Ljava/util/List;)Ljava/lang/String;
+	public final fun split (Ljava/lang/String;I)Ljava/util/List;
+}
+
+public final class plantuml/boundary/PlantumlProseLabel {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lplantuml/boundary/PlantumlProseLabel;
+	public static synthetic fun copy$default (Lplantuml/boundary/PlantumlProseLabel;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/boundary/PlantumlProseLabel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLine ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/boundary/PlantumlProseLabelExtractor {
+	public static final field INSTANCE Lplantuml/boundary/PlantumlProseLabelExtractor;
+	public final fun occurrences (Ljava/lang/String;)Ljava/util/List;
+	public final fun texts (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class plantuml/boundary/PlantumlSyntaxValidatorAdapter : contracts/plantuml/PlantUmlSyntaxValidator {
+	public fun <init> ()V
+	public fun <init> (Lplantuml/service/PlantumlService;)V
+	public synthetic fun <init> (Lplantuml/service/PlantumlService;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun validate (Ljava/lang/String;)Lcontracts/plantuml/SyntaxValidationResult;
+}
+
+public final class plantuml/boundary/PlantumlTermShield {
+	public static final field Companion Lplantuml/boundary/PlantumlTermShield$Companion;
+	public fun <init> ()V
+	public fun <init> (Lplantuml/boundary/NonTranslatableTermRegistry;Ljava/util/Set;)V
+	public synthetic fun <init> (Lplantuml/boundary/NonTranslatableTermRegistry;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun restore (Ljava/lang/String;Lplantuml/boundary/ShieldedText;)Ljava/lang/String;
+	public final fun shield (Ljava/lang/String;)Lplantuml/boundary/ShieldedText;
+}
+
+public final class plantuml/boundary/PlantumlTermShield$Companion {
+	public final fun getACRONYMS ()Ljava/util/Set;
+	public final fun getDOMAIN_TERMS ()Ljava/util/Set;
+	public final fun getTYPE_TERMS ()Ljava/util/Set;
+	public final fun introducesPlaceholder (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun leaksPlaceholder (Ljava/lang/String;)Z
+	public final fun placeholder (I)Ljava/lang/String;
+}
+
+public final class plantuml/boundary/PlantumlTranslationPortAdapter : contracts/plantuml/PlantUmlTranslationPort {
+	public fun <init> (Lcontracts/i18n/TranslationService;Lcontracts/plantuml/PlantUmlClassifier;Lcontracts/plantuml/PlantUmlSyntaxValidator;Lplantuml/boundary/PlantumlTermShield;I)V
+	public synthetic fun <init> (Lcontracts/i18n/TranslationService;Lcontracts/plantuml/PlantUmlClassifier;Lcontracts/plantuml/PlantUmlSyntaxValidator;Lplantuml/boundary/PlantumlTermShield;IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun translate (Lcontracts/plantuml/PlantUmlTranslationRequest;)Lcontracts/plantuml/PlantUmlTranslationOutcome;
+}
+
+public final class plantuml/boundary/PlantumlTranslationServiceAdapter : contracts/i18n/TranslationService {
+	public fun <init> (Lplantuml/boundary/TranslationResolver;)V
+	public fun translate (Lcontracts/i18n/TranslationRequest;)Lcontracts/i18n/TranslationResult;
+}
+
+public final class plantuml/boundary/ResolvedText {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcontracts/plantuml/PlantUmlStrategy;Lplantuml/boundary/TranslationCategory;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Lcontracts/plantuml/PlantUmlStrategy;
+	public final fun component4 ()Lplantuml/boundary/TranslationCategory;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Lcontracts/plantuml/PlantUmlStrategy;Lplantuml/boundary/TranslationCategory;)Lplantuml/boundary/ResolvedText;
+	public static synthetic fun copy$default (Lplantuml/boundary/ResolvedText;Ljava/lang/String;Ljava/lang/String;Lcontracts/plantuml/PlantUmlStrategy;Lplantuml/boundary/TranslationCategory;ILjava/lang/Object;)Lplantuml/boundary/ResolvedText;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Lplantuml/boundary/TranslationCategory;
+	public final fun getSourceText ()Ljava/lang/String;
+	public final fun getStrategy ()Lcontracts/plantuml/PlantUmlStrategy;
+	public final fun getTranslated ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/boundary/ShieldedText {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lplantuml/boundary/ShieldedText;
+	public static synthetic fun copy$default (Lplantuml/boundary/ShieldedText;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplantuml/boundary/ShieldedText;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHasTerms ()Z
+	public final fun getTerms ()Ljava/util/List;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isFullyShielded ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/boundary/SourceLanguageResidue {
+	public static final field INSTANCE Lplantuml/boundary/SourceLanguageResidue;
+	public final fun detect (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lplantuml/boundary/LanguageResidue;
+}
+
+public final class plantuml/boundary/TextClassifier {
+	public fun <init> ()V
+	public final fun classify (Ljava/lang/String;)Lplantuml/boundary/TranslatableText;
+}
+
+public final class plantuml/boundary/TranslatableText {
+	public fun <init> (Ljava/lang/String;Lplantuml/boundary/TranslationCategory;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lplantuml/boundary/TranslationCategory;
+	public final fun copy (Ljava/lang/String;Lplantuml/boundary/TranslationCategory;)Lplantuml/boundary/TranslatableText;
+	public static synthetic fun copy$default (Lplantuml/boundary/TranslatableText;Ljava/lang/String;Lplantuml/boundary/TranslationCategory;ILjava/lang/Object;)Lplantuml/boundary/TranslatableText;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategory ()Lplantuml/boundary/TranslationCategory;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/boundary/TranslationCategory : java/lang/Enum {
+	public static final field LEXICAL_FIELD Lplantuml/boundary/TranslationCategory;
+	public static final field PRESENTATION Lplantuml/boundary/TranslationCategory;
+	public static final field SEMANTIC_IDENTITY Lplantuml/boundary/TranslationCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/boundary/TranslationCategory;
+	public static fun values ()[Lplantuml/boundary/TranslationCategory;
+}
+
+public final class plantuml/boundary/TranslationResolver {
+	public fun <init> (Lplantuml/boundary/TextClassifier;Lplantuml/boundary/IdiomaticGlossary;Lkotlin/jvm/functions/Function2;Lplantuml/boundary/NonTranslatableTermRegistry;)V
+	public synthetic fun <init> (Lplantuml/boundary/TextClassifier;Lplantuml/boundary/IdiomaticGlossary;Lkotlin/jvm/functions/Function2;Lplantuml/boundary/NonTranslatableTermRegistry;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun resolve (Ljava/lang/String;Ljava/lang/String;)Lplantuml/boundary/ResolvedText;
+}
+
+public final class plantuml/context/AugmentedContextPrompt {
+	public static final field CONTEXT_HEADER Ljava/lang/String;
+	public static final field INSTANCE Lplantuml/context/AugmentedContextPrompt;
+	public final fun prepend (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class plantuml/context/ContextProvenance {
+	public static final field Companion Lplantuml/context/ContextProvenance$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;)Lplantuml/context/ContextProvenance;
+	public static synthetic fun copy$default (Lplantuml/context/ContextProvenance;Ljava/util/List;ILjava/lang/Object;)Lplantuml/context/ContextProvenance;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannels ()Ljava/util/List;
+	public final fun getTotalChars ()I
+	public final fun getTotalTokens ()I
+	public fun hashCode ()I
+	public final fun toJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/context/ContextProvenance$Companion {
+}
+
+public final class plantuml/context/PlantumlContext {
+	public fun <init> (Ljava/util/List;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Ljava/lang/String;)Lplantuml/context/PlantumlContext;
+	public static synthetic fun copy$default (Lplantuml/context/PlantumlContext;Ljava/util/List;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/context/PlantumlContext;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannels ()Ljava/util/List;
+	public final fun getNonEmptyCount ()I
+	public final fun getRendered ()Ljava/lang/String;
+	public final fun getTokenEstimate ()I
+	public fun hashCode ()I
+	public final fun isEmpty ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/context/PlantumlContextBuilder {
+	public static final field INSTANCE Lplantuml/context/PlantumlContextBuilder;
+	public final fun build (Lcontracts/context/CompositeContext;Lcontracts/context/ChannelBudget;Lplantuml/context/ProvenanceTracker;)Lplantuml/context/PlantumlContext;
+	public static synthetic fun build$default (Lplantuml/context/PlantumlContextBuilder;Lcontracts/context/CompositeContext;Lcontracts/context/ChannelBudget;Lplantuml/context/ProvenanceTracker;ILjava/lang/Object;)Lplantuml/context/PlantumlContext;
+	public final fun channelsWithBudget (Lcontracts/context/CompositeContext;Lcontracts/context/ChannelBudget;)Ljava/util/List;
+	public final fun defaultBudget ()Lcontracts/context/ChannelBudget;
+	public final fun merge (Ljava/util/List;)Ljava/lang/String;
+	public final fun toChannels (Lcontracts/context/CompositeContext;)Ljava/util/List;
+}
+
+public final class plantuml/context/ProvenanceChannel {
+	public fun <init> (Ljava/lang/String;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/util/List;)Lplantuml/context/ProvenanceChannel;
+	public static synthetic fun copy$default (Lplantuml/context/ProvenanceChannel;Ljava/lang/String;Ljava/util/List;ILjava/lang/Object;)Lplantuml/context/ProvenanceChannel;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannel ()Ljava/lang/String;
+	public final fun getSources ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun totalChars ()I
+	public final fun totalTokens ()I
+}
+
+public final class plantuml/context/ProvenanceSource {
+	public fun <init> (Ljava/lang/String;II)V
+	public synthetic fun <init> (Ljava/lang/String;IIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (Ljava/lang/String;II)Lplantuml/context/ProvenanceSource;
+	public static synthetic fun copy$default (Lplantuml/context/ProvenanceSource;Ljava/lang/String;IIILjava/lang/Object;)Lplantuml/context/ProvenanceSource;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChars ()I
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getTokens ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/context/ProvenanceTracker {
+	public fun <init> ()V
+	public final fun build ()Lplantuml/context/ContextProvenance;
+	public final fun retainOnly (Ljava/util/Set;)V
+	public final fun trackChannel (Ljava/lang/String;Ljava/util/List;)V
+}
+
+public final class plantuml/corpus/AsciiDocPlantumlCorpusScanner {
+	public static final field INSTANCE Lplantuml/corpus/AsciiDocPlantumlCorpusScanner;
+	public final fun scan (Ljava/lang/String;Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class plantuml/corpus/AuditPlantumlCorpusMainKt {
+	public static final fun main ([Ljava/lang/String;)V
+}
+
+public final class plantuml/corpus/CorpusLanguageResolver {
+	public static final field INSTANCE Lplantuml/corpus/CorpusLanguageResolver;
+	public static final field SOURCE Ljava/lang/String;
+	public final fun resolve (Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String;
+	public static synthetic fun resolve$default (Lplantuml/corpus/CorpusLanguageResolver;Ljava/lang/String;Ljava/util/Set;ILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class plantuml/corpus/PlantumlCorpusBaseline {
+	public static final field Companion Lplantuml/corpus/PlantumlCorpusBaseline$Companion;
+	public final fun accepts (Lplantuml/corpus/PlantumlCorpusFinding;)Z
+}
+
+public final class plantuml/corpus/PlantumlCorpusBaseline$Companion {
+	public final fun fromLines (Ljava/util/List;)Lplantuml/corpus/PlantumlCorpusBaseline;
+	public final fun getEMPTY ()Lplantuml/corpus/PlantumlCorpusBaseline;
+}
+
+public final class plantuml/corpus/PlantumlCorpusBlock {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)Lplantuml/corpus/PlantumlCorpusBlock;
+	public static synthetic fun copy$default (Lplantuml/corpus/PlantumlCorpusBlock;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Lplantuml/corpus/PlantumlCorpusBlock;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocument ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLine ()I
+	public final fun getSource ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/corpus/PlantumlCorpusFinding {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;)Lplantuml/corpus/PlantumlCorpusFinding;
+	public static synthetic fun copy$default (Lplantuml/corpus/PlantumlCorpusFinding;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;ILjava/lang/Object;)Lplantuml/corpus/PlantumlCorpusFinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaselineKey ()Ljava/lang/String;
+	public final fun getBlockId ()Ljava/lang/String;
+	public final fun getDocument ()Ljava/lang/String;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getLine ()I
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/corpus/PlantumlCorpusGate {
+	public static final field INSTANCE Lplantuml/corpus/PlantumlCorpusGate;
+	public final fun evaluate (Ljava/util/Map;Lcontracts/plantuml/PlantUmlSyntaxValidator;Lplantuml/corpus/PlantumlCorpusBaseline;Ljava/util/Set;Ljava/lang/String;)Lplantuml/corpus/PlantumlCorpusReport;
+	public static synthetic fun evaluate$default (Lplantuml/corpus/PlantumlCorpusGate;Ljava/util/Map;Lcontracts/plantuml/PlantUmlSyntaxValidator;Lplantuml/corpus/PlantumlCorpusBaseline;Ljava/util/Set;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/corpus/PlantumlCorpusReport;
+}
+
+public final class plantuml/corpus/PlantumlCorpusLanguageFinding {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;)Lplantuml/corpus/PlantumlCorpusLanguageFinding;
+	public static synthetic fun copy$default (Lplantuml/corpus/PlantumlCorpusLanguageFinding;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/util/List;ILjava/lang/Object;)Lplantuml/corpus/PlantumlCorpusLanguageFinding;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlockId ()Ljava/lang/String;
+	public final fun getDocument ()Ljava/lang/String;
+	public final fun getEvidence ()Ljava/util/List;
+	public final fun getLanguage ()Ljava/lang/String;
+	public final fun getLine ()I
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/corpus/PlantumlCorpusLanguageProbe {
+	public static final field INSTANCE Lplantuml/corpus/PlantumlCorpusLanguageProbe;
+	public final fun examine (Lplantuml/corpus/PlantumlCorpusBlock;Ljava/lang/String;Ljava/lang/String;)Lplantuml/corpus/PlantumlCorpusLanguageFinding;
+	public static synthetic fun examine$default (Lplantuml/corpus/PlantumlCorpusLanguageProbe;Lplantuml/corpus/PlantumlCorpusBlock;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/corpus/PlantumlCorpusLanguageFinding;
+}
+
+public final class plantuml/corpus/PlantumlCorpusLanguageReport {
+	public static final field Companion Lplantuml/corpus/PlantumlCorpusLanguageReport$Companion;
+	public fun <init> (Ljava/lang/String;IILjava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;IILjava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;IILjava/util/List;)Lplantuml/corpus/PlantumlCorpusLanguageReport;
+	public static synthetic fun copy$default (Lplantuml/corpus/PlantumlCorpusLanguageReport;Ljava/lang/String;IILjava/util/List;ILjava/lang/Object;)Lplantuml/corpus/PlantumlCorpusLanguageReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFindings ()Ljava/util/List;
+	public final fun getSourceLanguage ()Ljava/lang/String;
+	public final fun getTotal ()I
+	public final fun getTotalBlocks ()I
+	public final fun getTotalDocuments ()I
+	public fun hashCode ()I
+	public final fun render ()Ljava/lang/String;
+	public final fun toJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/corpus/PlantumlCorpusLanguageReport$Companion {
+	public final fun getEMPTY ()Lplantuml/corpus/PlantumlCorpusLanguageReport;
+}
+
+public final class plantuml/corpus/PlantumlCorpusReport {
+	public fun <init> (IILjava/util/List;Ljava/util/List;Ljava/util/List;Lplantuml/corpus/PlantumlCorpusLanguageReport;)V
+	public synthetic fun <init> (IILjava/util/List;Ljava/util/List;Ljava/util/List;Lplantuml/corpus/PlantumlCorpusLanguageReport;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun component6 ()Lplantuml/corpus/PlantumlCorpusLanguageReport;
+	public final fun copy (IILjava/util/List;Ljava/util/List;Ljava/util/List;Lplantuml/corpus/PlantumlCorpusLanguageReport;)Lplantuml/corpus/PlantumlCorpusReport;
+	public static synthetic fun copy$default (Lplantuml/corpus/PlantumlCorpusReport;IILjava/util/List;Ljava/util/List;Ljava/util/List;Lplantuml/corpus/PlantumlCorpusLanguageReport;ILjava/lang/Object;)Lplantuml/corpus/PlantumlCorpusReport;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBaselined ()Ljava/util/List;
+	public final fun getBlocking ()Ljava/util/List;
+	public final fun getFindings ()Ljava/util/List;
+	public final fun getLanguageReport ()Lplantuml/corpus/PlantumlCorpusLanguageReport;
+	public final fun getTotalBlocks ()I
+	public final fun getTotalDocuments ()I
+	public fun hashCode ()I
+	public final fun isClean ()Z
+	public final fun render ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/incremental/ChecksumStore {
+	public fun <init> (Ljava/io/File;)V
+	public final fun computeChecksum (Ljava/io/File;)Ljava/lang/String;
+	public final fun getStoredChecksum (Ljava/io/File;)Ljava/lang/String;
+	public final fun hasPromptChanged (Ljava/io/File;)Z
+	public final fun storeChecksum (Ljava/io/File;)V
+}
+
+public final class plantuml/incremental/IncrementalAuditLogger : plantuml/incremental/IncrementalEventListener {
+	public fun <init> (Ljava/io/File;)V
+	public final fun log (Lplantuml/incremental/IncrementalEvent;)V
+	public fun onEvent (Lplantuml/incremental/IncrementalEvent;)V
+}
+
+public final class plantuml/incremental/IncrementalConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Z)Lplantuml/incremental/IncrementalConfig;
+	public static synthetic fun copy$default (Lplantuml/incremental/IncrementalConfig;Ljava/lang/String;Ljava/lang/String;ZILjava/lang/Object;)Lplantuml/incremental/IncrementalConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAuditEnabled ()Z
+	public final fun getAuditLog ()Ljava/lang/String;
+	public final fun getChecksumsDir ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class plantuml/incremental/IncrementalEvent {
+	public abstract fun getEventType ()Ljava/lang/String;
+}
+
+public abstract interface class plantuml/incremental/IncrementalEventListener {
+	public abstract fun onEvent (Lplantuml/incremental/IncrementalEvent;)V
+}
+
+public final class plantuml/incremental/IncrementalProcessor {
+	public fun <init> (Ljava/io/File;)V
+	public final fun cleanupOrphanedOutputs (Ljava/io/File;Ljava/io/File;Ljava/io/File;)V
+	public final fun decideProcessing (Ljava/io/File;Z)Lplantuml/incremental/ProcessingDecision;
+	public final fun markAsProcessed (Ljava/io/File;I)V
+	public static synthetic fun markAsProcessed$default (Lplantuml/incremental/IncrementalProcessor;Ljava/io/File;IILjava/lang/Object;)V
+	public final fun onEvent (Lkotlin/jvm/functions/Function1;)V
+	public final fun shouldReindexPuml (Ljava/io/File;Ljava/io/File;)Z
+}
+
+public final class plantuml/incremental/OutputsCleaned : plantuml/incremental/IncrementalEvent {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lplantuml/incremental/OutputsCleaned;
+	public static synthetic fun copy$default (Lplantuml/incremental/OutputsCleaned;IILjava/lang/Object;)Lplantuml/incremental/OutputsCleaned;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getEventType ()Ljava/lang/String;
+	public final fun getRemovedCount ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/incremental/ProcessingDecision : java/lang/Enum {
+	public static final field PROCESS Lplantuml/incremental/ProcessingDecision;
+	public static final field SKIP Lplantuml/incremental/ProcessingDecision;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/incremental/ProcessingDecision;
+	public static fun values ()[Lplantuml/incremental/ProcessingDecision;
+}
+
+public final class plantuml/incremental/PromptProcessed : plantuml/incremental/IncrementalEvent {
+	public fun <init> (Ljava/lang/String;I)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()I
+	public final fun copy (Ljava/lang/String;I)Lplantuml/incremental/PromptProcessed;
+	public static synthetic fun copy$default (Lplantuml/incremental/PromptProcessed;Ljava/lang/String;IILjava/lang/Object;)Lplantuml/incremental/PromptProcessed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getEventType ()Ljava/lang/String;
+	public final fun getIterations ()I
+	public final fun getPromptName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/incremental/PromptSkipped : plantuml/incremental/IncrementalEvent {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lplantuml/incremental/PromptSkipped;
+	public static synthetic fun copy$default (Lplantuml/incremental/PromptSkipped;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/incremental/PromptSkipped;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getEventType ()Ljava/lang/String;
+	public final fun getPromptName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/rag/DocKnowledgeBase {
+	public static final field Companion Lplantuml/rag/DocKnowledgeBase$Companion;
+	public fun <init> (Ljava/util/List;)V
+	public final fun queryContext (Ljava/lang/String;I)Ljava/lang/String;
+	public static synthetic fun queryContext$default (Lplantuml/rag/DocKnowledgeBase;Ljava/lang/String;IILjava/lang/Object;)Ljava/lang/String;
+}
+
+public final class plantuml/rag/DocKnowledgeBase$Companion {
+	public final fun forPlantUML ()Lplantuml/rag/DocKnowledgeBase;
+}
+
+public final class plantuml/rag/DocKnowledgeBase$DocChunk {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lplantuml/rag/DocKnowledgeBase$DocChunk;
+	public static synthetic fun copy$default (Lplantuml/rag/DocKnowledgeBase$DocChunk;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/rag/DocKnowledgeBase$DocChunk;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSection ()Ljava/lang/String;
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/repair/ChatModelBlockRepairer : plantuml/repair/PlantumlBlockRepairer {
+	public fun <init> (Ldev/langchain4j/model/chat/ChatModel;)V
+	public fun repair (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class plantuml/repair/PlantumlBlockClassifier {
+	public static final field INSTANCE Lplantuml/repair/PlantumlBlockClassifier;
+	public final fun classify (Ljava/lang/String;Lcontracts/plantuml/PlantUmlSyntaxValidator;)Lplantuml/repair/PlantumlBlockStatus;
+}
+
+public final class plantuml/repair/PlantumlBlockCorrection {
+	public fun <init> (Ljava/lang/String;Lplantuml/repair/PlantumlBlockStatus;Lplantuml/repair/PlantumlCorrectionStrategy;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lplantuml/repair/PlantumlBlockStatus;
+	public final fun component3 ()Lplantuml/repair/PlantumlCorrectionStrategy;
+	public final fun copy (Ljava/lang/String;Lplantuml/repair/PlantumlBlockStatus;Lplantuml/repair/PlantumlCorrectionStrategy;)Lplantuml/repair/PlantumlBlockCorrection;
+	public static synthetic fun copy$default (Lplantuml/repair/PlantumlBlockCorrection;Ljava/lang/String;Lplantuml/repair/PlantumlBlockStatus;Lplantuml/repair/PlantumlCorrectionStrategy;ILjava/lang/Object;)Lplantuml/repair/PlantumlBlockCorrection;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCorrected ()Z
+	public final fun getSource ()Ljava/lang/String;
+	public final fun getStatus ()Lplantuml/repair/PlantumlBlockStatus;
+	public final fun getStrategy ()Lplantuml/repair/PlantumlCorrectionStrategy;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/repair/PlantumlBlockCorrector {
+	public static final field INSTANCE Lplantuml/repair/PlantumlBlockCorrector;
+	public final fun correct (Ljava/lang/String;Lcontracts/plantuml/PlantUmlSyntaxValidator;Lplantuml/repair/PlantumlBlockRepairer;)Lplantuml/repair/PlantumlBlockCorrection;
+	public static synthetic fun correct$default (Lplantuml/repair/PlantumlBlockCorrector;Ljava/lang/String;Lcontracts/plantuml/PlantUmlSyntaxValidator;Lplantuml/repair/PlantumlBlockRepairer;ILjava/lang/Object;)Lplantuml/repair/PlantumlBlockCorrection;
+}
+
+public final class plantuml/repair/PlantumlBlockEntry {
+	public static final field Companion Lplantuml/repair/PlantumlBlockEntry$Companion;
+	public static final field OWNER Ljava/lang/String;
+	public fun <init> (Ljava/lang/String;Lplantuml/repair/PlantumlBlockStatus;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lplantuml/repair/PlantumlBlockStatus;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lplantuml/repair/PlantumlBlockStatus;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lplantuml/repair/PlantumlBlockStatus;Ljava/lang/String;)Lplantuml/repair/PlantumlBlockEntry;
+	public static synthetic fun copy$default (Lplantuml/repair/PlantumlBlockEntry;Ljava/lang/String;Lplantuml/repair/PlantumlBlockStatus;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/repair/PlantumlBlockEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getOwner ()Ljava/lang/String;
+	public final fun getRef ()Ljava/lang/String;
+	public final fun getStatus ()Lplantuml/repair/PlantumlBlockStatus;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/repair/PlantumlBlockEntry$Companion {
+}
+
+public abstract interface class plantuml/repair/PlantumlBlockRepairer {
+	public abstract fun repair (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class plantuml/repair/PlantumlBlockReport {
+	public static final field Companion Lplantuml/repair/PlantumlBlockReport$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;Lplantuml/toolchain/PlantUmlToolchainReference;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/util/List;Lplantuml/toolchain/PlantUmlToolchainReference;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Lplantuml/toolchain/PlantUmlToolchainReference;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/util/List;Lplantuml/toolchain/PlantUmlToolchainReference;Ljava/lang/String;)Lplantuml/repair/PlantumlBlockReport;
+	public static synthetic fun copy$default (Lplantuml/repair/PlantumlBlockReport;Ljava/util/List;Lplantuml/toolchain/PlantUmlToolchainReference;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/repair/PlantumlBlockReport;
+	public final fun count (Lplantuml/repair/PlantumlBlockStatus;)I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBlocks ()Ljava/util/List;
+	public final fun getCounts ()Ljava/util/Map;
+	public final fun getOwner ()Ljava/lang/String;
+	public final fun getToolchain ()Lplantuml/toolchain/PlantUmlToolchainReference;
+	public final fun getTotal ()I
+	public fun hashCode ()I
+	public final fun toJson ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/repair/PlantumlBlockReport$Companion {
+}
+
+public final class plantuml/repair/PlantumlBlockStatus : java/lang/Enum {
+	public static final field BROKEN Lplantuml/repair/PlantumlBlockStatus;
+	public static final field MISSING Lplantuml/repair/PlantumlBlockStatus;
+	public static final field PENDING Lplantuml/repair/PlantumlBlockStatus;
+	public static final field TRANSLATED Lplantuml/repair/PlantumlBlockStatus;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/repair/PlantumlBlockStatus;
+	public static fun values ()[Lplantuml/repair/PlantumlBlockStatus;
+}
+
+public final class plantuml/repair/PlantumlCorrectionStrategy : java/lang/Enum {
+	public static final field AI Lplantuml/repair/PlantumlCorrectionStrategy;
+	public static final field DETERMINISTIC Lplantuml/repair/PlantumlCorrectionStrategy;
+	public static final field PRESERVED Lplantuml/repair/PlantumlCorrectionStrategy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/repair/PlantumlCorrectionStrategy;
+	public static fun values ()[Lplantuml/repair/PlantumlCorrectionStrategy;
+}
+
+public final class plantuml/repair/PlantumlLabelIntegrity {
+	public static final field INSTANCE Lplantuml/repair/PlantumlLabelIntegrity;
+	public final fun escapeNewlines (Ljava/lang/String;)Ljava/lang/String;
+	public final fun escapeQuotes (Ljava/lang/String;)Ljava/lang/String;
+	public final fun hasBrokenQuotedLabel (Ljava/lang/String;)Z
+	public final fun hasUnbalancedQuotes (Ljava/lang/String;)Z
+	public final fun repair (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class plantuml/repair/PlantumlNote {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;ZZ)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Z
+	public final fun component4 ()Z
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;ZZ)Lplantuml/repair/PlantumlNote;
+	public static synthetic fun copy$default (Lplantuml/repair/PlantumlNote;Ljava/lang/String;Ljava/lang/String;ZZILjava/lang/Object;)Lplantuml/repair/PlantumlNote;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getQuoted ()Z
+	public final fun getRaw ()Ljava/lang/String;
+	public final fun getSingleLine ()Z
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/repair/PlantumlNoteExtractor {
+	public static final field INSTANCE Lplantuml/repair/PlantumlNoteExtractor;
+	public final fun hasNotes (Ljava/lang/String;)Z
+	public final fun notes (Ljava/lang/String;)Ljava/util/List;
+	public final fun occurrences (Ljava/lang/String;)Ljava/util/List;
+}
+
+public abstract interface class plantuml/runtime/RuntimeEnvironment {
+	public static final field Companion Lplantuml/runtime/RuntimeEnvironment$Companion;
+	public abstract fun getProjectDir ()Ljava/lang/String;
+	public abstract fun getProviderTimeoutSeconds ()J
+	public abstract fun isDiskFullSimulated ()Z
+	public abstract fun isRealLlmTest ()Z
+	public abstract fun isTestMode ()Z
+}
+
+public final class plantuml/runtime/RuntimeEnvironment$Companion {
+	public final fun system (Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;)Lplantuml/runtime/RuntimeEnvironment;
+	public static synthetic fun system$default (Lplantuml/runtime/RuntimeEnvironment$Companion;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lplantuml/runtime/RuntimeEnvironment;
+}
+
+public final class plantuml/service/AttemptEntry {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;Ljava/time/LocalDateTime;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;Ljava/time/LocalDateTime;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()I
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/time/LocalDateTime;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;Ljava/time/LocalDateTime;)Lplantuml/service/AttemptEntry;
+	public static synthetic fun copy$default (Lplantuml/service/AttemptEntry;Ljava/lang/String;Ljava/lang/String;IZLjava/lang/String;Ljava/time/LocalDateTime;ILjava/lang/Object;)Lplantuml/service/AttemptEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getErrorMessage ()Ljava/lang/String;
+	public final fun getIteration ()I
+	public final fun getPrompt ()Ljava/lang/String;
+	public final fun getResponse ()Ljava/lang/String;
+	public final fun getTimestamp ()Ljava/time/LocalDateTime;
+	public fun hashCode ()I
+	public final fun isValid ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/DiagramOutputProbe {
+	public static final field INSTANCE Lplantuml/service/DiagramOutputProbe;
+	public final fun probe ([BLjava/lang/String;Lcontracts/plantuml/PlantUmlSyntaxValidator;)Lplantuml/service/DiagramOutputVerdict;
+	public static synthetic fun probe$default (Lplantuml/service/DiagramOutputProbe;[BLjava/lang/String;Lcontracts/plantuml/PlantUmlSyntaxValidator;ILjava/lang/Object;)Lplantuml/service/DiagramOutputVerdict;
+}
+
+public abstract class plantuml/service/DiagramOutputVerdict {
+}
+
+public final class plantuml/service/DiagramOutputVerdict$EmptyImage : plantuml/service/DiagramOutputVerdict {
+	public static final field INSTANCE Lplantuml/service/DiagramOutputVerdict$EmptyImage;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/DiagramOutputVerdict$InvalidSyntax : plantuml/service/DiagramOutputVerdict {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lplantuml/service/DiagramOutputVerdict$InvalidSyntax;
+	public static synthetic fun copy$default (Lplantuml/service/DiagramOutputVerdict$InvalidSyntax;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/DiagramOutputVerdict$InvalidSyntax;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/DiagramOutputVerdict$NotAnImage : plantuml/service/DiagramOutputVerdict {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lplantuml/service/DiagramOutputVerdict$NotAnImage;
+	public static synthetic fun copy$default (Lplantuml/service/DiagramOutputVerdict$NotAnImage;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/DiagramOutputVerdict$NotAnImage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/DiagramOutputVerdict$Rendered : plantuml/service/DiagramOutputVerdict {
+	public fun <init> (J)V
+	public final fun component1 ()J
+	public final fun copy (J)Lplantuml/service/DiagramOutputVerdict$Rendered;
+	public static synthetic fun copy$default (Lplantuml/service/DiagramOutputVerdict$Rendered;JILjava/lang/Object;)Lplantuml/service/DiagramOutputVerdict$Rendered;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getByteLength ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/DiagramProcessor {
+	public fun <init> (Lplantuml/service/PlantumlService;Ldev/langchain4j/model/chat/ChatModel;Lplantuml/PlantumlConfig;Lplantuml/agent/DesignReviewer;Ljava/lang/String;Lplantuml/runtime/RuntimeEnvironment;)V
+	public synthetic fun <init> (Lplantuml/service/PlantumlService;Ldev/langchain4j/model/chat/ChatModel;Lplantuml/PlantumlConfig;Lplantuml/agent/DesignReviewer;Ljava/lang/String;Lplantuml/runtime/RuntimeEnvironment;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun processPrompt (Ljava/lang/String;ILorg/slf4j/Logger;Lplantuml/boundary/TranslationResolver;Ljava/lang/String;)Lplantuml/PlantumlDiagram;
+	public static synthetic fun processPrompt$default (Lplantuml/service/DiagramProcessor;Ljava/lang/String;ILorg/slf4j/Logger;Lplantuml/boundary/TranslationResolver;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/PlantumlDiagram;
+	public final fun validateDiagram (Lplantuml/PlantumlDiagram;)Lplantuml/ValidationFeedback;
+}
+
+public final class plantuml/service/GraphifyPromptAdapter {
+	public fun <init> (Ljava/io/File;Ljava/io/File;Lplantuml/rag/DocKnowledgeBase;)V
+	public synthetic fun <init> (Ljava/io/File;Ljava/io/File;Lplantuml/rag/DocKnowledgeBase;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun generateAllPrompts ()Ljava/util/List;
+	public final fun generatePrompt (Ljava/lang/String;)Lplantuml/service/GraphifyPromptAdapter$SubgraphResult;
+}
+
+public final class plantuml/service/GraphifyPromptAdapter$SubgraphResult {
+	public fun <init> (Ljava/io/File;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/io/File;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/List;
+	public final fun copy (Ljava/io/File;Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Lplantuml/service/GraphifyPromptAdapter$SubgraphResult;
+	public static synthetic fun copy$default (Lplantuml/service/GraphifyPromptAdapter$SubgraphResult;Ljava/io/File;Ljava/lang/String;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lplantuml/service/GraphifyPromptAdapter$SubgraphResult;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCommunityName ()Ljava/lang/String;
+	public final fun getEdges ()Ljava/util/List;
+	public final fun getNodes ()Ljava/util/List;
+	public final fun getPromptFile ()Ljava/io/File;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class plantuml/service/KnowledgeGraphParseError {
+	public abstract fun getMessage ()Ljava/lang/String;
+}
+
+public final class plantuml/service/KnowledgeGraphParseError$FileNotFound : plantuml/service/KnowledgeGraphParseError {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lplantuml/service/KnowledgeGraphParseError$FileNotFound;
+	public static synthetic fun copy$default (Lplantuml/service/KnowledgeGraphParseError$FileNotFound;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/KnowledgeGraphParseError$FileNotFound;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getMessage ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/KnowledgeGraphParseError$Malformed : plantuml/service/KnowledgeGraphParseError {
+	public fun <init> (Ljava/lang/Throwable;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/Throwable;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/Throwable;Ljava/lang/String;)Lplantuml/service/KnowledgeGraphParseError$Malformed;
+	public static synthetic fun copy$default (Lplantuml/service/KnowledgeGraphParseError$Malformed;Ljava/lang/Throwable;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/KnowledgeGraphParseError$Malformed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCause ()Ljava/lang/Throwable;
+	public fun getMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/KnowledgeGraphParser {
+	public fun <init> (Ljava/io/File;)V
+	public final fun parse ()Lplantuml/KnowledgeGraph;
+	public final fun parseEither ()Larrow/core/Either;
+}
+
+public final class plantuml/service/KnowledgeGraphRenderer {
+	public fun <init> ()V
+	public final fun isMethodNode (Lplantuml/KnowledgeGraphNode;)Z
+	public final fun render (Lplantuml/KnowledgeGraph;Ljava/lang/String;Ljava/util/Set;DILjava/util/Set;Lplantuml/boundary/TranslationResolver;Ljava/lang/String;)Ljava/lang/String;
+	public static synthetic fun render$default (Lplantuml/service/KnowledgeGraphRenderer;Lplantuml/KnowledgeGraph;Ljava/lang/String;Ljava/util/Set;DILjava/util/Set;Lplantuml/boundary/TranslationResolver;Ljava/lang/String;ILjava/lang/Object;)Ljava/lang/String;
+	public final fun sanitizeId (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class plantuml/service/LlmService {
+	public fun <init> (Lplantuml/PlantumlConfig;Lplantuml/apikey/QuotaAuditLogger;Lplantuml/runtime/RuntimeEnvironment;)V
+	public synthetic fun <init> (Lplantuml/PlantumlConfig;Lplantuml/apikey/QuotaAuditLogger;Lplantuml/runtime/RuntimeEnvironment;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun createChatModel ()Ldev/langchain4j/model/chat/ChatModel;
+}
+
+public final class plantuml/service/PlantUmlDiagramCatalog {
+	public static final field INSTANCE Lplantuml/service/PlantUmlDiagramCatalog;
+	public final fun firstToken (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getSYNTAXES ()Ljava/util/List;
+	public final fun label (Ljava/lang/String;)Ljava/lang/String;
+	public final fun of (Ljava/lang/String;)Lplantuml/service/PlantUmlDiagramCatalog$DiagramSyntax;
+}
+
+public final class plantuml/service/PlantUmlDiagramCatalog$DiagramSyntax {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lplantuml/service/PlantUmlDiagramCatalog$DiagramSyntax;
+	public static synthetic fun copy$default (Lplantuml/service/PlantUmlDiagramCatalog$DiagramSyntax;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/PlantUmlDiagramCatalog$DiagramSyntax;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDocumentation ()Ljava/lang/String;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getToken ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/PlantumlDiagramRepair {
+	public static final field INSTANCE Lplantuml/service/PlantumlDiagramRepair;
+	public final fun closeUnterminatedSequenceDividers (Ljava/lang/String;)Ljava/lang/String;
+	public final fun repair (Lkotlin/jvm/functions/Function1;Ljava/lang/String;Ljava/lang/String;)Lplantuml/service/PlantumlDiagramRepair$Outcome;
+	public final fun repair (Lplantuml/service/PlantumlService;Ljava/lang/String;Ljava/lang/String;)Lplantuml/service/PlantumlDiagramRepair$Outcome;
+	public final fun restoreEmptyLabels (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class plantuml/service/PlantumlDiagramRepair$Outcome {
+	public abstract fun getCode ()Ljava/lang/String;
+}
+
+public final class plantuml/service/PlantumlDiagramRepair$Outcome$FallbackToReference : plantuml/service/PlantumlDiagramRepair$Outcome {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lplantuml/service/PlantumlDiagramRepair$Outcome$FallbackToReference;
+	public static synthetic fun copy$default (Lplantuml/service/PlantumlDiagramRepair$Outcome$FallbackToReference;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/PlantumlDiagramRepair$Outcome$FallbackToReference;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCode ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/PlantumlDiagramRepair$Outcome$Repaired : plantuml/service/PlantumlDiagramRepair$Outcome {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lplantuml/service/PlantumlDiagramRepair$Outcome$Repaired;
+	public static synthetic fun copy$default (Lplantuml/service/PlantumlDiagramRepair$Outcome$Repaired;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/PlantumlDiagramRepair$Outcome$Repaired;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCode ()Ljava/lang/String;
+	public final fun getStrategy ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/PlantumlDiagramRepair$Outcome$Unrepairable : plantuml/service/PlantumlDiagramRepair$Outcome {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lplantuml/service/PlantumlDiagramRepair$Outcome$Unrepairable;
+	public static synthetic fun copy$default (Lplantuml/service/PlantumlDiagramRepair$Outcome$Unrepairable;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/PlantumlDiagramRepair$Outcome$Unrepairable;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCode ()Ljava/lang/String;
+	public final fun getReason ()Ljava/lang/String;
+	public final fun getReferenceReason ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/PlantumlDiagramRepair$Outcome$Valid : plantuml/service/PlantumlDiagramRepair$Outcome {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lplantuml/service/PlantumlDiagramRepair$Outcome$Valid;
+	public static synthetic fun copy$default (Lplantuml/service/PlantumlDiagramRepair$Outcome$Valid;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/service/PlantumlDiagramRepair$Outcome$Valid;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getCode ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class plantuml/service/PlantumlService {
+	public fun <init> ()V
+	public final fun evaluateSyntax (Ljava/lang/String;)Lcontracts/plantuml/SyntaxValidationResult;
+	public final fun generateImage (Ljava/lang/String;Ljava/io/File;)V
+	public final fun renderPng (Ljava/lang/String;)[B
+	public final fun syntaxValidator ()Lcontracts/plantuml/PlantUmlSyntaxValidator;
+	public final fun validateSyntax (Ljava/lang/String;)Lcontracts/plantuml/SyntaxValidationResult;
+}
+
+public final class plantuml/service/ProviderModelResolver {
+	public static final field GROQ_DEFAULT Ljava/lang/String;
+	public static final field HUGGING_FACE_DEFAULT Ljava/lang/String;
+	public static final field INSTANCE Lplantuml/service/ProviderModelResolver;
+	public final fun groq (Lplantuml/ApiKeyConfig;)Ljava/lang/String;
+	public final fun huggingFace (Lplantuml/ApiKeyConfig;)Ljava/lang/String;
+}
+
+public final class plantuml/service/VisionDesignReviewer : plantuml/agent/DesignReviewer {
+	public fun <init> (Ldev/langchain4j/model/chat/ChatModel;)V
+	public fun review ([BLjava/lang/String;)Ljava/lang/String;
+}
+
+public abstract class plantuml/tasks/CollectPlantumlAugmentedContextTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getDocsContent ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEagerFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getGraphifyContent ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getProvenanceFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getRagContent ()Lorg/gradle/api/provider/Property;
+	public abstract fun getTokenBudget ()Lorg/gradle/api/provider/Property;
+	public final fun run ()V
+}
+
+public abstract class plantuml/tasks/CollectPlantumlIndexTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun reindexRag ()V
+}
+
+public abstract class plantuml/tasks/GenerateDiagramDocsTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generateDocs ()V
+}
+
+public abstract class plantuml/tasks/GenerateKnowledgeGraphDiagramTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun generateKnowledgeGraph ()V
+}
+
+public abstract class plantuml/tasks/GeneratePlantumlDiagramsTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun processPrompts ()V
+}
+
+public abstract class plantuml/tasks/PreflightPlantumlDescriptionTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getDescriptionText ()Lorg/gradle/api/provider/Property;
+	public final fun preflight ()V
+}
+
+public final class plantuml/tasks/RagMode : java/lang/Enum {
+	public static final field DATABASE Lplantuml/tasks/RagMode;
+	public static final field SIMULATION Lplantuml/tasks/RagMode;
+	public static final field TESTCONTAINERS Lplantuml/tasks/RagMode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lplantuml/tasks/RagMode;
+	public static fun values ()[Lplantuml/tasks/RagMode;
+}
+
+public abstract class plantuml/tasks/ValidatePlantumlCorpusTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getBaselineFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getCorpusFiles ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getCorpusRoot ()Lorg/gradle/api/provider/Property;
+	public abstract fun getEvaluate ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLanguageReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSourceLanguage ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStrict ()Lorg/gradle/api/provider/Property;
+	public abstract fun getSuggestedBaselineFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public final fun validateCorpus ()V
+}
+
+public abstract class plantuml/tasks/ValidatePlantumlSyntaxTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getDiagramFile ()Lorg/gradle/api/provider/Property;
+	public final fun validateSyntax ()V
+}
+
+public final class plantuml/toolchain/PlantUmlToolchain {
+	public static final field INSTANCE Lplantuml/toolchain/PlantUmlToolchain;
+	public final fun getReference ()Lplantuml/toolchain/PlantUmlToolchainReference;
+}
+
+public final class plantuml/toolchain/PlantUmlToolchainReference {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lplantuml/toolchain/PlantUmlToolchainReference;
+	public static synthetic fun copy$default (Lplantuml/toolchain/PlantUmlToolchainReference;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lplantuml/toolchain/PlantUmlToolchainReference;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDiagramPlantumlVersion ()Ljava/lang/String;
+	public final fun getDiagramVersion ()Ljava/lang/String;
+	public final fun getEngineVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

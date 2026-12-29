@@ -17,7 +17,7 @@ package plantuml.toolchain
  * @property diagramPlantumlVersion `org.asciidoctor:asciidoctorj-diagram-plantuml`
  *   version (bundles the PlantUML used by the bake)
  */
-data class PlantUmlToolchainReference(
+public data class PlantUmlToolchainReference(
     val engineVersion: String,
     val diagramVersion: String,
     val diagramPlantumlVersion: String,
@@ -36,8 +36,8 @@ data class PlantUmlToolchainReference(
  * ecosystem (D6). The local `gradle/libs.versions.toml` MUST match it — proved by
  * `PlantUmlToolchainTest` (anti-drift guard).
  */
-object PlantUmlToolchain {
-    val reference: PlantUmlToolchainReference =
+public object PlantUmlToolchain {
+    public val reference: PlantUmlToolchainReference =
         PlantUmlToolchainReference(
             engineVersion = "1.2026.0",
             diagramVersion = "3.2.1",

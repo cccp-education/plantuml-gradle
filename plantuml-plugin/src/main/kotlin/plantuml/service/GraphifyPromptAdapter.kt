@@ -5,7 +5,7 @@ import plantuml.PlantumlMessages
 import plantuml.rag.DocKnowledgeBase
 import java.io.File
 
-class GraphifyPromptAdapter(
+public class GraphifyPromptAdapter(
     private val graphFile: File,
     private val promptsDir: File,
     private val docKnowledgeBase: DocKnowledgeBase = DocKnowledgeBase.forPlantUML(),
@@ -20,7 +20,7 @@ class GraphifyPromptAdapter(
      * @property nodes Node names in the community
      * @property edges Edge descriptions in the community
      */
-    data class SubgraphResult(
+    public data class SubgraphResult(
         val promptFile: File,
         val communityName: String,
         val nodes: List<String>,
@@ -34,7 +34,7 @@ class GraphifyPromptAdapter(
      * @return The [SubgraphResult] with the generated prompt file
      * @throws IllegalArgumentException if no matching community is found
      */
-    fun generatePrompt(subgraphName: String): SubgraphResult {
+    public fun generatePrompt(subgraphName: String): SubgraphResult {
         val graph = mapper.readTree(graphFile)
 
         val communities = graph.get("communities")
@@ -66,7 +66,7 @@ class GraphifyPromptAdapter(
      * @return List of [SubgraphResult] for every community
      * @throws IllegalArgumentException if the graph has no communities
      */
-    fun generateAllPrompts(): List<SubgraphResult> {
+    public fun generateAllPrompts(): List<SubgraphResult> {
         val graph = mapper.readTree(graphFile)
         val communities =
             graph.get("communities")

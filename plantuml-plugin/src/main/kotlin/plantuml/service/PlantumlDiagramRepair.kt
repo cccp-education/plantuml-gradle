@@ -20,29 +20,29 @@ package plantuml.service
  * The repair is block-local and reference-aligned: it never rewrites another
  * block and never invents a label.
  */
-object PlantumlDiagramRepair {
-    sealed interface Outcome {
-        val code: String
+public object PlantumlDiagramRepair {
+    public sealed interface Outcome {
+        public val code: String
 
         /** The variant already renders. */
-        data class Valid(
+        public data class Valid(
             override val code: String,
         ) : Outcome
 
         /** A deterministic textual repair made the variant render. */
-        data class Repaired(
+        public data class Repaired(
             override val code: String,
             val strategy: String,
         ) : Outcome
 
         /** The variant cannot be repaired; the valid reference block is restored. */
-        data class FallbackToReference(
+        public data class FallbackToReference(
             override val code: String,
             val reason: String,
         ) : Outcome
 
         /** Neither the variant nor the reference renders (initial malformation). */
-        data class Unrepairable(
+        public data class Unrepairable(
             val reason: String,
             val referenceReason: String,
         ) : Outcome {
@@ -50,7 +50,7 @@ object PlantumlDiagramRepair {
         }
     }
 
-    fun repair(
+    public fun repair(
         service: PlantumlService,
         reference: String,
         variant: String,
@@ -60,7 +60,7 @@ object PlantumlDiagramRepair {
      * Same repair against an injected evaluator (the audit passes a SHA-256
      * memoised one so an unchanged block is never re-rendered — Ink Economy).
      */
-    fun repair(
+    public fun repair(
         evaluate: (String) -> contracts.plantuml.SyntaxValidationResult,
         reference: String,
         variant: String,
@@ -96,7 +96,7 @@ object PlantumlDiagramRepair {
      * heading or another diagram family is never rewritten. A divider already
      * closed (`== … ==`) is left untouched, making the repair idempotent.
      */
-    fun closeUnterminatedSequenceDividers(code: String): String {
+    public fun closeUnterminatedSequenceDividers(code: String): String {
         if (!SEQUENCE_ARROW.containsMatchIn(code)) return code
         return code
             .lines()
@@ -121,7 +121,7 @@ object PlantumlDiagramRepair {
      * a defect that is trivially recoverable. A structurally divergent block is
      * still never guessed — the caller falls back to the whole reference.
      */
-    fun restoreEmptyLabels(
+    public fun restoreEmptyLabels(
         reference: String,
         variant: String,
     ): String {

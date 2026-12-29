@@ -6,7 +6,7 @@ package plantuml.boundary
  * @property text The raw text to classify
  * @property category The assigned [TranslationCategory]
  */
-data class TranslatableText(
+public data class TranslatableText(
     val text: String,
     val category: TranslationCategory,
 )

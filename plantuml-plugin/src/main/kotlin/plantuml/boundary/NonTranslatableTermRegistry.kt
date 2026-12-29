@@ -6,7 +6,7 @@ package plantuml.boundary
  * Terms registered here are always resolved with [TranslationStrategy.PRESERVE],
  * regardless of their classification.
  */
-class NonTranslatableTermRegistry {
+public class NonTranslatableTermRegistry {
     private val terms: MutableSet<String> = mutableSetOf()
 
     /**
@@ -14,7 +14,7 @@ class NonTranslatableTermRegistry {
      *
      * @param term The term to preserve as-is
      */
-    fun register(term: String) {
+    public fun register(term: String) {
         terms.add(term)
     }
 
@@ -23,7 +23,7 @@ class NonTranslatableTermRegistry {
      *
      * @param terms List of terms to preserve as-is
      */
-    fun registerAll(terms: List<String>) {
+    public fun registerAll(terms: List<String>) {
         this.terms.addAll(terms)
     }
 
@@ -33,12 +33,12 @@ class NonTranslatableTermRegistry {
      * @param term The term to check
      * @return true if the term must be preserved
      */
-    fun contains(term: String): Boolean = terms.contains(term)
+    public fun contains(term: String): Boolean = terms.contains(term)
 
     /**
      * A snapshot of the registered terms (read-only use by the term shield).
      *
      * @return the registered terms
      */
-    fun terms(): Set<String> = terms.toSet()
+    public fun terms(): Set<String> = terms.toSet()
 }

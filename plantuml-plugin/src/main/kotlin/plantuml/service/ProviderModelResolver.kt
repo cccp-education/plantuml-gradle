@@ -15,22 +15,22 @@ import plantuml.ApiKeyConfig
  *
  * Pure function (no LangChain4j, no I/O) — unit-testable in isolation (DDD).
  */
-object ProviderModelResolver {
+public object ProviderModelResolver {
     /** HuggingFace default model when the config does not override it. */
-    const val HUGGING_FACE_DEFAULT = "gpt2"
+    public const val HUGGING_FACE_DEFAULT: String = "gpt2"
 
     /** Groq default model when the config does not override it. */
-    const val GROQ_DEFAULT = "llama3-8b-8192"
+    public const val GROQ_DEFAULT: String = "llama3-8b-8192"
 
     /**
      * Effective HuggingFace model: the configured `modelName` when non-blank,
      * otherwise [HUGGING_FACE_DEFAULT].
      */
-    fun huggingFace(config: ApiKeyConfig): String = config.modelName.trim().ifBlank { HUGGING_FACE_DEFAULT }
+    public fun huggingFace(config: ApiKeyConfig): String = config.modelName.trim().ifBlank { HUGGING_FACE_DEFAULT }
 
     /**
      * Effective Groq model: the configured `modelName` when non-blank,
      * otherwise [GROQ_DEFAULT].
      */
-    fun groq(config: ApiKeyConfig): String = config.modelName.trim().ifBlank { GROQ_DEFAULT }
+    public fun groq(config: ApiKeyConfig): String = config.modelName.trim().ifBlank { GROQ_DEFAULT }
 }

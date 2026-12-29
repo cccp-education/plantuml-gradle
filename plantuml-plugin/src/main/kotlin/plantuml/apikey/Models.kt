@@ -16,7 +16,7 @@ import java.time.LocalDateTime
  * @property quota Quota configuration for this key
  * @property metadata Additional metadata (creation date, notes, etc.)
  */
-data class ApiKeyEntry(
+public data class ApiKeyEntry(
     val id: String,
     val email: String,
     val name: String,
@@ -44,7 +44,7 @@ data class ApiKeyEntry(
  * @property resetPolicy How the quota resets (DAILY, WEEKLY, MONTHLY, NEVER, MANUAL)
  * @property lastManualSync Last manual synchronization timestamp
  */
-data class QuotaConfig(
+public data class QuotaConfig(
     val limitType: QuotaType = QuotaType.REQUESTS,
     val limitValue: Long = 1000,
     val consumedValue: Long = 0,
@@ -65,7 +65,7 @@ data class QuotaConfig(
  * @property auditEnabled Enable audit logging for key usage
  * @property providers Map of providers to their key lists
  */
-data class ApiKeyPoolConfig(
+public data class ApiKeyPoolConfig(
     val version: String = "1.0",
     val poolName: String = "default",
     val rotationStrategy: RotationStrategy = RotationStrategy.ROUND_ROBIN,
@@ -77,7 +77,7 @@ data class ApiKeyPoolConfig(
 /**
  * Type of quota limit.
  */
-enum class QuotaType {
+public enum class QuotaType {
     REQUESTS,
     TOKENS,
     DAILY,
@@ -91,7 +91,7 @@ enum class QuotaType {
 /**
  * Policy for resetting quota counters.
  */
-enum class ResetPolicy {
+public enum class ResetPolicy {
     DAILY,
     WEEKLY,
     MONTHLY,

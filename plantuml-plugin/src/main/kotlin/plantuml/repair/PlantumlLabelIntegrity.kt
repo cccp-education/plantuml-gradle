@@ -21,14 +21,14 @@ package plantuml.repair
  *
  * Pure domain: no I/O, no LLM, no rendering.
  */
-object PlantumlLabelIntegrity {
+public object PlantumlLabelIntegrity {
     /**
      * Converts a raw line break produced by a translator back to the PlantUML
      * escape `\n`. Without this, `rectangle "a\nb"` becomes two lines and PlantUML
      * fails. Windows (`\r\n`) and classic-Mac (`\r`) line endings are normalised
      * first so an already-escaped label is left untouched.
      */
-    fun escapeNewlines(text: String): String = text.replace("\r\n", "\\n").replace("\n", "\\n").replace("\r", "\\n")
+    public fun escapeNewlines(text: String): String = text.replace("\r\n", "\\n").replace("\n", "\\n").replace("\r", "\\n")
 
     /**
      * Escapes the quotes that a translator may introduce inside a **quoted**
@@ -36,7 +36,7 @@ object PlantumlLabelIntegrity {
      * closes the literal and breaks the diagram; an already-escaped quote is left
      * untouched so the correction is idempotent.
      */
-    fun escapeQuotes(text: String): String {
+    public fun escapeQuotes(text: String): String {
         val out = StringBuilder(text.length)
         var i = 0
         while (i < text.length) {
@@ -60,7 +60,7 @@ object PlantumlLabelIntegrity {
      * True when a quoted label spans a raw newline — the exact D2 break. Escaped
      * quotes (`\"`) and escaped backslashes (`\\`) inside the label are honoured.
      */
-    fun hasBrokenQuotedLabel(source: String): Boolean {
+    public fun hasBrokenQuotedLabel(source: String): Boolean {
         var inQuote = false
         var i = 0
         while (i < source.length) {
@@ -87,7 +87,7 @@ object PlantumlLabelIntegrity {
      * never spans a raw newline, so a line ending with an open quote is malformed
      * by definition.
      */
-    fun hasUnbalancedQuotes(text: String): Boolean = text.lineSequence().any { lineLeavesQuoteOpen(it) }
+    public fun hasUnbalancedQuotes(text: String): Boolean = text.lineSequence().any { lineLeavesQuoteOpen(it) }
 
     private fun lineLeavesQuoteOpen(line: String): Boolean {
         var open = false
@@ -109,7 +109,7 @@ object PlantumlLabelIntegrity {
      * the block byte-identical. Directive values (`title …`) are out of scope: the
      * port handles them separately and PlantUML's directive grammar differs.
      */
-    fun repair(source: String): String {
+    public fun repair(source: String): String {
         val out = StringBuilder(source.length)
         var inQuote = false
         var i = 0

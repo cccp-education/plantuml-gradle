@@ -25,7 +25,7 @@ import plantuml.service.GraphifyPromptAdapter
  * ```
  */
 @DisableCachingByDefault(because = "Depends on Graphify output which may change")
-abstract class GenerateDiagramDocsTask : DefaultTask() {
+public abstract class GenerateDiagramDocsTask : DefaultTask() {
     private val lang: String = PlantumlManager.resolveLanguage(project)
 
     init {
@@ -39,7 +39,7 @@ abstract class GenerateDiagramDocsTask : DefaultTask() {
      * @throws GradleException if `graphify-out/graph.json` does not exist
      */
     @TaskAction
-    fun generateDocs() {
+    public fun generateDocs() {
         val graphFile = project.rootDir.resolve("graphify-out/graph.json")
 
         if (!graphFile.exists()) {

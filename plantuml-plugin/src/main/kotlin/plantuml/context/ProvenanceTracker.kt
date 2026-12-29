@@ -17,14 +17,14 @@ package plantuml.context
  * [trackChannel] replaces the sources of a repeated channel (last write wins)
  * and ignores an empty source list (a channel with no source is not recorded).
  */
-class ProvenanceTracker {
+public class ProvenanceTracker {
     private val tracked = LinkedHashMap<String, ProvenanceChannel>()
 
     /**
      * Records [sources] for [channel], replacing any previous sources of the
      * same channel. An empty [sources] list is ignored.
      */
-    fun trackChannel(
+    public fun trackChannel(
         channel: String,
         sources: List<ProvenanceSource>,
     ) {
@@ -39,10 +39,10 @@ class ProvenanceTracker {
      * survived the token budget (a channel truncated to zero content is
      * dropped from the provenance).
      */
-    fun retainOnly(survivingChannels: Set<String>) {
+    public fun retainOnly(survivingChannels: Set<String>) {
         tracked.keys.retainAll(survivingChannels)
     }
 
     /** Freezes the accumulated channels into an immutable [ContextProvenance] snapshot. */
-    fun build(): ContextProvenance = ContextProvenance(channels = tracked.values.toList())
+    public fun build(): ContextProvenance = ContextProvenance(channels = tracked.values.toList())
 }

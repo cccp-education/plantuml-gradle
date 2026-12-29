@@ -11,7 +11,7 @@ import plantuml.PlantumlMessages
  * @param autoResetEnabled Enable automatic reset when quota exceeded (default: true)
  * @param auditEnabled Enable audit logging (default: true)
  */
-class ApiKeyPool(
+public class ApiKeyPool(
     private val entries: List<ApiKeyEntry>,
     private val rotationStrategy: RotationStrategy = RotationStrategy.ROUND_ROBIN,
     private val fallbackEnabled: Boolean = true,
@@ -38,7 +38,7 @@ class ApiKeyPool(
      * @return The next API key entry to use
      * @throws IllegalStateException if pool is empty
      */
-    fun getNextKey(): ApiKeyEntry {
+    public fun getNextKey(): ApiKeyEntry {
         if (entries.isEmpty()) {
             throw IllegalStateException(PlantumlMessages.get("apikey.pool_empty"))
         }
@@ -125,59 +125,59 @@ class ApiKeyPool(
      * @param entry The API key entry to check
      * @return true if quota threshold is exceeded
      */
-    fun isQuotaExceeded(entry: ApiKeyEntry): Boolean = tracker.isQuotaExceeded(entry)
+    public fun isQuotaExceeded(entry: ApiKeyEntry): Boolean = tracker.isQuotaExceeded(entry)
 
     /**
      * Get all keys in the pool.
      */
-    fun getAllKeys(): List<ApiKeyEntry> = entries
+    public fun getAllKeys(): List<ApiKeyEntry> = entries
 
     /**
      * Get the number of keys in the pool.
      */
-    fun size(): Int = entries.size
+    public fun size(): Int = entries.size
 
     /**
      * Check if fallback is enabled.
      */
-    fun isFallbackEnabled(): Boolean = fallbackEnabled
+    public fun isFallbackEnabled(): Boolean = fallbackEnabled
 
     /**
      * Reset usage counts for all keys.
      */
-    fun resetUsageCounts() {
+    public fun resetUsageCounts() {
         tracker.resetAll()
     }
 
     /**
      * Get usage count for a specific key.
      */
-    fun getUsageCount(entryId: String): Long = tracker.getUsage(entryId)
+    public fun getUsageCount(entryId: String): Long = tracker.getUsage(entryId)
 
     /**
      * Get the quota tracker instance.
      */
-    fun getTracker(): QuotaTracker = tracker
+    public fun getTracker(): QuotaTracker = tracker
 
     /**
      * Get the reset manager instance.
      */
-    fun getResetManager(): QuotaResetManager = resetManager
+    public fun getResetManager(): QuotaResetManager = resetManager
 
     /**
      * Get the audit logger instance.
      */
-    fun getAuditLogger(): QuotaAuditLogger = auditLogger
+    public fun getAuditLogger(): QuotaAuditLogger = auditLogger
 
     /**
      * Get usage percentage for a specific key.
      */
-    fun getUsagePercentage(entry: ApiKeyEntry): Double = tracker.getUsagePercentage(entry)
+    public fun getUsagePercentage(entry: ApiKeyEntry): Double = tracker.getUsagePercentage(entry)
 
     /**
      * Perform manual reset for a specific key.
      */
-    fun manualReset(entryId: String) {
+    public fun manualReset(entryId: String) {
         resetManager.manualReset(entryId)
         auditLogger.logReset(entryId, resetManager.getResetCount(entryId), true)
     }
@@ -190,7 +190,7 @@ class ApiKeyPool(
      *
      * @return true when all entries are saturated, false otherwise
      */
-    fun isPoolSaturated(): Boolean {
+    public fun isPoolSaturated(): Boolean {
         if (entries.isEmpty()) return true
         return entries.all { tracker.isQuotaExceeded(it) }
     }
@@ -198,5 +198,5 @@ class ApiKeyPool(
     /**
      * Get audit logs.
      */
-    fun getAuditLogs(): List<AuditLogEntry> = auditLogger.getLogs()
+    public fun getAuditLogs(): List<AuditLogEntry> = auditLogger.getLogs()
 }

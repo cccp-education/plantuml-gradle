@@ -8,7 +8,7 @@ import contracts.plantuml.SyntaxValidationResult
  * One invalid corpus block, named by document, language, block id and reason
  * (EPIC PLT-I18N-OUTPUT, PLT-OUT-1).
  */
-data class PlantumlCorpusFinding(
+public data class PlantumlCorpusFinding(
     val document: String,
     val language: String,
     val blockId: String,
@@ -19,7 +19,7 @@ data class PlantumlCorpusFinding(
     val baselineKey: String
         get() = "$document\t$blockId\t$reason"
 
-    fun render(): String = "$document [$language] $blockId:$line — $reason"
+    public fun render(): String = "$document [$language] $blockId:$line — $reason"
 }
 
 /**
@@ -30,16 +30,17 @@ data class PlantumlCorpusFinding(
  * Blank lines and `#` comments are ignored; the format is deterministic so it
  * can be committed and reviewed.
  */
-class PlantumlCorpusBaseline private constructor(
+public class PlantumlCorpusBaseline private constructor(
     private val exactKeys: Set<String>,
     private val documentBlocks: Set<String>,
 ) {
-    fun accepts(finding: PlantumlCorpusFinding): Boolean = finding.baselineKey in exactKeys || "${finding.document}\t${finding.blockId}" in documentBlocks
+    public fun accepts(finding: PlantumlCorpusFinding): Boolean =
+        finding.baselineKey in exactKeys || "${finding.document}\t${finding.blockId}" in documentBlocks
 
-    companion object {
-        val EMPTY = PlantumlCorpusBaseline(emptySet(), emptySet())
+    public companion object {
+        public val EMPTY: PlantumlCorpusBaseline = PlantumlCorpusBaseline(emptySet(), emptySet())
 
-        fun fromLines(lines: List<String>): PlantumlCorpusBaseline {
+        public fun fromLines(lines: List<String>): PlantumlCorpusBaseline {
             val exact = mutableSetOf<String>()
             val documentBlocks = mutableSetOf<String>()
             lines
@@ -62,7 +63,7 @@ class PlantumlCorpusBaseline private constructor(
  * @property languageReport the non-blocking language measurement (PLT-OUT-4) —
  *   it never influences [isClean], which stays the syntax gate
  */
-data class PlantumlCorpusReport(
+public data class PlantumlCorpusReport(
     val totalDocuments: Int,
     val totalBlocks: Int,
     val findings: List<PlantumlCorpusFinding>,
@@ -72,7 +73,7 @@ data class PlantumlCorpusReport(
 ) {
     val isClean: Boolean get() = blocking.isEmpty()
 
-    fun render(): String =
+    public fun render(): String =
         buildString {
             appendLine("PlantUML corpus validation")
             appendLine("documents: $totalDocuments")
@@ -103,8 +104,8 @@ data class PlantumlCorpusReport(
  * reported (text + JSON), never a blocking finding — the syntax gate's verdict
  * is unchanged.
  */
-object PlantumlCorpusGate {
-    fun evaluate(
+public object PlantumlCorpusGate {
+    public fun evaluate(
         documents: Map<String, String>,
         validator: PlantUmlSyntaxValidator,
         baseline: PlantumlCorpusBaseline = PlantumlCorpusBaseline.EMPTY,

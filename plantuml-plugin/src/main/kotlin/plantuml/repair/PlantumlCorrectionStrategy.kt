@@ -3,7 +3,7 @@ package plantuml.repair
 /**
  * Strategy that produced a [PlantumlBlockCorrection] (EPIC GBL-010, G-3).
  */
-enum class PlantumlCorrectionStrategy {
+public enum class PlantumlCorrectionStrategy {
     /** The deterministic repair rule fixed the block (label integrity — D2). */
     DETERMINISTIC,
 

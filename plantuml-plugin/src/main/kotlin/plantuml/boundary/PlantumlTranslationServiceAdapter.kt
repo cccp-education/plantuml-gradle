@@ -4,7 +4,7 @@ import contracts.i18n.TranslationRequest
 import contracts.i18n.TranslationResult
 import contracts.i18n.TranslationService
 
-class PlantumlTranslationServiceAdapter(
+public class PlantumlTranslationServiceAdapter(
     private val resolver: TranslationResolver,
 ) : TranslationService {
     override fun translate(request: TranslationRequest): TranslationResult {

@@ -22,6 +22,7 @@ plugins {
     id("education.cccp.build.publishing")
     id("education.cccp.build.lint")
     id("education.cccp.build.kover")
+    id("education.cccp.build.quality")
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
 }

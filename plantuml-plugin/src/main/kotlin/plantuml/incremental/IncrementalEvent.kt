@@ -5,8 +5,8 @@ package plantuml.incremental
  *
  * @property eventType Unique event type identifier
  */
-sealed class IncrementalEvent {
-    abstract val eventType: String
+public sealed class IncrementalEvent {
+    public abstract val eventType: String
 }
 
 /**
@@ -14,7 +14,7 @@ sealed class IncrementalEvent {
  *
  * @property promptName Name of the skipped prompt (without extension)
  */
-data class PromptSkipped(
+public data class PromptSkipped(
     val promptName: String,
 ) : IncrementalEvent() {
     override val eventType: String = "PROMPT_SKIPPED"
@@ -26,7 +26,7 @@ data class PromptSkipped(
  * @property promptName Name of the processed prompt (without extension)
  * @property iterations Number of LLM correction iterations used
  */
-data class PromptProcessed(
+public data class PromptProcessed(
     val promptName: String,
     val iterations: Int,
 ) : IncrementalEvent() {
@@ -38,7 +38,7 @@ data class PromptProcessed(
  *
  * @property removedCount Number of files removed
  */
-data class OutputsCleaned(
+public data class OutputsCleaned(
     val removedCount: Int,
 ) : IncrementalEvent() {
     override val eventType: String = "OUTPUTS_CLEANED"

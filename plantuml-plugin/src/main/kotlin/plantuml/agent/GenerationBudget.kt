@@ -3,7 +3,7 @@ package plantuml.agent
 /**
  * Reason the generation loop stopped short of success (EPIC PLT-AGENT, DIA-03).
  */
-enum class GenerationStopReason { MAX_ITERATIONS, MAX_TIME }
+public enum class GenerationStopReason { MAX_ITERATIONS, MAX_TIME }
 
 /**
  * Hard generation budget (EPIC PLT-AGENT, DIA-03).
@@ -18,7 +18,7 @@ enum class GenerationStopReason { MAX_ITERATIONS, MAX_TIME }
  * is the number of corrections already performed, and the loop stops once it reaches
  * `maxIterations` (total attempts = 1 initial + maxIterations corrections).
  */
-data class GenerationBudget(
+public data class GenerationBudget(
     val maxIterations: Int,
     val maxSeconds: Long,
 ) {
@@ -32,7 +32,7 @@ data class GenerationBudget(
      * returns the reason to stop, or `null` to continue. The iteration limit takes
      * precedence (deterministic, checked first).
      */
-    fun stopReason(
+    public fun stopReason(
         corrections: Int,
         elapsedSeconds: Double,
     ): GenerationStopReason? =

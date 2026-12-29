@@ -25,7 +25,7 @@ import contracts.i18n.PreserveRule
  * @param registry client-specific non-translatable terms (exact, word-bounded)
  * @param borrowedVocabulary terms the N0 block declares as borrowed verbatim
  */
-class PlantumlTermShield(
+public class PlantumlTermShield(
     private val registry: NonTranslatableTermRegistry = NonTranslatableTermRegistry(),
     private val borrowedVocabulary: Set<String> = emptySet(),
 ) {
@@ -34,7 +34,7 @@ class PlantumlTermShield(
      *
      * @return the shielded text and the original tokens in placeholder order
      */
-    fun shield(text: String): ShieldedText {
+    public fun shield(text: String): ShieldedText {
         if (text.isBlank()) return ShieldedText(text, emptyList())
 
         val candidates = mutableListOf<Candidate>()
@@ -78,7 +78,7 @@ class PlantumlTermShield(
      * @return the restored text, or `null` when the provider dropped/changed a
      *   placeholder — the caller must then preserve the source label
      */
-    fun restore(
+    public fun restore(
         translated: String,
         shield: ShieldedText,
     ): String? {
@@ -144,11 +144,11 @@ class PlantumlTermShield(
         @Suppress("unused") val original: String,
     )
 
-    companion object {
+    public companion object {
         /** Placeholder shape — kept ASCII so providers keep it verbatim. */
         private val PLACEHOLDER = Regex("""__PLT(\d+)__""")
 
-        fun placeholder(index: Int): String = "__PLT${index}__"
+        public fun placeholder(index: Int): String = "__PLT${index}__"
 
         /**
          * True when [text] still carries a shield placeholder.
@@ -156,7 +156,7 @@ class PlantumlTermShield(
          * PLT-OUT-3 — a placeholder is an internal marker, never a diagram token:
          * a text that still holds one must never be published.
          */
-        fun leaksPlaceholder(text: String): Boolean = PLACEHOLDER.containsMatchIn(text)
+        public fun leaksPlaceholder(text: String): Boolean = PLACEHOLDER.containsMatchIn(text)
 
         /**
          * True when [translated] carries a placeholder the [source] did not have.
@@ -165,7 +165,7 @@ class PlantumlTermShield(
          * label the shield did not touch at all (no term to restore, so the restore
          * path has nothing to check). Such a block is preserved, never published.
          */
-        fun introducesPlaceholder(
+        public fun introducesPlaceholder(
             translated: String,
             source: String,
         ): Boolean {
@@ -178,7 +178,7 @@ class PlantumlTermShield(
          * words that are also keywords (`class`, `object`, `return`…) are
          * deliberately absent: shielding them would break a prose sentence.
          */
-        val TYPE_TERMS: Set<String> =
+        public val TYPE_TERMS: Set<String> =
             setOf(
                 "integer",
                 "int",
@@ -238,7 +238,7 @@ class PlantumlTermShield(
             )
 
         /** Product/company names that must survive any translation. */
-        val DOMAIN_TERMS: Set<String> =
+        public val DOMAIN_TERMS: Set<String> =
             setOf(
                 "cheroliv",
                 "talaria",
@@ -273,7 +273,7 @@ class PlantumlTermShield(
          * explicitly because [TERM_PATTERNS] no longer shields every all-caps word
          * (a pure-alpha all-caps token may be source-language prose: `AVANT`).
          */
-        val ACRONYMS: Set<String> =
+        public val ACRONYMS: Set<String> =
             setOf(
                 "API",
                 "APIs",
@@ -415,7 +415,7 @@ class PlantumlTermShield(
  * @property text the shielded text sent to the provider
  * @property terms the original tokens, in placeholder order
  */
-data class ShieldedText(
+public data class ShieldedText(
     val text: String,
     val terms: List<String>,
 ) {

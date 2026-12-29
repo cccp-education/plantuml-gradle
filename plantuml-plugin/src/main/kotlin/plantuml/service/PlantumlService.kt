@@ -19,7 +19,7 @@ import java.io.File
  *
  * @see contracts.plantuml.SyntaxValidationResult
  */
-class PlantumlService {
+public class PlantumlService {
     private val logger: Logger = LoggerFactory.getLogger(PlantumlService::class.java)
 
     /**
@@ -38,7 +38,7 @@ class PlantumlService {
      * @return [SyntaxValidationResult.Valid] if syntax is correct,
      *         [SyntaxValidationResult.Invalid] with error details otherwise
      */
-    fun validateSyntax(plantumlCode: String): SyntaxValidationResult {
+    public fun validateSyntax(plantumlCode: String): SyntaxValidationResult {
         return try {
             SourceStringReader(plantumlCode)
 
@@ -99,7 +99,7 @@ class PlantumlService {
      * diagnostic gate (audit) and covers the whole documented syntax spectrum
      * through [PlantUmlDiagramCatalog] and a generic `@start…/@end…` match.
      */
-    fun evaluateSyntax(plantumlCode: String): SyntaxValidationResult {
+    public fun evaluateSyntax(plantumlCode: String): SyntaxValidationResult {
         if (!hasMatchingDiagramDelimiters(plantumlCode)) {
             return SyntaxValidationResult.Invalid(
                 "Missing or mismatched diagram delimiters",
@@ -179,7 +179,7 @@ class PlantumlService {
         val details: String,
     )
 
-    fun generateImage(
+    public fun generateImage(
         plantumlCode: String,
         outputFile: File,
     ) {
@@ -205,7 +205,7 @@ class PlantumlService {
      * Unlike [generateImage], this never writes the textual fallback: on failure it
      * returns `null`, so the design reviewer degrades instead of reviewing a non-image.
      */
-    fun renderPng(plantumlCode: String): ByteArray? =
+    public fun renderPng(plantumlCode: String): ByteArray? =
         try {
             val reader = SourceStringReader(plantumlCode)
             val outputStream = ByteArrayOutputStream()
@@ -220,7 +220,7 @@ class PlantumlService {
      * The native parser exposed through the N0 validation port (PLT-CR3-2), so the
      * output probe can re-parse the produced diagram source.
      */
-    fun syntaxValidator(): PlantUmlSyntaxValidator = PlantUmlSyntaxValidator { code -> validateSyntax(code) }
+    public fun syntaxValidator(): PlantUmlSyntaxValidator = PlantUmlSyntaxValidator { code -> validateSyntax(code) }
 
     private companion object {
         /**

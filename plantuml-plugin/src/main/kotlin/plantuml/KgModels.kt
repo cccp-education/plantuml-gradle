@@ -7,7 +7,7 @@ package plantuml
  * - [INFERRED]: Deduced by the LLM from naming conventions or context
  * - [AMBIGUOUS]: Uncertain relationship requiring human review
  */
-enum class EdgeType {
+public enum class EdgeType {
     EXTRACTED,
     INFERRED,
     AMBIGUOUS,
@@ -22,7 +22,7 @@ enum class EdgeType {
  * @property type Provenance classification of this edge
  * @property confidence Confidence score (0.0–1.0) for inferred edges
  */
-data class KnowledgeGraphEdge(
+public data class KnowledgeGraphEdge(
     val source: String,
     val target: String,
     val label: String = "",
@@ -38,7 +38,7 @@ data class KnowledgeGraphEdge(
  * @property community Community identifier assigned by graphify
  * @property attributes Additional metadata attributes
  */
-data class KnowledgeGraphNode(
+public data class KnowledgeGraphNode(
     val name: String,
     val type: String = "class",
     val community: String = "",
@@ -53,7 +53,7 @@ data class KnowledgeGraphNode(
  * @property nodes Node names belonging to this community
  * @property edges Edges whose source or target is within this community
  */
-data class KnowledgeGraphCommunity(
+public data class KnowledgeGraphCommunity(
     val name: String,
     val color: String = "",
     val nodes: List<String> = emptyList(),
@@ -67,7 +67,7 @@ data class KnowledgeGraphCommunity(
  * @property edges All graph edges
  * @property communities Community clusters
  */
-data class KnowledgeGraph(
+public data class KnowledgeGraph(
     val nodes: List<KnowledgeGraphNode> = emptyList(),
     val edges: List<KnowledgeGraphEdge> = emptyList(),
     val communities: List<KnowledgeGraphCommunity> = emptyList(),

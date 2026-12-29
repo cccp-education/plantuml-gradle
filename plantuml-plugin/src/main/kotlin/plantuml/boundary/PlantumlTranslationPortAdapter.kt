@@ -40,7 +40,7 @@ import plantuml.repair.PlantumlNoteExtractor
  *   a residue in the source language triggers one retry, then the source is
  *   preserved — never an unbounded loop, never a false `TRANSLATED`
  */
-class PlantumlTranslationPortAdapter(
+public class PlantumlTranslationPortAdapter(
     private val translator: TranslationService,
     private val classifier: PlantUmlClassifier = PlantUmlClassifier(),
     private val validator: PlantUmlSyntaxValidator? = null,

@@ -13,7 +13,7 @@ package plantuml.apikey
  * @param pools Provider name → [ApiKeyPool]
  * @param fallbackOrder Ordered list of provider names to try
  */
-class CrossProviderFallbackOrchestrator(
+public class CrossProviderFallbackOrchestrator(
     private val pools: Map<String, ApiKeyPool>,
     private val fallbackOrder: List<String>,
 ) {
@@ -24,7 +24,7 @@ class CrossProviderFallbackOrchestrator(
      * @return The selected [ApiKeyEntry], or null when every provider in
      *         the fallback chain is saturated or absent
      */
-    fun selectKey(): ApiKeyEntry? {
+    public fun selectKey(): ApiKeyEntry? {
         for (providerName in fallbackOrder) {
             val pool = pools[providerName] ?: continue
             if (pool.isPoolSaturated()) continue

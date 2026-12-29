@@ -6,7 +6,7 @@ package plantuml.boundary
  * @property source The original classified text
  * @property recommendedStrategy The strategy suggested by the classifier
  */
-data class ClassifiedText(
+public data class ClassifiedText(
     val source: TranslatableText,
     val recommendedStrategy: TranslationStrategy,
 ) {

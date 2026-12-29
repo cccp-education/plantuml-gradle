@@ -17,7 +17,7 @@ package plantuml.agent
  * because its error messages are i18n-governed (`processor.invalid_json` /
  * `processor.malformed_json`).
  */
-object LlmCodeExtractor {
+public object LlmCodeExtractor {
     private val FENCE =
         Regex(
             pattern = "```[^\\n]*\\n(.*?)(?:\\n?```|\\z)",
@@ -31,7 +31,7 @@ object LlmCodeExtractor {
      * Returns the content of the first fenced code block, trimmed, or `null` when
      * the response carries no fenced block. The language tag is ignored.
      */
-    fun stripFences(response: String): String? {
+    public fun stripFences(response: String): String? {
         val match = FENCE.find(response) ?: return null
         return match.groupValues[1].trim()
     }
@@ -41,7 +41,7 @@ object LlmCodeExtractor {
      * surrounding prose, or `null` when the response carries no `@startuml`.
      * An unclosed block returns everything from `@startuml` to the end.
      */
-    fun rawPlantUml(response: String): String? {
+    public fun rawPlantUml(response: String): String? {
         val start = response.indexOf(START)
         if (start < 0) return null
         val end = response.indexOf(END, start + START.length)

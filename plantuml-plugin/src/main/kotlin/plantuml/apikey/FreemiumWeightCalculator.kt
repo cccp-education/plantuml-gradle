@@ -11,7 +11,7 @@ package plantuml.apikey
  * @param freemiumRatio Proportion of traffic to route to FREE tier (0.0–1.0)
  * @param quotaTracker Tracks current usage per key
  */
-class FreemiumWeightCalculator(
+public class FreemiumWeightCalculator(
     private val freemiumRatio: Double = 0.0,
     private val quotaTracker: QuotaTracker,
 ) {
@@ -22,7 +22,7 @@ class FreemiumWeightCalculator(
     }
 
     /** Whether freemium weight adjustment is active. */
-    val isEnabled: Boolean get() = freemiumRatio > 0.0
+    public val isEnabled: Boolean get() = freemiumRatio > 0.0
 
     /**
      * Calculates the effective weight for an API key entry.
@@ -30,7 +30,7 @@ class FreemiumWeightCalculator(
      * @param entry The API key entry
      * @return Adjusted weight (never negative)
      */
-    fun calculateWeight(entry: ApiKeyEntry): Int {
+    public fun calculateWeight(entry: ApiKeyEntry): Int {
         if (!isEnabled) return entry.weight
 
         val usagePct = quotaTracker.getUsagePercentage(entry)

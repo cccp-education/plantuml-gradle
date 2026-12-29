@@ -17,7 +17,7 @@ import plantuml.agent.LlmCodeExtractor
  * source preserved, D5). The prompt is English-only (LLM prompt engineering is not
  * i18n-governed).
  */
-class ChatModelBlockRepairer(
+public class ChatModelBlockRepairer(
     private val chatModel: ChatModel,
 ) : PlantumlBlockRepairer {
     override fun repair(source: String): String? {

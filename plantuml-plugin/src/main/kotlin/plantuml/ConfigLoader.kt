@@ -11,7 +11,7 @@ import java.util.regex.Pattern.compile
  *
  * Supports environment variable substitution using ${VAR_NAME} syntax.
  */
-object ConfigLoader {
+public object ConfigLoader {
     @Suppress("RegExpRedundantEscape")
     private val ENV_VAR_PATTERN = compile("\\$\\{([^}]+)\\}")
     private val MAPPER: ObjectMapper = ObjectMapper(YAMLFactory()).registerKotlinModule()
@@ -22,7 +22,7 @@ object ConfigLoader {
      * @param configFile The YAML configuration file
      * @return The loaded PlantumlConfig with resolved environment variables
      */
-    fun load(configFile: File): PlantumlConfig =
+    public fun load(configFile: File): PlantumlConfig =
         MAPPER.readValue(
             resolveEnvironmentVariables(configFile.readText()),
             PlantumlConfig::class.java,
@@ -38,7 +38,7 @@ object ConfigLoader {
      * @param yamlContent The raw YAML content
      * @return The YAML content with resolved environment variables
      */
-    fun resolveEnvironmentVariables(yamlContent: String): String {
+    public fun resolveEnvironmentVariables(yamlContent: String): String {
         val matcher = ENV_VAR_PATTERN.matcher(yamlContent)
         val result = StringBuffer()
 

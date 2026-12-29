@@ -5,7 +5,7 @@ import java.io.File
 /**
  * Decision returned by [IncrementalProcessor.decideProcessing].
  */
-enum class ProcessingDecision {
+public enum class ProcessingDecision {
     /** Prompt has not changed; skip processing. */
     SKIP,
 
@@ -21,7 +21,7 @@ enum class ProcessingDecision {
  *
  * @param checksumsDir Directory for checksum storage
  */
-class IncrementalProcessor(
+public class IncrementalProcessor(
     checksumsDir: File,
 ) {
     private val checksumStore = ChecksumStore(checksumsDir)
@@ -32,7 +32,7 @@ class IncrementalProcessor(
      *
      * @param listener Lambda receiving [IncrementalEvent] instances
      */
-    fun onEvent(listener: (IncrementalEvent) -> Unit) {
+    public fun onEvent(listener: (IncrementalEvent) -> Unit) {
         eventListeners.add(listener)
     }
 
@@ -47,7 +47,7 @@ class IncrementalProcessor(
      * @param forceReprocess If true, always returns [ProcessingDecision.PROCESS]
      * @return [ProcessingDecision.SKIP] if unchanged, [ProcessingDecision.PROCESS] otherwise
      */
-    fun decideProcessing(
+    public fun decideProcessing(
         promptFile: File,
         forceReprocess: Boolean,
     ): ProcessingDecision {
@@ -66,7 +66,7 @@ class IncrementalProcessor(
      * @param promptFile The processed prompt file
      * @param iterations Number of LLM correction iterations used
      */
-    fun markAsProcessed(
+    public fun markAsProcessed(
         promptFile: File,
         iterations: Int = 0,
     ) {
@@ -84,7 +84,7 @@ class IncrementalProcessor(
      * @param promptsDir Directory containing source `.prompt` files
      * @return true if the diagram should be reindexed
      */
-    fun shouldReindexPuml(
+    public fun shouldReindexPuml(
         pumlFile: File,
         promptsDir: File,
     ): Boolean {
@@ -101,7 +101,7 @@ class IncrementalProcessor(
      * @param diagramsDir Directory containing generated `.puml` and `.yml` files
      * @param imagesDir Directory containing generated `.png` images
      */
-    fun cleanupOrphanedOutputs(
+    public fun cleanupOrphanedOutputs(
         promptsDir: File,
         diagramsDir: File,
         imagesDir: File,

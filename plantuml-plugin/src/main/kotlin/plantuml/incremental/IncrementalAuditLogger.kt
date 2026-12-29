@@ -12,7 +12,7 @@ import java.time.format.DateTimeFormatter
  *
  * @property logFile The file where audit entries are appended
  */
-class IncrementalAuditLogger(
+public class IncrementalAuditLogger(
     private val logFile: File,
 ) : IncrementalEventListener {
     init {
@@ -31,7 +31,7 @@ class IncrementalAuditLogger(
      *
      * @param event The event to log
      */
-    fun log(event: IncrementalEvent) {
+    public fun log(event: IncrementalEvent) {
         val timestamp = LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)
         val line =
             when (event) {

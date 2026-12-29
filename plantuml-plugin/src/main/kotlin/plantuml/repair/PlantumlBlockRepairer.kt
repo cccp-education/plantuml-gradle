@@ -13,7 +13,7 @@ package plantuml.repair
  * The returned source is accepted only if it parses again (the round-trip gate is
  * enforced by the corrector, not by the port — a port may return anything).
  */
-fun interface PlantumlBlockRepairer {
+public fun interface PlantumlBlockRepairer {
     /** Returns a corrected block source, or `null` when the repair failed. */
-    fun repair(source: String): String?
+    public fun repair(source: String): String?
 }

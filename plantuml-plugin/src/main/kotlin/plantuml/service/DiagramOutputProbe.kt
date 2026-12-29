@@ -9,26 +9,26 @@ import contracts.plantuml.SyntaxValidationResult
  * Sealed hierarchy — a probe either accepted the produced image ([Rendered]) or
  * rejected it with a precise reason.
  */
-sealed class DiagramOutputVerdict {
+public sealed class DiagramOutputVerdict {
     /** The artifact is a real, non-empty image and its syntax still parses. */
-    data class Rendered(
+    public data class Rendered(
         val byteLength: Long,
     ) : DiagramOutputVerdict()
 
     /** The artifact is empty — nothing was rendered. */
-    data object EmptyImage : DiagramOutputVerdict()
+    public data object EmptyImage : DiagramOutputVerdict()
 
     /**
      * The artifact is not an image at all — e.g. `PlantumlService.generateImage`
      * wrote its textual fallback (source + error) into the `.png` on failure.
      * This is the silent-degradation vector of a "white" diagram.
      */
-    data class NotAnImage(
+    public data class NotAnImage(
         val message: String,
     ) : DiagramOutputVerdict()
 
     /** The image exists but the PlantUML source no longer parses. */
-    data class InvalidSyntax(
+    public data class InvalidSyntax(
         val message: String,
     ) : DiagramOutputVerdict()
 }
@@ -46,7 +46,7 @@ sealed class DiagramOutputVerdict {
  * (magic bytes) and, when an N0 [PlantUmlSyntaxValidator] is supplied, that the
  * source still parses. Pure — it operates on bytes and the port, no I/O.
  */
-object DiagramOutputProbe {
+public object DiagramOutputProbe {
     private val PNG_MAGIC = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A)
 
     /**
@@ -57,7 +57,7 @@ object DiagramOutputProbe {
      * @param validator optional N0 syntax validator (D5 round-trip); when absent,
      *   only the image check (non-empty + magic bytes) is applied
      */
-    fun probe(
+    public fun probe(
         bytes: ByteArray,
         plantumlCode: String,
         validator: PlantUmlSyntaxValidator? = null,

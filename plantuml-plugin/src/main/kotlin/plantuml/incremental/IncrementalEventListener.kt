@@ -6,6 +6,6 @@ package plantuml.incremental
  * Implementations receive [IncrementalEvent] instances (e.g., [PromptSkipped],
  * [PromptProcessed], [OutputsCleaned]) as they occur.
  */
-fun interface IncrementalEventListener {
-    fun onEvent(event: IncrementalEvent)
+public fun interface IncrementalEventListener {
+    public fun onEvent(event: IncrementalEvent)
 }

@@ -12,7 +12,7 @@ import plantuml.service.PlantumlService
  * shared contract, so document-gradle and any consumer validate PlantUML without
  * depending on this plugin (D2 — ends the N2→N2 coupling).
  */
-class PlantumlSyntaxValidatorAdapter(
+public class PlantumlSyntaxValidatorAdapter(
     private val service: PlantumlService = PlantumlService(),
 ) : PlantUmlSyntaxValidator {
     override fun validate(plantumlCode: String): SyntaxValidationResult = service.validateSyntax(plantumlCode)

@@ -13,7 +13,7 @@ package plantuml.corpus
  *   line is ignored, so the gate measures the published structure, not text
  *   quoted in an article.
  */
-object AsciiDocPlantumlCorpusScanner {
+public object AsciiDocPlantumlCorpusScanner {
     private const val COMMENT_FENCE = "////"
 
     private val ATTRIBUTE = Regex("""^\[plantuml([,\#][^\]]*)?]$""", RegexOption.IGNORE_CASE)
@@ -26,7 +26,7 @@ object AsciiDocPlantumlCorpusScanner {
      * @param document corpus-relative path used in the report
      * @param content raw AsciiDoc document
      */
-    fun scan(
+    public fun scan(
         document: String,
         content: String,
     ): List<PlantumlCorpusBlock> {

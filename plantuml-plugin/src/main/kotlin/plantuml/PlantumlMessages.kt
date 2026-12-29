@@ -20,7 +20,7 @@ import java.util.ResourceBundle
  * PlantumlMessages.format("generate.processing", "fr", 5)
  * ```
  */
-object PlantumlMessages {
+public object PlantumlMessages {
     private val baseName = "i18n/Messages"
 
     private val utf8Control =
@@ -51,7 +51,7 @@ object PlantumlMessages {
      * @param code Language code (e.g., "en", "fr", "zh")
      * @return The resource bundle for the requested language
      */
-    fun forLanguage(code: String): ResourceBundle {
+    public fun forLanguage(code: String): ResourceBundle {
         val locale = localeFor(code)
         return ResourceBundle.getBundle(baseName, locale, utf8Control)
     }
@@ -63,7 +63,7 @@ object PlantumlMessages {
      * @param language Language code (default: "en")
      * @return The resolved message string
      */
-    fun get(
+    public fun get(
         key: String,
         language: String = "en",
     ): String {
@@ -81,7 +81,7 @@ object PlantumlMessages {
      * @param args Positional arguments for [MessageFormat]
      * @return The formatted message string
      */
-    fun format(
+    public fun format(
         key: String,
         language: String = "en",
         vararg args: Any,

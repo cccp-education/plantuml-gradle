@@ -28,7 +28,7 @@ import java.security.MessageDigest
  * auditPlantumlCorpus --dir=jbake/content --reference=jbake/content --cache=build/.. --repair=true
  * ```
  */
-fun main(args: Array<String>) {
+public fun main(args: Array<String>) {
     val dir = args.firstOrNull { it.startsWith("--dir=") }?.substringAfter('=') ?: "."
     val reference =
         args

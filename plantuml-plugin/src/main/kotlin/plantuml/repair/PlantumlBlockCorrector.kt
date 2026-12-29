@@ -23,12 +23,12 @@ import contracts.plantuml.SyntaxValidationResult
  * is returned verbatim ([PlantumlCorrectionStrategy.PRESERVED]). Pure: no I/O, no
  * LLM, no rendering — the oracle is the N0 [PlantUmlSyntaxValidator] port.
  */
-object PlantumlBlockCorrector {
+public object PlantumlBlockCorrector {
     /**
      * Corrects [source], using [validator] as the syntax oracle and [repairer] as
      * the optional AI correction provider.
      */
-    fun correct(
+    public fun correct(
         source: String,
         validator: PlantUmlSyntaxValidator?,
         repairer: PlantumlBlockRepairer? = null,

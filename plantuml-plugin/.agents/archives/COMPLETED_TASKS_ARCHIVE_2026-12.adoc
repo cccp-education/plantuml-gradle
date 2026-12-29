@@ -70,3 +70,15 @@
 == Session 272 — CNV-21-4 rollout settings plugin build.workspace
 
 * Settings plugin 0.0.57 + catalogue 0.268.
+
+== Session 273 — 2026-12-29 — CNV-21-4 : adoption convention `quality`
+
+=== Fait
+* `id("education.cccp.build.quality")` dans `plantuml-plugin/build.gradle.kts`.
+* Explicit API strict : 390 `public` + 9 types explicites (95 fichiers main).
+* ABI `api/plantuml-plugin.api` + locks `gradle.lockfile` / `settings-gradle.lockfile`.
+* 4 warnings corrigés (3 casts redondants, 1 `getOrElse` inutilisé).
+* Gates statiques VERTS ; aucun bump/publication/tag ; surface consommateur **non**.
+
+=== Prochaine session
+* Suivre les deltas catalogue-BOM ou la convergence cheroliv (C6 syntaxe).

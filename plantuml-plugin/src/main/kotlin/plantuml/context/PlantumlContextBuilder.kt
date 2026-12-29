@@ -10,7 +10,7 @@ import contracts.context.ContextChannel
  * @property channels the non-empty channels that survived the token budget
  * @property rendered the sectioned block injected into the generation prompt
  */
-data class PlantumlContext(
+public data class PlantumlContext(
     val channels: List<ContextChannel>,
     val rendered: String,
 ) {
@@ -32,12 +32,12 @@ data class PlantumlContext(
  * The canonical channels come from [CompositeContext.toChannels] (EAGER → RAG →
  * GRAPHIFY → DOCS → RESOURCE), the token budgeting from [CompositeContext.channelsWithBudget].
  */
-object PlantumlContextBuilder {
+public object PlantumlContextBuilder {
     /** The 5 canonical channels of [composite], in contract order. */
-    fun toChannels(composite: CompositeContext): List<ContextChannel> = composite.toChannels()
+    public fun toChannels(composite: CompositeContext): List<ContextChannel> = composite.toChannels()
 
     /** The [composite] channels truncated to their per-channel token budget. */
-    fun channelsWithBudget(
+    public fun channelsWithBudget(
         composite: CompositeContext,
         budget: ChannelBudget,
     ): List<ContextChannel> = composite.channelsWithBudget(budget)
@@ -48,7 +48,7 @@ object PlantumlContextBuilder {
      * Each channel renders as `==== <sectionHeader> (<name>)` followed by its content.
      * Blank channels are dropped — an empty or all-blank input yields a blank block.
      */
-    fun merge(channels: List<ContextChannel>): String =
+    public fun merge(channels: List<ContextChannel>): String =
         channels
             .filter { it.isNotEmpty() }
             .joinToString("\n\n") { channel ->
@@ -71,7 +71,7 @@ object PlantumlContextBuilder {
      * validates the surviving channel names (the collector owns the source [java.io.File]
      * objects). Backward compatible: a null [tracker] (default) performs no tracking.
      */
-    fun build(
+    public fun build(
         composite: CompositeContext,
         budget: ChannelBudget = defaultBudget(),
         tracker: ProvenanceTracker? = null,
@@ -84,5 +84,5 @@ object PlantumlContextBuilder {
     }
 
     /** The N0 default token budget (8000 tokens, 40/30/20/10/0). */
-    fun defaultBudget(): ChannelBudget = ChannelBudget()
+    public fun defaultBudget(): ChannelBudget = ChannelBudget()
 }

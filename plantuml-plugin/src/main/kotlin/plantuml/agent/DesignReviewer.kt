@@ -8,8 +8,8 @@ package plantuml.agent
  * ([plantuml.service.VisionDesignReviewer]); a `null` reviewer means the design loop
  * is disabled, so the default generation path is unchanged.
  */
-fun interface DesignReviewer {
-    fun review(
+public fun interface DesignReviewer {
+    public fun review(
         pngBytes: ByteArray,
         source: String,
     ): String

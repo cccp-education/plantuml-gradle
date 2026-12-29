@@ -23,9 +23,9 @@ import contracts.plantuml.SyntaxValidationResult
  *  5. validator says invalid                   → [PlantumlBlockStatus.PENDING]
  *     (present but not converged — the assisted correction pass, G-3)
  */
-object PlantumlBlockClassifier {
+public object PlantumlBlockClassifier {
     /** Classifies [source] into a [PlantumlBlockStatus] using [validator] as oracle. */
-    fun classify(
+    public fun classify(
         source: String,
         validator: PlantUmlSyntaxValidator?,
     ): PlantumlBlockStatus {

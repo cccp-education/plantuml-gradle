@@ -1,35 +1,41 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 272
+:session: 273
 :date: 2026-12-29
-:etat: ✅ S-271 — CNV-21-2 rollout conventions 0.0.56 (4 pins, bloc Test redondant supprimé) ; commit 443cbc4 ; aucune publication.
+:etat: ✅ S-273 — CNV-21-4 adoption convention `quality` (explicit API, ABI, locking) ; aucun bump/publication/tag ; surface consommateur non modifiée.
 :epic_actif: aucun
 :epic_suivant: C6 « diagrammes cassés » (syntaxe) si priorité pilote
 
-== État (S-261, 2026-12-04)
+== État (S-273, 2026-12-29)
 
-* **`plantuml-plugin 0.0.20`** publié Central (bundle `6c45f172`) + Portal ;
-  catalogue/BOM MEMPHIS `0.0.161` ; CI `47272251577` verte.
-* `SourceLanguageResidue` : diacritiques natifs par langue cible ; verbes
-  français ajoutés aux mots forts.
-* `PlantumlTermShield` : motif chemin sans coupure de mot.
-* Convergence cheroliv `vi` 8→1, `ar` 1→0 `PENDING`.
-* Rapport `.agents/sessions/261-plt-out-5-target-aware-residue.adoc`.
+* `plantuml-plugin 0.0.24` publié Central + Portal (S-269) ; catalogue/BOM
+  MEMPHIS `0.0.250`.
+* Settings plugin `education.cccp.build.workspace:0.0.57` (S-272), catalogue
+  `0.0.268`.
+* Convention `education.cccp.build.quality` adoptée (S-273) : warnings-as-errors,
+  explicit API strict, ABI Kotlin (`api/plantuml-plugin.api`), dependency locking
+  (`gradle.lockfile` + `settings-gradle.lockfile`).
+* Rapport `.agents/sessions/273-cnv-21-4-quality-adoption.adoc`.
 
 == Rappels
 
 * Local = Build, Tests = CI ; canal dual Central + Portal (`-Pchannel=central`).
 * Zéro secret ; English only code/tests/features.
+* Toute déclaration publique doit rester explicite (modificateur + type) sous
+  `education.cccp.build.quality` ; toute dépendance nouvelle exige
+  `./gradlew dependencies --write-locks`.
+
+== Clôture S-272 — CNV-21-4 : settings plugin `build.workspace`
+
+Settings plugin `education.cccp.build.workspace:0.0.57`, catalogue/BOM `0.0.268`,
+plugins conventions sans version ; CI `52453627117` verte.
+
+== Clôture S-271 — CNV-21-2 rollout conventions 0.0.56
+
+4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`, bloc Test redondant supprimé.
+Rapport `.agents/sessions/271-cnv-21-2-rollout-conventions-0.0.56.adoc`.
 
 == Clôture S-269 — Release 0.0.24 (train 0.0.250)
 
-Correctif issue #5 publié Central + Portal (bundle bab7f52e), tag v0.0.24 ; CI 50277476943 verte.
-Rapport : `.agents/sessions/269-release-0.0.24-train-0.0.250.adoc`.
-
-== Clôture S-271 — CNV-21-2 rollout conventions 0.0.56 (2026-12-29)
-
-Rollout CNV-21-2 : 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`,
-suppression du bloc Test redondant `jvmArgs("-XX:+EnableDynamicAgentLoading")`,
-2 `failOnNoDiscoveredTests = false` conservés (cucumber custom, hors convention).
-`compileKotlin`/`compileTestKotlin`/`validatePlugins` VERTS ; commit `443cbc4`.
-Aucun bump, aucune publication ; surface consommateur modifiée ? non.
-Rapport : `.agents/sessions/271-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+Correctif issue #5 publié Central + Portal (bundle bab7f52e), tag v0.0.24 ;
+CI `50277476943` verte.
+Rapport `.agents/sessions/269-release-0.0.24-train-0.0.250.adoc`.

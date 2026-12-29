@@ -11,7 +11,7 @@ import java.security.MessageDigest
  *
  * @property checksumsDir Directory where checksum files are stored
  */
-class ChecksumStore(
+public class ChecksumStore(
     private val checksumsDir: File,
 ) {
     init {
@@ -26,7 +26,7 @@ class ChecksumStore(
      * @param file The file to hash
      * @return Hex-encoded SHA-256 digest
      */
-    fun computeChecksum(file: File): String {
+    public fun computeChecksum(file: File): String {
         val bytes = file.readBytes()
         val digest = MessageDigest.getInstance("SHA-256").digest(bytes)
         return digest.joinToString("") { "%02x".format(it) }
@@ -37,7 +37,7 @@ class ChecksumStore(
      *
      * @param promptFile The prompt file whose checksum to store
      */
-    fun storeChecksum(promptFile: File) {
+    public fun storeChecksum(promptFile: File) {
         val checksum = computeChecksum(promptFile)
         checksumFile(promptFile).writeText(checksum)
     }
@@ -48,7 +48,7 @@ class ChecksumStore(
      * @param promptFile The prompt file
      * @return The stored checksum, or null if none exists
      */
-    fun getStoredChecksum(promptFile: File): String? {
+    public fun getStoredChecksum(promptFile: File): String? {
         val file = checksumFile(promptFile)
         return if (file.exists()) file.readText() else null
     }
@@ -59,7 +59,7 @@ class ChecksumStore(
      * @param promptFile The prompt file to check
      * @return true if the file is new or has changed
      */
-    fun hasPromptChanged(promptFile: File): Boolean {
+    public fun hasPromptChanged(promptFile: File): Boolean {
         val stored = getStoredChecksum(promptFile) ?: return true
         return stored != computeChecksum(promptFile)
     }

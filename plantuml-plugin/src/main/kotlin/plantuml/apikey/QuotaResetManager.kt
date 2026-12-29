@@ -11,7 +11,7 @@ import java.time.LocalDateTime
  * @param tracker The QuotaTracker to monitor
  * @param autoResetEnabled Enable automatic reset when quota exceeded
  */
-class QuotaResetManager(
+public class QuotaResetManager(
     private val tracker: QuotaTracker,
     private val autoResetEnabled: Boolean = true,
 ) {
@@ -24,7 +24,7 @@ class QuotaResetManager(
      * @param entry The API key entry to check
      * @return true if reset was performed, false otherwise
      */
-    fun checkAndReset(entry: ApiKeyEntry): Boolean {
+    public fun checkAndReset(entry: ApiKeyEntry): Boolean {
         if (!autoResetEnabled) {
             return false
         }
@@ -70,7 +70,7 @@ class QuotaResetManager(
      *
      * @param entryId The ID of the API key entry to reset
      */
-    fun manualReset(entryId: String) {
+    public fun manualReset(entryId: String) {
         tracker.reset(entryId)
         resetTimestamps[entryId] = LocalDateTime.now()
         resetCounts[entryId] = (resetCounts[entryId] ?: 0) + 1
@@ -82,7 +82,7 @@ class QuotaResetManager(
      * @param entryId The ID of the API key entry
      * @return The number of resets
      */
-    fun getResetCount(entryId: String): Int = resetCounts[entryId] ?: 0
+    public fun getResetCount(entryId: String): Int = resetCounts[entryId] ?: 0
 
     /**
      * Get the last reset timestamp for an API key.
@@ -90,7 +90,7 @@ class QuotaResetManager(
      * @param entryId The ID of the API key entry
      * @return The last reset timestamp, or null if never reset
      */
-    fun getLastReset(entryId: String): LocalDateTime? = resetTimestamps[entryId]
+    public fun getLastReset(entryId: String): LocalDateTime? = resetTimestamps[entryId]
 
     /**
      * Check if daily reset should be performed.
@@ -150,7 +150,7 @@ class QuotaResetManager(
     /**
      * Reset all tracking data including reset history.
      */
-    fun resetAll() {
+    public fun resetAll() {
         tracker.resetAll()
         resetTimestamps.clear()
         resetCounts.clear()

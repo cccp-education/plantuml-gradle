@@ -50,7 +50,7 @@ import java.io.File
  * ```
  */
 @DisableCachingByDefault(because = "PlantUML generation involves randomness and AI interaction")
-abstract class GeneratePlantumlDiagramsTask : DefaultTask() {
+public abstract class GeneratePlantumlDiagramsTask : DefaultTask() {
     private val objectMapper: ObjectMapper =
         ObjectMapper()
             .registerModule(JavaTimeModule())
@@ -70,7 +70,7 @@ abstract class GeneratePlantumlDiagramsTask : DefaultTask() {
      * and processes each prompt file through the LLM generation pipeline.
      */
     @TaskAction
-    fun processPrompts() {
+    public fun processPrompts() {
         // Set project directory for DiagramProcessor to use when archiving history
         System.setProperty("plugin.project.dir", project.projectDir.absolutePath)
 

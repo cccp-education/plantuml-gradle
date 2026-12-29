@@ -121,9 +121,7 @@ class TestCleanupExtension {
     private fun cleanupOrphanedContainers() {
         try {
             // Vérifier si Docker est disponible
-            runCatching {
-                DockerClientFactory.instance().client()
-            }.getOrElse {
+            if (runCatching { DockerClientFactory.instance().client() }.isFailure) {
                 log.debug("Docker not available, skipping container cleanup")
                 return
             }

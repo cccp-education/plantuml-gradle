@@ -12,4 +12,4 @@ package plantuml.boundary
  * Existing `plantuml.boundary.TranslationStrategy.*` references resolve
  * transparently through the alias.
  */
-typealias TranslationStrategy = contracts.plantuml.PlantUmlStrategy
+public typealias TranslationStrategy = contracts.plantuml.PlantUmlStrategy

@@ -33,7 +33,7 @@ import java.time.Duration
  *
  * @param config PlantUML configuration containing LLM provider settings
  */
-class LlmService(
+public class LlmService(
     private val config: PlantumlConfig,
     internal var auditLogger: QuotaAuditLogger = QuotaAuditLogger(),
     private val runtime: RuntimeEnvironment = RuntimeEnvironment.system(),
@@ -163,7 +163,7 @@ class LlmService(
      * @return A configured [ChatModel] instance for the selected provider, or null in simple test mode
      * @throws IllegalArgumentException if provider name is invalid
      */
-    fun createChatModel(): ChatModel? {
+    public fun createChatModel(): ChatModel? {
         val provider = config.langchain4j.model
 
         auditLogger.logInfo(

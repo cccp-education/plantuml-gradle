@@ -15,21 +15,21 @@ package plantuml.boundary
  *
  * Pure domain: no I/O, no LLM.
  */
-object PlantumlLabelBatch {
+public object PlantumlLabelBatch {
     /**
      * A non-linguistic sentinel on its own line. Chosen so a translator is unlikely
      * to translate, merge or reflow it, while being trivially splittable.
      */
-    const val SEPARATOR = "@@PLT@@"
+    public const val SEPARATOR: String = "@@PLT@@"
 
     /** Joins [labels] into a single request body, one label per line, separated by [SEPARATOR]. */
-    fun join(labels: List<String>): String = labels.joinToString("\n$SEPARATOR\n")
+    public fun join(labels: List<String>): String = labels.joinToString("\n$SEPARATOR\n")
 
     /**
      * Splits a batched [response] back into exactly [expected] translations, or
      * `null` when the provider dropped the sentinel or changed the label count.
      */
-    fun split(
+    public fun split(
         response: String,
         expected: Int,
     ): List<String>? {

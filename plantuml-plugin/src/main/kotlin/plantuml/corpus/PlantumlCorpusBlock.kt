@@ -10,7 +10,7 @@ package plantuml.corpus
  * @property line 1-based line of the `[plantuml]` attribute
  * @property source block body without the AsciiDoc delimiters
  */
-data class PlantumlCorpusBlock(
+public data class PlantumlCorpusBlock(
     val document: String,
     val id: String,
     val line: Int,

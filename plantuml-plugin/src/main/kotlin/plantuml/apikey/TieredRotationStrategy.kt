@@ -10,7 +10,7 @@ package plantuml.apikey
  * @param weightCalculator Optional calculator that adjusts weights based on
  *   freemium ratio and quota usage; when disabled, raw [ApiKeyEntry.weight] is used
  */
-class TieredRotationStrategy(
+public class TieredRotationStrategy(
     private val weightCalculator: FreemiumWeightCalculator? = null,
 ) {
     /**
@@ -20,7 +20,7 @@ class TieredRotationStrategy(
      * @return The highest-priority entry
      * @throws IllegalArgumentException if entries is empty
      */
-    fun select(entries: List<ApiKeyEntry>): ApiKeyEntry {
+    public fun select(entries: List<ApiKeyEntry>): ApiKeyEntry {
         require(entries.isNotEmpty()) { "entries must not be empty" }
 
         return entries.maxWithOrNull(

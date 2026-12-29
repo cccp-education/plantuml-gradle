@@ -1,6 +1,14 @@
 = Test Coverage Analysis — PlantUML Gradle Plugin
 
-_Dernière mise à jour_ : Session 263 (2026-12-04) — PLT-SPLIT-SURFACES.
+_Dernière mise à jour_ : Session 273 (2026-12-29) — CNV-21-4 adoption convention `quality`.
+Aucun test ajouté/modifié/supprimé sur le fond : 3 casts redondants retirés
+(`PlantumlNoteTranslationFunctionalTest`) et 1 valeur de retour `getOrElse`
+inutilisée corrigée (`TestCleanupExtension`), sous warnings-as-errors. Gates
+statiques (`compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+`ktlintCheck`, `validatePlugins`, `checkKotlinAbi`) VERTS ; aucun test local.
+Couverture inchangée.
+
+_Dernière mise à jour (antérieure)_ : Session 263 (2026-12-04) — PLT-SPLIT-SURFACES.
 `PlantumlTranslationPortAdapterTest` +2 : note mono-ligne partiellement FR
 découpée (`\n`) et parenthèse française traduite séparément ; stub préservant
 les placeholders. Les 27 tests du port + `PlantumlLabelIntegrityTest` restent

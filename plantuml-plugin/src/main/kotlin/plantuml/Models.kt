@@ -23,7 +23,7 @@ internal const val DEFAULT_VALIDATION_PROMPT: String =
  * @property git Git configuration for automated commits
  * @property rag RAG database configuration for vector embeddings storage
  */
-data class PlantumlConfig(
+public data class PlantumlConfig(
     val input: InputConfig = InputConfig(),
     val output: OutputConfig = OutputConfig(),
     val langchain4j: LangchainConfig = LangchainConfig(),
@@ -34,8 +34,8 @@ data class PlantumlConfig(
     val language: String = "en",
     val supportedLanguages: List<String> = listOf("en"),
 ) {
-    companion object {
-        val SUPPORTED_LANGS = setOf("en", "zh", "hi", "es", "fr", "ar", "bn", "pt", "ru", "ur")
+    public companion object {
+        public val SUPPORTED_LANGS: Set<String> = setOf("en", "zh", "hi", "es", "fr", "ar", "bn", "pt", "ru", "ur")
     }
 }
 
@@ -45,7 +45,7 @@ data class PlantumlConfig(
  * @property prompts Directory containing `.prompt` files to process (default: "prompts")
  * @property defaultLang Default language for prompts (default: "en")
  */
-data class InputConfig(
+public data class InputConfig(
     val prompts: String = "prompts",
     val defaultLang: String = "en",
 )
@@ -63,7 +63,7 @@ data class InputConfig(
  * @property format Image output format (default: "png")
  * @property theme PlantUML theme for diagram rendering (default: "default")
  */
-data class OutputConfig(
+public data class OutputConfig(
     val diagrams: String = "generated/diagrams",
     val images: String = "generated/images",
     val validations: String = "generated/validations",
@@ -90,7 +90,7 @@ data class OutputConfig(
  * @property huggingface HuggingFace API configuration
  * @property groq Groq API configuration
  */
-data class LangchainConfig(
+public data class LangchainConfig(
     val maxIterations: Int = 5,
     val maxSeconds: Long = 0,
     val preflight: Boolean = false,
@@ -121,7 +121,7 @@ data class LangchainConfig(
  * @property commitMessage Git commit message template (default: "chore: update PlantUML diagrams [skip ci]")
  * @property watchedBranches List of branches to watch for automated updates (default: ["main", "develop"])
  */
-data class GitConfig(
+public data class GitConfig(
     val userName: String = "github-actions[bot]",
     val userEmail: String = "github-actions[bot]@users.noreply.github.com",
     val commitMessage: String = "chore: update PlantUML diagrams [skip ci]",
@@ -135,7 +135,7 @@ data class GitConfig(
  * @property modelName Ollama model name to use (default: "gpt-oss:120b-cloud")
  * @property pool List of Ollama instances for rotation (optional)
  */
-data class OllamaConfig(
+public data class OllamaConfig(
     val baseUrl: String = "http://localhost:11438",
     val modelName: String = "gpt-oss:120b-cloud",
     val pool: List<ApiKeyPoolEntry> = emptyList(),
@@ -149,7 +149,7 @@ data class OllamaConfig(
  * @property modelName Model name to use (optional, for provider-specific models)
  * @property pool List of API keys for rotation (optional)
  */
-data class ApiKeyConfig(
+public data class ApiKeyConfig(
     val apiKey: String = "",
     val baseUrl: String = "",
     val modelName: String = "",
@@ -170,7 +170,7 @@ data class ApiKeyConfig(
  * @property tier Priority tier for tiered rotation (ENTERPRISE, PRO, FREE; default: FREE)
  * @property weight Relative weight for intra-tier selection (default: 1)
  */
-data class ApiKeyPoolEntry(
+public data class ApiKeyPoolEntry(
     val id: String = "",
     val email: String = "",
     val name: String = "",
@@ -190,7 +190,7 @@ data class ApiKeyPoolEntry(
  * @property limitValue Maximum allowed value
  * @property thresholdPercent Percentage at which rotation is triggered (default: 80)
  */
-data class PoolQuotaConfig(
+public data class PoolQuotaConfig(
     val limitType: String = "REQUESTS",
     val limitValue: Long = 1000,
     val thresholdPercent: Int = 80,
@@ -207,7 +207,7 @@ data class PoolQuotaConfig(
  * @property password PostgreSQL database password (default: empty)
  * @property tableName Table name for embeddings storage (default: "embeddings")
  */
-data class RagConfig(
+public data class RagConfig(
     val databaseUrl: String = "",
     val port: Int = 5432,
     val username: String = "",
@@ -223,7 +223,7 @@ data class RagConfig(
  * @property conversation List of conversation turns (prompt → response) showing the LLM interaction history
  * @property plantuml The final PlantUML code with description
  */
-data class PlantumlDiagram(
+public data class PlantumlDiagram(
     val conversation: List<String>,
     val plantuml: PlantumlCode,
 )
@@ -234,7 +234,7 @@ data class PlantumlDiagram(
  * @property code The raw PlantUML source code
  * @property description Human-readable description of what the diagram represents
  */
-data class PlantumlCode(
+public data class PlantumlCode(
     val code: String,
     val description: String,
 )
@@ -246,7 +246,7 @@ data class PlantumlCode(
  * @property feedback Detailed textual feedback about diagram quality
  * @property recommendations List of actionable improvement suggestions
  */
-data class ValidationFeedback(
+public data class ValidationFeedback(
     val score: Int,
     val feedback: String,
     val recommendations: List<String>,
@@ -263,7 +263,7 @@ data class ValidationFeedback(
  * @property subgraphs List of subgraph names to generate prompts for
  * @property model LLM model to use for diagram generation (default: "qwen3.5-cloud")
  */
-data class DiagramDocsConfig(
+public data class DiagramDocsConfig(
     val enabled: Boolean = true,
     val outputDir: String = "diagrams/auto",
     val subgraphs: List<String> =

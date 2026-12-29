@@ -6,7 +6,7 @@ package plantuml.boundary
  * Maps a term to per-language [GlossaryEntry] instances, supporting
  * [TranslationStrategy.TRANSLATE] and [TranslationStrategy.BORROW] strategies.
  */
-class IdiomaticGlossary {
+public class IdiomaticGlossary {
     private val entries: MutableMap<String, MutableMap<String, GlossaryEntry>> = mutableMapOf()
 
     /**
@@ -16,7 +16,7 @@ class IdiomaticGlossary {
      * @param language Language code (e.g., "fr", "zh")
      * @param entry The [GlossaryEntry] with translation and strategy
      */
-    fun register(
+    public fun register(
         term: String,
         language: String,
         entry: GlossaryEntry,
@@ -29,7 +29,7 @@ class IdiomaticGlossary {
      *
      * @param entries Nested map of term to language to [GlossaryEntry]
      */
-    fun registerAll(entries: Map<String, Map<String, GlossaryEntry>>) {
+    public fun registerAll(entries: Map<String, Map<String, GlossaryEntry>>) {
         entries.forEach { (term, byLanguage) ->
             byLanguage.forEach { (language, entry) ->
                 register(term, language, entry)
@@ -44,7 +44,7 @@ class IdiomaticGlossary {
      * @param language Language code
      * @return The matching [GlossaryEntry], or null if not found
      */
-    fun lookup(
+    public fun lookup(
         term: String,
         language: String,
     ): GlossaryEntry? = entries[term]?.get(language)
@@ -56,7 +56,7 @@ class IdiomaticGlossary {
      * @param language Language code
      * @return true if an entry exists
      */
-    fun contains(
+    public fun contains(
         term: String,
         language: String,
     ): Boolean = entries[term]?.containsKey(language) == true

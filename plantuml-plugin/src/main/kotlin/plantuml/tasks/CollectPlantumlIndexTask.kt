@@ -29,7 +29,7 @@ import java.io.File
  * - [DATABASE]: Stores embeddings in PostgreSQL with pgvector extension
  * - [TESTCONTAINERS]: Uses ephemeral PostgreSQL container for integration tests
  */
-enum class RagMode { SIMULATION, DATABASE, TESTCONTAINERS }
+public enum class RagMode { SIMULATION, DATABASE, TESTCONTAINERS }
 
 /**
  * Gradle task: `collectPlantumlIndex`
@@ -66,7 +66,7 @@ enum class RagMode { SIMULATION, DATABASE, TESTCONTAINERS }
  * ```
  */
 @DisableCachingByDefault(because = "RAG indexing processes all files and results depend on current state")
-abstract class CollectPlantumlIndexTask : DefaultTask() {
+public abstract class CollectPlantumlIndexTask : DefaultTask() {
     private val lang: String = PlantumlManager.resolveLanguage(project)
 
     init {
@@ -83,7 +83,7 @@ abstract class CollectPlantumlIndexTask : DefaultTask() {
      * @throws RuntimeException if RAG directory is inaccessible or not a directory
      */
     @TaskAction
-    fun reindexRag() {
+    public fun reindexRag() {
         logger.lifecycle(PlantumlMessages.get("collect.rebuilding", lang))
 
         // Check for test mode port conflict simulation FIRST, before determining RAG mode

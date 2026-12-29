@@ -15,9 +15,9 @@ package plantuml.context
  * This object is pure — no I/O, no Gradle, no network — which keeps the prompt
  * composition unit-testable.
  */
-object AugmentedContextPrompt {
+public object AugmentedContextPrompt {
     /** Marker line opening the injected block, so provenance stays auditable. */
-    const val CONTEXT_HEADER: String =
+    public const val CONTEXT_HEADER: String =
         "Augmented context (governance EAGER + retrieved RAG/Graphify/Docs):"
 
     /**
@@ -27,7 +27,7 @@ object AugmentedContextPrompt {
      * unchanged — the offline fallback path. The context is trimmed so the
      * rendered block stays stable regardless of the collector's trailing newline.
      */
-    fun prepend(
+    public fun prepend(
         augmentedContext: String,
         prompt: String,
     ): String {

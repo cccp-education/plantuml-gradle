@@ -8,7 +8,7 @@ package plantuml.boundary
  * @property strategy The [TranslationStrategy] that was applied
  * @property category The [TranslationCategory] of the source text
  */
-data class ResolvedText(
+public data class ResolvedText(
     val sourceText: String,
     val translated: String,
     val strategy: TranslationStrategy,
@@ -29,7 +29,7 @@ data class ResolvedText(
  * @param messageResolver Resolves i18n message keys (e.g., from [plantuml.PlantumlMessages])
  * @param nonTranslatableRegistry Optional registry of terms that must never be translated
  */
-class TranslationResolver(
+public class TranslationResolver(
     private val classifier: TextClassifier,
     private val glossary: IdiomaticGlossary,
     private val messageResolver: (String, String) -> String?,
@@ -42,7 +42,7 @@ class TranslationResolver(
      * @param language Target language code (e.g., "fr", "zh")
      * @return A [ResolvedText] with the translated output and metadata
      */
-    fun resolve(
+    public fun resolve(
         text: String,
         language: String,
     ): ResolvedText {

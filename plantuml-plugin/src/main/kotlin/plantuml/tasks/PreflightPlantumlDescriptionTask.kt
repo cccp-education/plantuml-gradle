@@ -30,7 +30,7 @@ import plantuml.service.LlmService
  * ```
  */
 @DisableCachingByDefault(because = "Pre-flight involves an LLM call and depends on external input")
-abstract class PreflightPlantumlDescriptionTask : DefaultTask() {
+public abstract class PreflightPlantumlDescriptionTask : DefaultTask() {
     init {
         group = "verification"
         description = "Validates a diagram description before generation (opt-in langchain4j.preflight)"
@@ -38,10 +38,10 @@ abstract class PreflightPlantumlDescriptionTask : DefaultTask() {
 
     @get:Input
     @get:Optional
-    abstract val descriptionText: Property<String>
+    public abstract val descriptionText: Property<String>
 
     @TaskAction
-    fun preflight() {
+    public fun preflight() {
         val config = PlantumlManager.Configuration.load(project)
 
         val enabled =

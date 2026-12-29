@@ -38,7 +38,7 @@ import java.io.File
  * ```
  */
 @DisableCachingByDefault(because = "Depends on graph.json which may change")
-abstract class GenerateKnowledgeGraphDiagramTask : DefaultTask() {
+public abstract class GenerateKnowledgeGraphDiagramTask : DefaultTask() {
     private val lang: String = PlantumlManager.resolveLanguage(project)
 
     init {
@@ -52,7 +52,7 @@ abstract class GenerateKnowledgeGraphDiagramTask : DefaultTask() {
      * @throws GradleException if `graphify-out/graph.json` does not exist
      */
     @TaskAction
-    fun generateKnowledgeGraph() {
+    public fun generateKnowledgeGraph() {
         val graphFile = project.rootDir.resolve("graphify-out/graph.json")
 
         if (!graphFile.exists()) {

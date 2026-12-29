@@ -1101,3 +1101,15 @@ transversal : `conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.ad
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-270.
 * [x] CNV-21-2 rollout conventions `0.0.56` (4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`, bloc Test redondant supprimé, 2 `failOnNoDiscoveredTests` conservés) — ✅ S-271 (commit `443cbc4`, aucune publication).
+
+== CNV-21-4 — Adoption convention `quality` (conventions 0.0.57)
+
+*Cadrage* : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+*Objet* : `id("education.cccp.build.quality")` dans `plantuml-plugin/build.gradle.kts`
+(warnings-as-errors, explicit API strict sur `compileKotlin`, validation ABI
+Kotlin, verrouillage des dépendances). Surface publique explicite dans
+`src/main/kotlin`, `api/plantuml-plugin.api` + lockfiles commités.
+*Statut* : ✅ TERMINÉ (session 273) — `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`, `checkKotlinAbi` VERTS ; `api/plantuml-plugin.api` + lockfiles commités. Rapport `.agents/sessions/273-cnv-21-4-quality-adoption.adoc`.
+*Critères* : `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin`
+/ `ktlintCheck` / `validatePlugins` / `checkKotlinAbi` VERTS ; CI manuelle verte ;
+surface consommateur modifiée ? **non**.

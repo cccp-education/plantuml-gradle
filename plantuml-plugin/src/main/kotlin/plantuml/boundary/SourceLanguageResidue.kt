@@ -7,12 +7,12 @@ package plantuml.boundary
  * @property evidence stable, human-readable markers (`word:…`, `diacritic:…`,
  *   `ratio:n/m`) used by reports and tests
  */
-data class LanguageResidue(
+public data class LanguageResidue(
     val detected: Boolean,
     val evidence: List<String> = emptyList(),
 ) {
-    companion object {
-        val NONE = LanguageResidue(false)
+    public companion object {
+        public val NONE: LanguageResidue = LanguageResidue(false)
     }
 }
 
@@ -33,7 +33,7 @@ data class LanguageResidue(
  *
  * Pure: no I/O, no provider call, no mutable state.
  */
-object SourceLanguageResidue {
+public object SourceLanguageResidue {
     /**
      * A language marker profile.
      *
@@ -248,7 +248,7 @@ object SourceLanguageResidue {
      * @param sourceLanguage the language the label was written in (`fr`, `fr-FR`…)
      * @param targetLanguage the language the provider was asked to produce
      */
-    fun detect(
+    public fun detect(
         text: String,
         sourceLanguage: String,
         targetLanguage: String,

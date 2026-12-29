@@ -46,7 +46,7 @@ import java.nio.file.Path
  *   language, so a re-translation session is piloted by a number.
  */
 @DisableCachingByDefault(because = "Corpus gate reflects the consumer working tree and must never be replayed from cache")
-abstract class ValidatePlantumlCorpusTask : DefaultTask() {
+public abstract class ValidatePlantumlCorpusTask : DefaultTask() {
     private val lang: String = PlantumlManager.resolveLanguage(project)
 
     init {
@@ -56,25 +56,25 @@ abstract class ValidatePlantumlCorpusTask : DefaultTask() {
 
     /** Corpus root used to relativize document paths in the report. */
     @get:Input
-    abstract val corpusRoot: Property<String>
+    public abstract val corpusRoot: Property<String>
 
     /** AsciiDoc documents to scan (`*.adoc`, `*.asciidoc`, `*.ad`). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val corpusFiles: ConfigurableFileCollection
+    public abstract val corpusFiles: ConfigurableFileCollection
 
     /** Optional named baseline (tolerant input: absent file means empty baseline). */
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val baselineFiles: ConfigurableFileCollection
+    public abstract val baselineFiles: ConfigurableFileCollection
 
     /** When true (default), a non-baselined finding fails the build. */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     /** Source language of the corpus for the non-blocking language measurement. */
     @get:Input
-    abstract val sourceLanguage: Property<String>
+    public abstract val sourceLanguage: Property<String>
 
     /**
      * When true, actually **renders** every block to recover PlantUML's own error
@@ -82,22 +82,22 @@ abstract class ValidatePlantumlCorpusTask : DefaultTask() {
      * gate stays the cheap structural check.
      */
     @get:Input
-    abstract val evaluate: Property<Boolean>
+    public abstract val evaluate: Property<Boolean>
 
     /** Human-readable, deterministic corpus report. */
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     /** Suggested baseline built from the current findings. */
     @get:OutputFile
-    abstract val suggestedBaselineFile: RegularFileProperty
+    public abstract val suggestedBaselineFile: RegularFileProperty
 
     /** Non-blocking language measurement (PLT-OUT-4), pretty-printed JSON. */
     @get:OutputFile
-    abstract val languageReportFile: RegularFileProperty
+    public abstract val languageReportFile: RegularFileProperty
 
     @TaskAction
-    fun validateCorpus() {
+    public fun validateCorpus() {
         val root = project.file(corpusRoot.get()).toPath()
         val baseline = PlantumlCorpusBaseline.fromLines(readBaseline())
         val documents =

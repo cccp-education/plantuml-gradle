@@ -3,10 +3,10 @@ package plantuml.agent
 /**
  * Verdict of a vision design review (EPIC PLT-AGENT, DIA-01).
  */
-sealed interface DesignVerdict {
-    data object Approved : DesignVerdict
+public sealed interface DesignVerdict {
+    public data object Approved : DesignVerdict
 
-    data class NeedsImprovement(
+    public data class NeedsImprovement(
         val feedback: String,
     ) : DesignVerdict
 }
@@ -20,15 +20,15 @@ sealed interface DesignVerdict {
  * stays pure and offline; the vision call lives in the adapter
  * ([plantuml.service.VisionDesignReviewer]).
  */
-object DesignReview {
+public object DesignReview {
     /** Instruction sent to the vision model. Kept short and deterministic. */
-    fun prompt(): String =
+    public fun prompt(): String =
         "Analyze this diagram for layout quality, readability and spacing. " +
             "If the design is good, respond with exactly 'approved'. " +
             "Otherwise, provide specific, actionable improvement suggestions."
 
     /** Interprets the feedback: any mention of `approved` is an approval. */
-    fun parse(feedback: String): DesignVerdict =
+    public fun parse(feedback: String): DesignVerdict =
         if (feedback.lowercase().contains("approved")) {
             DesignVerdict.Approved
         } else {

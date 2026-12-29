@@ -10,8 +10,8 @@ package plantuml.agent
  * prompt; an LLM fallback can override it at the call site when the description is
  * ambiguous.
  */
-object DiagramSubtypeDetector {
-    enum class Subtype { CONTEXT, CONTAINER, COMPONENT, SEQUENCE, ACTIVITY, CLASS, UNKNOWN }
+public object DiagramSubtypeDetector {
+    public enum class Subtype { CONTEXT, CONTAINER, COMPONENT, SEQUENCE, ACTIVITY, CLASS, UNKNOWN }
 
     private val RULES: List<Pair<Subtype, Regex>> =
         listOf(
@@ -24,10 +24,10 @@ object DiagramSubtypeDetector {
         )
 
     /** Returns the first matching subtype, or [Subtype.UNKNOWN]. */
-    fun detect(description: String): Subtype = RULES.firstOrNull { it.second.containsMatchIn(description) }?.first ?: Subtype.UNKNOWN
+    public fun detect(description: String): Subtype = RULES.firstOrNull { it.second.containsMatchIn(description) }?.first ?: Subtype.UNKNOWN
 
     /** A short English hint to steer the LLM, or `null` when the subtype is unknown. */
-    fun hint(description: String): String? =
+    public fun hint(description: String): String? =
         when (val subtype = detect(description)) {
             Subtype.UNKNOWN -> null
             else -> "Prefer a ${subtype.name.lowercase()} diagram."
