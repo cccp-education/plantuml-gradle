@@ -1113,3 +1113,18 @@ Kotlin, verrouillage des dépendances). Surface publique explicite dans
 *Critères* : `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin`
 / `ktlintCheck` / `validatePlugins` / `checkKotlinAbi` VERTS ; CI manuelle verte ;
 surface consommateur modifiée ? **non**.
+
+== GBL-030 — Remédiation CVE (commons-io + jackson)
+
+*Cadrage* : GBL-030 (remédiation CVE workspace).
+*Statut* : ✅ TERMINÉ (session 274) — `commons-io` `2.13.0 → 2.22.0`
+(CVE-2024-47554) et `jackson` `2.21.2 → 2.21.10` dans
+`gradle/libs.versions.toml` et `plantuml-api/gradle/libs.versions.toml` ;
+`gradle.lockfile` régénéré (`commons-io:2.21.0 → 2.22.0`, jackson déjà `2.22.1`
+via `workspace-bom` 0.0.268). Gates plugin VERTS ; `plantuml-api` bloqué par une
+résolution `langchain4j 1.14.1` préexistante (hors périmètre).
+*Critères* : `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin`
+/ `ktlintCheck` / `validatePlugins` / `checkKotlinAbi` VERTS ; aucun bump de
+version plugin/tag/publication ; surface consommateur **oui (POM)** → candidat
+release + train MEMPHIS. Rapport
+`.agents/sessions/274-gbl-030-cve-bump-commons-io-jackson.adoc`.

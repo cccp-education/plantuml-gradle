@@ -1,6 +1,12 @@
 = Test Coverage Analysis — PlantUML Gradle Plugin
 
-_Dernière mise à jour_ : Session 273 (2026-12-29) — CNV-21-4 adoption convention `quality`.
+_Dernière mise à jour_ : Session 274 (2026-12-29) — GBL-030 remédiation CVE.
+Aucun test ajouté/modifié/supprimé (bump `commons-io 2.22.0` / `jackson 2.21.10`
++ lockfile). Zéro test local ; gates statiques (`compileKotlin`,
+`compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`,
+`validatePlugins`, `checkKotlinAbi`) VERTS ; couverture inchangée (preuve = CI).
+
+_Dernière mise à jour (antérieure)_ : Session 273 (2026-12-29) — CNV-21-4 adoption convention `quality`.
 Aucun test ajouté/modifié/supprimé sur le fond : 3 casts redondants retirés
 (`PlantumlNoteTranslationFunctionalTest`) et 1 valeur de retour `getOrElse`
 inutilisée corrigée (`TestCleanupExtension`), sous warnings-as-errors. Gates
