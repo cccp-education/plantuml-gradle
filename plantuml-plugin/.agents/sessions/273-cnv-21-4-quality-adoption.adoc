@@ -59,5 +59,7 @@ et `bureau-gradle` (S-009) : `allWarningsAsErrors`, explicit API strict sur
 
 == Preuve CI
 
-* En attente du run manuel `test.yml`.
+* `gh workflow run test.yml --repo cccp-education/plantuml-gradle -f note="CNV-21-4 quality adoption"`
+  → run `52472204573` **verte** (commit `21a10c0`, 11/11 jobs : Unit + Lint,
+  Functional A/B, 7 shards BDD, Coverage merged).
 * Surface consommateur modifiée ? **non**.
