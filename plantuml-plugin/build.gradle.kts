@@ -18,10 +18,10 @@ buildscript {
 
 plugins {
     `java-library`
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
-    id("education.cccp.build.kover") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.56"
+    id("education.cccp.build.publishing") version "0.0.56"
+    id("education.cccp.build.lint") version "0.0.56"
+    id("education.cccp.build.kover") version "0.0.56"
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
 }
@@ -563,11 +563,6 @@ tasks.register("functionalShards") {
     description = "Runs every functionalTest shard (exhaustive, disjoint partition)."
     group = "verification"
     dependsOn(functionalTestShardA, functionalTestShardB)
-}
-
-tasks.withType<Test>().configureEach {
-    // Allows hiding the warning about dynamic agent loading
-    jvmArgs("-XX:+EnableDynamicAgentLoading")
 }
 
 tasks.check {
