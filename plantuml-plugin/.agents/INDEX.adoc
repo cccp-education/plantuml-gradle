@@ -1,5 +1,7 @@
 = Index des Sessions — PlantUML Gradle Plugin
-_Derniere mise a jour_ : 2026-12-19 — Session 270 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/270-catalog-0.0.251.adoc`._
+_Derniere mise a jour_ : 2026-12-29 — Session 271 — CNV-21-2 rollout conventions 0.0.56 : 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`, bloc Test redondant `jvmArgs(EnableDynamicAgentLoading)` supprimé, 2 `failOnNoDiscoveredTests` conservés (cucumber custom) ; commit `443cbc4`, aucune publication. Rapport `.agents/sessions/271-cnv-21-2-rollout-conventions-0.0.56.adoc`._
+
+_Derniere mise a jour (anterieure)_ : 2026-12-19 — Session 270 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/270-catalog-0.0.251.adoc`._
 
 
 
@@ -42,7 +44,8 @@ _Historique 219_ : Session 219 (plantuml) — **Cadrage EPIC PLT-DIAGRAM-OWNERSH
 _Historique 218_ : Session 218 (plantuml) — PUB 0.0.5 TERMINÉ : le Central 0.0.4 était **périmé** (POM workspace-bom 0.0.19, code 8b75c59 pré-RENAME) → HEAD réel publié en **0.0.5** (bundle nmcp `36e2614e`, AUTOMATIC, POM importe workspace-bom 0.0.38). MEMPHIS workspace-bom/catalog 0.0.38 (bundle `e816302c`) avec plantuml-plugin = 0.0.5. Consommateur document-plugin aligné (catalogue ws 0.0.38 + BOM 0.0.38 + plantuml-plugin 0.0.5, compileKotlin VERT). Version dérivée ws = 0.0.5 (toml l.2, garde D5 OK). Gate : `:plantuml-plugin:check` VERT ; functionalTest FilePermission ROUGE restant = bug S-030 préexistant hors périmètre PUB.  
 _Session terminee_ : 253 (plantuml) — **CNV-17 : JitPack canal unique** (coordonnées JitPack, BOM `0.0.136`, garde alignée, zéro code métier). CI `43473410522` verte.
 _Session precedente_ : 252 (plantuml) — **MEM-WARN-ZERO US-4** : 2 délégués `registering` → `register` (6 warnings Gradle 9.6 → 0), iso-comportement. Rapport `.agents/sessions/251-mem-warn-zero-us4-plantuml.adoc`.
-_Session en cours_ : aucune — 263 clôturée.
+_Session en cours_ : aucune — 271 clôturée.
+_Session terminee_ : 271 (plantuml) — **CNV-21-2 rollout conventions 0.0.56** : 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`, suppression du bloc `jvmArgs("-XX:+EnableDynamicAgentLoading")` redondant, 2 `failOnNoDiscoveredTests = false` conservés (cucumber custom hors convention) ; commit `443cbc4` ; aucune publication, surface consommateur non modifiée. Rapport `.agents/sessions/271-cnv-21-2-rollout-conventions-0.0.56.adoc`.
 _Prochaine session_ : 254 — **release `plantuml-plugin 0.0.17` depuis HEAD (JitPack, US-3c)** : l'artefact JitPack `0.0.16` provient d'un commit antérieur à `PLT-OUT-3` (contenu ≠ Central), d'où le revert de la consommation bakery ; la `0.0.17` rétablit l'alignement. Procédure : bump toml `0.0.16 → 0.0.17`, compiles ×3 + `ktlintCheck` + `validatePlugins` + `publishToMavenLocal`, tag `v0.0.17` (le build JitPack force `-Pversion="${VERSION#v}"`). Alternative : US-6/US-7 (cross-borough) ou re-traduction des 43 blocs EN.
 _Session terminee_ : 250 (plantuml) — release 0.0.17 préparée, **bloquée quota Sonatype** (reset 2026-12-01), revert MEMPHIS ; roadmap 6/8 + PL-3 corrigés.
 _Session terminee_ : 249 (plantuml) — PLT-OUT-4 preuve corpus (sonde langue non bloquante, JSON, dogfooding réel 43 blocs EN / 23 docs) — **EPIC PLT-I18N-OUTPUT ✅ 4/4**.

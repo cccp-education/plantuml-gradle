@@ -53,3 +53,16 @@
 
 * Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
 * `help` + ktlint VERTS ; CI poussée. Rapport `plantuml-gradle/plantuml-plugin/.agents/sessions/260-conventions-adoption.adoc`.
+
+== Session 271 — 2026-12-29 — CNV-21-2 : rollout conventions 0.0.56
+
+=== Fait
+* 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (gradle-plugin, publishing,
+  lint, kover).
+* Suppression du bloc Test redondant `jvmArgs("-XX:+EnableDynamicAgentLoading")`.
+* 2 `failOnNoDiscoveredTests = false` conservés (`functionalTest` +
+  `registerFunctionalShard` ; cucumber custom, hors convention).
+* `compileKotlin`/`compileTestKotlin`/`validatePlugins` VERTS ; commit `443cbc4`.
+
+=== Prochaine session
+* Maintenir / suivre les deltas catalogue-BOM ou la convergence cheroliv.

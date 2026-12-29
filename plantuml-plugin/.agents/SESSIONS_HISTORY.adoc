@@ -380,3 +380,5 @@ chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commits `175ad5d`,
 `3cc7c69`. Rapport `.agents/sessions/266-hygiene-asciidoc.adoc`.
 
 [2026-12-19] Session 270 — **Re-pin catalogue/BOM 0.0.251** (train bakery 0.0.85) : `workspace-catalog` et `workspace-bom` 0.0.250 → 0.0.251 ; `help` VERT ; aucun code modifié. Rapport `.agents/sessions/270-catalog-0.0.251.adoc`.
+
+[2026-12-29] Session 271 — **CNV-21-2 rollout conventions 0.0.56** : 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56` (gradle-plugin, publishing, lint, kover) ; suppression du bloc Test redondant `jvmArgs("-XX:+EnableDynamicAgentLoading")` ; 2 `failOnNoDiscoveredTests = false` conservés (`functionalTest` + `registerFunctionalShard`, cucumber custom hors convention) ; `compileKotlin`/`compileTestKotlin`/`validatePlugins` VERTS ; commit `443cbc4` ; aucun bump, aucune publication, surface consommateur non modifiée. Rapport `.agents/sessions/271-cnv-21-2-rollout-conventions-0.0.56.adoc`.

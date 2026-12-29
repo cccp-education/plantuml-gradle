@@ -1100,3 +1100,4 @@ depuis un commit antérieur à la garde de langue `PLT-OUT-3` (contenu ≠ Centr
 transversal : `conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.adoc`.
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-270.
+* [x] CNV-21-2 rollout conventions `0.0.56` (4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`, bloc Test redondant supprimé, 2 `failOnNoDiscoveredTests` conservés) — ✅ S-271 (commit `443cbc4`, aucune publication).

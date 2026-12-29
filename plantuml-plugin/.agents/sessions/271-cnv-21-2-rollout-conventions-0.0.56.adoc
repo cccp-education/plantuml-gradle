@@ -1,0 +1,33 @@
+= Session 271 — CNV-21-2 : rollout conventions 0.0.56
+
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (consommateur, aucune publication)
+:epic: CNV-21 — conventions over configuration (cross-borough, piloté conventions-gradle)
+:commit: 443cbc4
+
+== Mission
+
+Appliquer le rollout CNV-21-2 (conventions `0.0.56`, train MEMPHIS `0.0.267`) :
+aligner les pins `education.cccp.build.*` du borough et supprimer les réglages
+Test devenus redondants avec la logique gelée par les conventions.
+
+== Livré
+
+* **4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`** dans
+  `plantuml-plugin/build.gradle.kts` (`gradle-plugin`, `publishing`, `lint`,
+  `kover`).
+* **Suppression du bloc `tasks.withType<Test>().configureEach { jvmArgs("-XX:+EnableDynamicAgentLoading") }`** —
+  réglage redondant, désormais posé par les conventions gelées (`JvmProjectConventions`).
+* **2 `failOnNoDiscoveredTests = false` conservés** (tâche `functionalTest` et
+  `registerFunctionalShard`) : `CucumberConventionsPlugin` non applicable (le
+  borough porte un `cucumberTest` custom), donc ces 2 réglages ne sont pas
+  couverts par la convention et restent locaux.
+* `compileKotlin` / `compileTestKotlin` / `validatePlugins` VERTS (Local = Build).
+* **Commit** `443cbc4` — `refactor(plantuml): adopt conventions 0.0.56 and remove redundant cucumber defaults (CNV-21, S-097)`.
+
+== Notes
+
+* Aucun bump de version, aucune publication, aucun tag.
+* Surface consommateur modifiée ? **non** (aucun changement de surface d'artefact).
+* Référence rollout : `conventions-plugin/.agents/sessions/097-release-0.0.56-train-0.0.267-rollout.adoc`.
+* `plantuml` : 1 fichier build modifié (+4/−9), aucun code production/test.

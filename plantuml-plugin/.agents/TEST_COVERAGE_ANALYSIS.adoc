@@ -619,3 +619,7 @@ S-227 (`PlantUmlToolchain.reference`).
 == Session 257 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 271 (2026-12-29) — CNV-21-2 rollout conventions 0.0.56
+
+Aucun test modifié, ajouté ou supprimé : build-only (4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`, suppression du bloc `jvmArgs("-XX:+EnableDynamicAgentLoading")` redondant, 2 `failOnNoDiscoveredTests = false` conservés pour le cucumber custom). `compileKotlin`/`compileTestKotlin`/`validatePlugins` VERTS ; couverture inchangée. Preuve = CI.

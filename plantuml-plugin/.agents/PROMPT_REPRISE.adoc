@@ -1,7 +1,7 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 271
-:date: 2026-12-19
-:etat: ✅ S-270 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
+:session: 272
+:date: 2026-12-29
+:etat: ✅ S-271 — CNV-21-2 rollout conventions 0.0.56 (4 pins, bloc Test redondant supprimé) ; commit 443cbc4 ; aucune publication.
 :epic_actif: aucun
 :epic_suivant: maintenance / campagnes de contenu cheroliv.com (hors borough)
 
@@ -40,3 +40,12 @@
 
 Correctif issue #5 publié Central + Portal (bundle bab7f52e), tag v0.0.24 ; CI 50277476943 verte.
 Rapport : `.agents/sessions/269-release-0.0.24-train-0.0.250.adoc`.
+
+== Clôture S-271 — CNV-21-2 rollout conventions 0.0.56 (2026-12-29)
+
+Rollout CNV-21-2 : 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`,
+suppression du bloc Test redondant `jvmArgs("-XX:+EnableDynamicAgentLoading")`,
+2 `failOnNoDiscoveredTests = false` conservés (cucumber custom, hors convention).
+`compileKotlin`/`compileTestKotlin`/`validatePlugins` VERTS ; commit `443cbc4`.
+Aucun bump, aucune publication ; surface consommateur modifiée ? non.
+Rapport : `.agents/sessions/271-cnv-21-2-rollout-conventions-0.0.56.adoc`.
