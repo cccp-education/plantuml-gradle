@@ -1,0 +1,19 @@
+= Session 272 — CNV-21-4 rollout : settings plugin `build.workspace`
+:session: 272
+:date: 2026-12-29
+:type: rollout conventions 0.0.57 + settings plugin
+
+== Livré
+
+* Settings plugin `education.cccp.build.workspace` (0.0.57) appliqué ;
+  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion =
+  "0.0.136"; jitpackConventionsVersion = "0.0.19"; projectName = "plantuml-plugin" }`.
+  Catalogue `ws` et plateforme `workspace-bom` centrale `0.0.251 → 0.0.268`
+  (branche JitPack `0.0.136` conservée).
+* Plugins `education.cccp.build.*` déclarés sans version.
+
+== Vérifications locales (Local = Build)
+
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
+  VERTS (1 warning de test préexistant). Aucun test local, zéro secret.
+* Aucun bump/publication/tag. Surface consommateur : **non**.

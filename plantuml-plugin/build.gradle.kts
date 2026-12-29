@@ -18,10 +18,10 @@ buildscript {
 
 plugins {
     `java-library`
-    id("education.cccp.build.gradle-plugin") version "0.0.56"
-    id("education.cccp.build.publishing") version "0.0.56"
-    id("education.cccp.build.lint") version "0.0.56"
-    id("education.cccp.build.kover") version "0.0.56"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.lint")
+    id("education.cccp.build.kover")
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
 }
@@ -34,8 +34,8 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.251"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.251"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.268"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.268"))
     } else {
         compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
         testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))

@@ -66,3 +66,7 @@
 
 === Prochaine session
 * Maintenir / suivre les deltas catalogue-BOM ou la convergence cheroliv.
+
+== Session 272 — CNV-21-4 rollout settings plugin build.workspace
+
+* Settings plugin 0.0.57 + catalogue 0.268.

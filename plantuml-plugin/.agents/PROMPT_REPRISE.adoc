@@ -1,7 +1,18 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 272
+:session: 273
 :date: 2026-12-29
-:etat: ✅ S-271 — CNV-21-2 rollout conventions 0.0.56 (4 pins, bloc Test redondant supprimé) ; commit 443cbc4 ; aucune publication.
+:etat: ✅ S-272 — CNV-21-4 : settings plugin `build.workspace` (conventions 0.0.57, catalogue/BOM 0.0.268) ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+
+== Session 272 — CNV-21-4 rollout settings plugin `build.workspace`
+
+* `settings.gradle.kts` factorisé via `workspaceConventions` ; catalogue `ws`
+  et plateforme BOM centrale `0.0.251 → 0.0.268`.
+* Plugins `education.cccp.build.*` sans version.
+* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
+  VERTS. Aucun bump/publication/tag ; surface consommateur **non**.
+  Rapport `.agents/sessions/272-cnv-21-4-settings-plugin-rollout.adoc`.
+
+== Session 271 — CNV-21-2 rollout conventions 0.0.56 (4 pins, bloc Test redondant supprimé) ; commit 443cbc4 ; aucune publication.
 :epic_actif: aucun
 :epic_suivant: maintenance / campagnes de contenu cheroliv.com (hors borough)
 
