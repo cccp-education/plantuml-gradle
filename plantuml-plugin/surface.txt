@@ -73,7 +73,9 @@ task: publishToMavenLocal
 task: reportOutdatedWorkspaceBom
 task: test
 task: updateKotlinAbi
+task: verifyCentralPortalCentralized
 task: verifyChannel
 task: verifyGradleWrapper
 task: verifyNoDeprecatedBuildScripts
 task: verifyPluginCompatibility
+task: verifyWorkspaceBomPin
