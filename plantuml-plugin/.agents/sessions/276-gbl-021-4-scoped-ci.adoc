@@ -1,0 +1,45 @@
+= Session 276 — GBL-021-4 : scope des workflows manuels CI (`all | unit`)
+:session: 276
+:date: 2026-12-30
+:borough: HTOWN — plantuml-gradle (N2)
+:type: documentation / gouvernance CI
+
+== Contexte
+
+GBL-021-4 ajoute un input `scope` aux workflows manuels (`workflow_dispatch`)
+pour pouvoir déclencher une validation ciblée sans lancer toute la matrice
+(shards fonctionnels, shards BDD et fusion de couverture).
+
+== Changement (commit `3ba0aed`)
+
+* Fichier touché : `.github/workflows/test.yml` uniquement
+  (`ci: add scope input to manual workflows (GBL-021-4)`).
+* Nouvel input `scope` (`type: choice`, `required: true`, `default: "all"`,
+  options `all` et `unit`).
+* `unit` conserve la gate `unit + lint + validatePlugins + verifyChannel`
+  uniquement ; les jobs `functional-shard`, `bdd-shard` et `coverage` sont
+  conditionnés à `github.event.inputs.scope != 'unit'`.
+* `all` reste le défaut : matrice complète inchangée, aucune régression.
+
+== Preuve CI
+
+* Run `52740058171` sur `3ba0aed` — **success** (`scope = unit`).
+
+== Limites
+
+* Workflow only : aucun changement de code Kotlin, aucune dépendance, aucun
+  bump de version, aucune publication, aucun tag.
+* Aucun test local (Local = Build, Tests = CI).
+* Le scope `unit` n'exécute volontairement ni les shards fonctionnels/BDD ni
+  la fusion de couverture ; la matrice complète reste disponible via `all`.
+
+== Bilan
+
+* Surface consommateur modifiée : **non**.
+* Zéro secret, zéro Python, aucun autre dépôt touché.
+* `BACKLOG.adoc` / `TODO.adoc` : aucune section GBL-021/scope existante dans
+  le borough — non modifiés (pas de statut inventé).
+
+== Rapport
+
+* `.agents/sessions/276-gbl-021-4-scoped-ci.adoc`.

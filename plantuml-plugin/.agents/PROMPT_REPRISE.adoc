@@ -1,7 +1,17 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 276
+:session: 277
 :date: 2026-12-30
-:etat: ✅ S-275 — release `plantuml-plugin 0.0.25` (GBL-030 commons-io/jackson) + train MEMPHIS `0.0.276` ; alignement catalogue/BOM 0.0.276 + lockfiles ; gates VERTS.
+:etat: ✅ S-276 — GBL-021-4 : input `scope` (`all | unit`) dans `.github/workflows/test.yml` (workflow only, défaut `all`) ; commit `3ba0aed`, CI `52740058171` verte (`scope = unit`) ; aucun code Kotlin, aucun bump/publication/tag, surface consommateur **non** modifiée.
+
+== Session 276 — GBL-021-4 : scope des workflows manuels CI (2026-12-30)
+
+* `.github/workflows/test.yml` : input `scope` (`choice`, requis, défaut `all`,
+  options `all`/`unit`) ; `unit` = `unit + lint + validatePlugins + verifyChannel`
+  uniquement, `functional-shard`/`bdd-shard`/`coverage` sautés si `scope == unit`.
+* Commit `3ba0aed`, CI `52740058171` **success** (`scope = unit`).
+* Workflow only : aucun code Kotlin, aucun test local, aucun bump/publication/tag ;
+  surface consommateur **non** modifiée.
+* Rapport `.agents/sessions/276-gbl-021-4-scoped-ci.adoc`.
 
 == Session 275 — Release 0.0.25 + train 0.276 (2026-12-30)
 
