@@ -1,7 +1,16 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 273
-:date: 2026-12-29
-:etat: ✅ S-272 — CNV-21-4 : settings plugin `build.workspace` (conventions 0.0.57, catalogue/BOM 0.0.268) ; compiles + ktlint + validatePlugins VERTS ; aucune publication.
+:session: 276
+:date: 2026-12-30
+:etat: ✅ S-275 — release `plantuml-plugin 0.0.25` (GBL-030 commons-io/jackson) + train MEMPHIS `0.0.276` ; alignement catalogue/BOM 0.0.276 + lockfiles ; gates VERTS.
+
+== Session 275 — Release 0.0.25 + train 0.276 (2026-12-30)
+
+* Bump `plantuml 0.0.24 → 0.0.25` (`920e13b`), CI `52682195044` verte, tag `v0.0.25`, Central `16d61140-d395-4468-b5ea-ea417cae7e62` (AUTOMATIC) + Portal, propagation 200.
+* Re-pin catalogue/BOM 0.0.276 + lockfiles ; gates VERTS.
+* Train MEMPHIS `0.0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
+* Rapport `.agents/sessions/275-release-0.0.25-train-0.0.276.adoc`.
+
+== Session 272 — CNV-21-4 : settings plugin `build.workspace` (acquis, 2026-12-29)
 
 == Session 272 — CNV-21-4 rollout settings plugin `build.workspace`
 

@@ -641,3 +641,7 @@ Aucun test modifié, ajouté ou supprimé : build-only (4 pins `education.cccp.b
 == Session 272 — CNV-21-4 rollout settings plugin build.workspace
 
 * Aucun test modifié.
+
+== Session 275 (2026-12-30) — Release plantuml-plugin 0.0.25
+
+Aucun test modifié. CI `Test` run `52682195044` verte ; gates locales compile ×3/ktlint/validatePlugins/checkKotlinAbi vertes.

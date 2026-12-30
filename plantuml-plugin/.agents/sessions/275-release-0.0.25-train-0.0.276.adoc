@@ -1,0 +1,30 @@
+= Session 275 — Release `plantuml-plugin 0.0.25` (GBL-030 commons-io/jackson) + train MEMPHIS `0.0.276`
+:session: 275
+:date: 2026-12-30
+:borough: HTOWN — plantuml-gradle (N2)
+:type: release / train / alignement consommateur
+
+== Release `plantuml-plugin 0.0.25`
+
+* Bump `plantuml 0.0.24 → 0.0.25` (`plantuml-plugin/gradle/libs.versions.toml`), commit `920e13b`.
+* Re-pin catalogue `0.0.268 → 0.0.276` (`settings.gradle.kts`), pins BOM Central `0.0.276` (`build.gradle.kts`, branche JitPack `0.0.136` conservée), `gradle.lockfile` + `settings-gradle.lockfile` régénérés (`dependencies --write-locks`).
+* Gates locales VERTS (`compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi`).
+* CI pré-publication **verte** : `Test` run `52682195044` sur `920e13b`.
+* Tag annoté **`v0.0.25`** sur `920e13b` poussé.
+* **Maven Central** (nmcp AUTOMATIC) : bundle `16d61140-d395-4468-b5ea-ea417cae7e62` (`education.cccp:plantuml-plugin:0.0.25` + marker) ; propagation repo1 **200**.
+* **Gradle Plugin Portal** : `publishPlugins` **BUILD SUCCESSFUL**.
+
+== Train MEMPHIS `0.0.276` (session 470)
+
+* `workspaceBump` (`bakery-plugin 0.0.85→0.0.86`, `plantuml-plugin 0.0.24→0.0.25`, `slider-plugin 0.0.29→0.0.30`, `workspace-bom 0.0.275→0.0.276`) : commit `c6f94ee`, tag `v0.0.276` ; Central BOM+catalogue `0.0.276` (bundle `a30c1dc2-4647-4273-ab01-94e904cdf7ed`), propagation repo1 **200**.
+* Train lock `0.0.276` (commit `4efbef4`) : 29 artefacts, `plantuml-plugin` `v0.0.25` / ref `920e13b` ; gardes vertes.
+
+== Bilan
+
+* Surface consommateur modifiée : **oui (POM commons-io/jackson)** → publiée `0.0.25` et train `0.276` exécuté.
+* `plantuml-api` reste non compilable localement (résolution `langchain4j 1.14.1` / dépôt JetBrains Space préexistante hors périmètre).
+* Zéro secret, zéro Python, aucun test local.
+
+== Rapport
+
+* `.agents/sessions/275-release-0.0.25-train-0.0.276.adoc`.

@@ -1114,7 +1114,7 @@ Kotlin, verrouillage des dépendances). Surface publique explicite dans
 / `ktlintCheck` / `validatePlugins` / `checkKotlinAbi` VERTS ; CI manuelle verte ;
 surface consommateur modifiée ? **non**.
 
-== GBL-030 — Remédiation CVE (commons-io + jackson)
+== ✅ GBL-030 — Remédiation CVE (commons-io + jackson) — TERMINÉ (S-274/275) — release 0.0.25 + train 0.0.276
 
 *Cadrage* : GBL-030 (remédiation CVE workspace).
 *Statut* : ✅ TERMINÉ (session 274) — `commons-io` `2.13.0 → 2.22.0`
