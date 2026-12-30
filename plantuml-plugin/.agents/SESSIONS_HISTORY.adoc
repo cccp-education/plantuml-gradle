@@ -406,3 +406,13 @@ chargement **0 ERROR / 0 WARNING**. Aucun code/test/build. Commits `175ad5d`,
 [2026-12-30] Session 275 — **Release `plantuml-plugin 0.0.25` + train MEMPHIS `0.0.276`** (GBL-030 commons-io 2.22.0 / jackson 2.21.10) : bump `920e13b`, CI `52682195044` verte, tag `v0.0.25`, Central `16d61140-d395-4468-b5ea-ea417cae7e62` (AUTOMATIC) + Portal, propagation 200 ; re-pin catalogue/BOM 0.0.276 + lockfiles, gates VERTS ; train `0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`). Rapport `.agents/sessions/275-release-0.0.25-train-0.0.276.adoc`.
 
 [2026-12-30] Session 276 — **GBL-021-4 : scope des workflows manuels CI** : input `scope` (`choice`, défaut `all`, options `all`/`unit`) dans `.github/workflows/test.yml` ; `functional-shard`/`bdd-shard`/`coverage` sautés si `scope == unit`, `unit` conserve `unit + lint + validatePlugins + verifyChannel` ; commit `3ba0aed`, CI `52740058171` verte (`scope = unit`) ; workflow only, aucun code Kotlin, aucun test local, aucun bump/publication/tag, surface consommateur non modifiée. Rapport `.agents/sessions/276-gbl-021-4-scoped-ci.adoc`.
+
+[2026-12-30] Session 277 — **CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61** :
+`settings.gradle.kts` migré sur `education.cccp.build.workspace` `0.0.61` ;
+`id("com.gradleup.nmcp.settings")` local, bloc `globalProps` et bloc `nmcpSettings`
+retirés ; `workspaceConventions` inchangé (catalogue `0.0.276`) ; lock régénéré
+(`workspace-bom:0.0.278` sur `testCompileClasspath`/`testRuntimeClasspath`) ;
+gates locales (`compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+`ktlintCheck`, `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized`
+0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur non modifiée.
+Rapport `.agents/sessions/277-nmcp-centralized-rollout.adoc`.

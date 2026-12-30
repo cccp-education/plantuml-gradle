@@ -1,7 +1,22 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 277
+:session: 278
 :date: 2026-12-30
-:etat: ✅ S-276 — GBL-021-4 : input `scope` (`all | unit`) dans `.github/workflows/test.yml` (workflow only, défaut `all`) ; commit `3ba0aed`, CI `52740058171` verte (`scope = unit`) ; aucun code Kotlin, aucun bump/publication/tag, surface consommateur **non** modifiée.
+:etat: ✅ S-277 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61 ; lock aligné `workspace-bom:0.0.278` (test) ; gates locales + `verifyCentralPortalCentralized` VERTS ; aucune publication.
+
+== Session 277 — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
+
+* `settings.gradle.kts` : `id("com.gradleup.nmcp.settings").version("1.5.0")` retiré,
+  blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin
+  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
+  inchangé (catalogue `0.0.276`).
+* Lock : `dependencies --write-locks` → `workspace-bom:0.0.278` sur
+  `testCompileClasspath`/`testRuntimeClasspath` (BOM injecté par conventions 0.0.61 ;
+  `compileClasspath` conserve la plateforme explicite `0.0.276`).
+* Gates locales : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized`
+  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS.
+* Aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/277-nmcp-centralized-rollout.adoc`.
 
 == Session 276 — GBL-021-4 : scope des workflows manuels CI (2026-12-30)
 

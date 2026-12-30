@@ -1128,3 +1128,10 @@ résolution `langchain4j 1.14.1` préexistante (hors périmètre).
 version plugin/tag/publication ; surface consommateur **oui (POM)** → candidat
 release + train MEMPHIS. Rapport
 `.agents/sessions/274-gbl-030-cve-bump-commons-io-jackson.adoc`.
+
+== ✅ S-277 — CNV-25 : Central Portal (nmcp) centralized via settings plugin `build.workspace` 0.0.61 (2026-12-30)
+
+* `plantuml-plugin/settings.gradle.kts` : retrait `id("com.gradleup.nmcp.settings").version("1.5.0")`, `globalProps`, `nmcpSettings { ... }` ; settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` inchangé (catalogue `0.0.276`).
+* Lock : `workspace-bom:0.0.278` injecté sur `testCompileClasspath`/`testRuntimeClasspath`.
+* Gates locales + `verifyCentralPortalCentralized` (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/277-nmcp-centralized-rollout.adoc`.

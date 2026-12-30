@@ -94,3 +94,7 @@ des mocks.
 * [x] CNV-21-2 rollout conventions `0.0.56` (4 pins `education.cccp.build.*`, bloc Test redondant supprimé) — ✅ S-271 (commit `443cbc4`).
 * [x] GBL-030 remédiation CVE : `commons-io 2.13.0 → 2.22.0`, `jackson 2.21.2 → 2.21.10` (plugin + plantuml-api), lockfile régénéré — ✅ S-274.
 * [ ] Release `plantuml-plugin` (surface consommateur modifiée, POM) puis train MEMPHIS (propagation catalogue/BOM).
+
+== ✅ CNV-25 — Central Portal/nmcp centralized (S-277, 2026-12-30)
+
+. [x] Migrer `settings.gradle.kts` vers `education.cccp.build.workspace` `0.0.61` (nmcp centralisé, `nmcpSettings` local retiré) ; lock aligné ; gates locales + `verifyCentralPortalCentralized` VERTS.

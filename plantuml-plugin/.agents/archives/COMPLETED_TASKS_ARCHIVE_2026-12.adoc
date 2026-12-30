@@ -105,3 +105,11 @@
 * `plantuml-plugin 0.0.25` : tag `v0.0.25`, Central `16d61140` + Portal, propagation 200.
 * Train MEMPHIS `0.0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
 * Rapport `.agents/sessions/275-release-0.0.25-train-0.0.276.adoc`.
+
+== Session 277 (2026-12-30) — CNV-25 : Central Portal (nmcp) centralized via conventions 0.61
+
+* Settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `nmcp.settings`
+  local + `globalProps` + `nmcpSettings` retirés ; `workspaceConventions` inchangé.
+* Lock : `workspace-bom:0.0.278` (test classpath) ; gates locales + `verifyCentralPortalCentralized`
+  (0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/277-nmcp-centralized-rollout.adoc`.

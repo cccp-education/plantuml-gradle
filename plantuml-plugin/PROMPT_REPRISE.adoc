@@ -1,9 +1,20 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 274
-:date: 2026-12-29
-:etat: ✅ S-274 — GBL-030 remédiation CVE : bump commons-io 2.13.0→2.22.0 et jackson 2.21.2→2.21.10 (plugin + plantuml-api), lockfile régénéré ; aucun bump de version plugin/tag/publication ; surface consommateur modifiée (POM) → candidat release.
-:epic_actif: GBL-030 remédiation CVE
-:epic_suivant: release plantuml-plugin + train MEMPHIS (propagation) ; C6 « diagrammes cassés » si priorité pilote
+:session: 278
+:date: 2026-12-30
+
+== Session 277 — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
+
+* Settings plugin `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `nmcp.settings`
+  local, `globalProps` et `nmcpSettings` retirés ; `workspaceConventions` inchangé.
+* Lock : `workspace-bom:0.0.278` (test) ; gates locales + `verifyCentralPortalCentralized`
+  VERTS ; aucun bump/publication/tag ; surface consommateur **non**.
+* Rapport `.agents/sessions/277-nmcp-centralized-rollout.adoc`.
+
+== Session 274 — GBL-030 remédiation CVE (2026-12-29)
+
+Bump commons-io 2.13.0→2.22.0 et jackson 2.21.2→2.21.10 (plugin + plantuml-api),
+lockfile régénéré ; aucun bump de version plugin/tag/publication ; surface
+consommateur modifiée (POM) → candidat release.
 
 == État (S-274, 2026-12-29)
 
