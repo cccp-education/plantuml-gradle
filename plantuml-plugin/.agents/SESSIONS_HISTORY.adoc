@@ -416,3 +416,8 @@ gates locales (`compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotli
 `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized`
 0 finding) VERTS ; aucun bump/publication/tag ; surface consommateur non modifiée.
 Rapport `.agents/sessions/277-nmcp-centralized-rollout.adoc`.
+
+== Session 278 — 2026-12-30 — PINS-BOM-5
+Titre:: adoption `verifyWorkspaceBomPin` + re-pin catalogue/BOM `0.0.279` + locks rafraîchis
+Preuves:: `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS
+Rapport:: `.agents/sessions/278-pins-bom-5-rollout.adoc`

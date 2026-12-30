@@ -98,3 +98,9 @@ des mocks.
 == ✅ CNV-25 — Central Portal/nmcp centralized (S-277, 2026-12-30)
 
 . [x] Migrer `settings.gradle.kts` vers `education.cccp.build.workspace` `0.0.61` (nmcp centralisé, `nmcpSettings` local retiré) ; lock aligné ; gates locales + `verifyCentralPortalCentralized` VERTS.
+
+== PINS-BOM-5 (S-278, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Littéraux BOM remplacés par le helper channel-aware.
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.

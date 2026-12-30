@@ -1,5 +1,6 @@
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 import java.time.Duration
+import build.workspace.WorkspaceCatalogCoordinates
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
 // Gradle 9.5.1 pinne annotations:13.0 (Kotlin embedded) en strictly.
@@ -29,18 +30,18 @@ plugins {
 
 // Apply the BOM
 // GBL-014 — channel-projected BOM platform (Central = real platform, JitPack = POM-only).
-val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
 
 dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
-    if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.276"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.276"))
-    } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
-    }
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
 }
 
 group = "education.cccp"

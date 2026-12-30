@@ -1,4 +1,10 @@
-= PROMPT_REPRISE — plantuml-plugin
+/home/cheroliv/workspace/foundry/public/plantuml-gradle/plantuml-plugin/PROMPT_REPRISE.adoc
+
+== Session 278 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware.
+* `verifyWorkspaceBomPin` (`-PverifyWorkspaceBomPin.enabled=true`) → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS. Aucun bump/publication/tag, aucun test local.
+* Rapport `.agents/sessions/278-pins-bom-5-rollout.adoc`.
 :session: 278
 :date: 2026-12-30
 :etat: ✅ S-277 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61 ; lock aligné `workspace-bom:0.0.278` (test) ; gates locales + `verifyCentralPortalCentralized` VERTS ; aucune publication.
