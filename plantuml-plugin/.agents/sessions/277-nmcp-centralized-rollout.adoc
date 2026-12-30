@@ -28,7 +28,7 @@ de manière centralisée.
   validatePlugins checkKotlinAbi` → BUILD SUCCESSFUL.
 * `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true` →
   `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed` (0 finding).
-* CI manuelle `test.yml` : à venir.
+* CI manuelle `test.yml` run `52769736064` (commit `fae0c53`, `scope = all`) : ✅ success.
 
 == Surface consommateur
 
