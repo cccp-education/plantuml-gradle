@@ -10,6 +10,16 @@ on:
         description: "Why this validation run (visible in the run)"
         required: false
         default: "manual validation"
+      # GBL-021-4 — scoped dispatch: `unit` keeps the fast unit + lint gate only
+      # (functional/BDD shards and coverage merge are skipped).
+      scope:
+        description: "all = full matrix; unit = unit + lint + validatePlugins + verifyChannel only"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - unit
 
 # CNV-13.6 — the test wall-clock is split into exhaustive, disjoint shards that
 # run on parallel runners (budget < 5 min). The local `check` shape is unchanged;
@@ -52,6 +62,7 @@ jobs:
   # ── functionalTest shards (2 parallel runners) ─────────────────────────────
   functional-shard:
     name: Functional · ${{ matrix.name }}
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -93,6 +104,7 @@ jobs:
   # ── BDD shards (7 parallel runners) ────────────────────────────────────────
   bdd-shard:
     name: BDD · ${{ matrix.name }}
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -165,6 +177,7 @@ jobs:
   # ── Coverage merge (all binary reports) ────────────────────────────────────
   coverage:
     name: Coverage (merged)
+    if: ${{ github.event.inputs.scope != 'unit' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: [unit, functional-shard, bdd-shard]
