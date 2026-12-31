@@ -19,16 +19,11 @@ buildscript {
 
 plugins {
     `java-library`
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
-    id("education.cccp.build.lint")
-    id("education.cccp.build.kover")
-    id("education.cccp.build.quality")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
-    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
-    // source tree (see `settings.gradle.kts` source substitution).
-    id("education.cccp.build.hygiene")
 }
 
 // CNV-HYG-3 — `plantuml-plugin/` is the Gradle build directory while the git

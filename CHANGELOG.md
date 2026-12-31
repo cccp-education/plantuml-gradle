@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Adoption of the `education.cccp.build.borough.plugin` convention facade
+  (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
+  and `hygiene` are composed through a single plugin id.
+
 ### Added
 
 - Adoption of the `education.cccp.build.hygiene` convention (CNV-HYG-3 rollout):
