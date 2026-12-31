@@ -1,6 +1,9 @@
 = Test Coverage Analysis — PlantUML Gradle Plugin
 
-_Dernière mise à jour_ : Session 274 (2026-12-29) — GBL-030 remédiation CVE.
+_Dernière mise à jour_ : Session 279 (2026-12-31) — CNV-HYG-3 rollout + fix garde de publication PINS-BOM-5.
+* `PlantumlPluginPublicationTest` : garde `workspace bom platform pin matches ws catalog bom version` réécrite pour asserter la dérivation `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` + `platform(workspaceBomPlatform)` ; aucun test ajouté/supprimé sur le fond. CI `52871249465` success ; aucun test local.
+
+_Dernière mise à jour (antérieure)_ : Session 274 (2026-12-29) — GBL-030 remédiation CVE.
 Aucun test ajouté/modifié/supprimé (bump `commons-io 2.22.0` / `jackson 2.21.10`
 + lockfile). Zéro test local ; gates statiques (`compileKotlin`,
 `compileTestKotlin`, `compileFunctionalTestKotlin`, `ktlintCheck`,
