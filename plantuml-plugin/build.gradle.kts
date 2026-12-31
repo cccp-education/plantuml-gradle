@@ -772,6 +772,13 @@ gradlePluginConventions {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    // CNV-20.7 — published-pin guard from conventions; the expected version is
+    // injected from the published workspace catalogue.
+    publishedPinArtifact = "plantuml-plugin"
+    publishedPinExpectedVersion =
+        ws.versions.plantuml.plugin
+            .get()
+    publishedPinPluginId = "education.cccp.plantuml"
     pomName = gradlePlugin.plugins.getByName("plantuml").displayName
     pomDescription = gradlePlugin.plugins.getByName("plantuml").description
 }
