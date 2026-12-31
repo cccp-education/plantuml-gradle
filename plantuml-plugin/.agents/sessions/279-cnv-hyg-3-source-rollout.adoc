@@ -53,4 +53,4 @@ reste `0.0.25`), sans publication, sans tag ni train.
 
 * Aucun bump, aucune publication, aucun tag, aucun train, zéro secret, zéro Python.
 * Surface consommateur modifiée ? **non**.
-* CI `test.yml` manuel à déclencher après push.
+* CI `test.yml` manuel `scope=all` run **`52871249465`** **success** (commit `0e8ebf2`).
