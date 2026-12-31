@@ -1,102 +1,31 @@
-/home/cheroliv/workspace/foundry/public/plantuml-gradle/plantuml-plugin/PROMPT_REPRISE.adoc
-
-== Session 278 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
-
-* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware.
-* `verifyWorkspaceBomPin` (`-PverifyWorkspaceBomPin.enabled=true`) → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS. Aucun bump/publication/tag, aucun test local.
-* Rapport `.agents/sessions/278-pins-bom-5-rollout.adoc`.
-:session: 278
-:date: 2026-12-30
-:etat: ✅ S-277 — CNV-25 : Central Portal (nmcp) centralized via conventions 0.0.61 ; lock aligné `workspace-bom:0.0.278` (test) ; gates locales + `verifyCentralPortalCentralized` VERTS ; aucune publication.
-
-== Session 277 — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
-
-* `settings.gradle.kts` : `id("com.gradleup.nmcp.settings").version("1.5.0")` retiré,
-  blocs `globalProps` et `nmcpSettings { ... }` retirés ; settings plugin
-  `education.cccp.build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions`
-  inchangé (catalogue `0.0.276`).
-* Lock : `dependencies --write-locks` → `workspace-bom:0.0.278` sur
-  `testCompileClasspath`/`testRuntimeClasspath` (BOM injecté par conventions 0.0.61 ;
-  `compileClasspath` conserve la plateforme explicite `0.0.276`).
-* Gates locales : `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
-  `ktlintCheck`, `validatePlugins`, `checkKotlinAbi`, `verifyCentralPortalCentralized`
-  (`CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`) VERTS.
-* Aucun bump/publication/tag ; surface consommateur **non**.
-* Rapport `.agents/sessions/277-nmcp-centralized-rollout.adoc`.
-
-== Session 276 — GBL-021-4 : scope des workflows manuels CI (2026-12-30)
-
-* `.github/workflows/test.yml` : input `scope` (`choice`, requis, défaut `all`,
-  options `all`/`unit`) ; `unit` = `unit + lint + validatePlugins + verifyChannel`
-  uniquement, `functional-shard`/`bdd-shard`/`coverage` sautés si `scope == unit`.
-* Commit `3ba0aed`, CI `52740058171` **success** (`scope = unit`).
-* Workflow only : aucun code Kotlin, aucun test local, aucun bump/publication/tag ;
-  surface consommateur **non** modifiée.
-* Rapport `.agents/sessions/276-gbl-021-4-scoped-ci.adoc`.
-
-== Session 275 — Release 0.0.25 + train 0.276 (2026-12-30)
-
-* Bump `plantuml 0.0.24 → 0.0.25` (`920e13b`), CI `52682195044` verte, tag `v0.0.25`, Central `16d61140-d395-4468-b5ea-ea417cae7e62` (AUTOMATIC) + Portal, propagation 200.
-* Re-pin catalogue/BOM 0.0.276 + lockfiles ; gates VERTS.
-* Train MEMPHIS `0.0.276` (BOM/catalogue `a30c1dc2`, lock `4efbef4`).
-* Rapport `.agents/sessions/275-release-0.0.25-train-0.0.276.adoc`.
-
-== Session 272 — CNV-21-4 : settings plugin `build.workspace` (acquis, 2026-12-29)
-
-== Session 272 — CNV-21-4 rollout settings plugin `build.workspace`
-
-* `settings.gradle.kts` factorisé via `workspaceConventions` ; catalogue `ws`
-  et plateforme BOM centrale `0.0.251 → 0.0.268`.
-* Plugins `education.cccp.build.*` sans version.
-* `compileKotlin` / `compileTestKotlin` / `ktlintCheck` / `validatePlugins`
-  VERTS. Aucun bump/publication/tag ; surface consommateur **non**.
-  Rapport `.agents/sessions/272-cnv-21-4-settings-plugin-rollout.adoc`.
-
-== Session 271 — CNV-21-2 rollout conventions 0.0.56 (4 pins, bloc Test redondant supprimé) ; commit 443cbc4 ; aucune publication.
+= Prompt de Reprise — Plantuml Plugin — Session 280 TERMINÉE → 281
+:session: 280
+:date: 2026-12-31
+:etat: ✅ S-280 — rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
 :epic_actif: aucun
-:epic_suivant: maintenance / campagnes de contenu cheroliv.com (hors borough)
 
-== Session 266 — Hygiène AsciiDoc (2026-12-16)
-* Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`).
-* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
+== État (sortie de session)
 
-== État (S-263, 2026-12-04)
+* Settings plugin `education.cccp.build.workspace` `0.0.62` ;
+  `workspaceConventions.catalogVersion = "0.0.281"`.
+* Lock `plantuml-plugin/gradle.lockfile` rafraîchi (`workspace-bom`
+  `0.279 → 0.281`) ; `plantuml-plugin/settings-gradle.lockfile` aligné.
+* Gardes statiques VERTES : `verifyWorkspaceBomPin` (attendu `0.281`),
+  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`.
+* Compiles VERTS : `compileKotlin`, `compileTestKotlin`.
+* `CHANGELOG.md` mis à jour.
+* CI re-dispatchée verte (voir
+  `conventions-gradle/.agents/sessions/147-rollout-ci-results-bakery-e2e-fix.adoc`).
+* Version plugin `0.0.25` inchangée ; aucune publication/tag ; surface
+  consommateur non modifiée.
+* Rapport `.agents/sessions/280-rollout-bom-0.0.281.adoc`.
 
-* `PlantumlTranslationPortAdapter` : découpage labels/notes (`\n`) + parenthèses
-  après échec de résidu, texte intérieur des parenthèses, `MAX_SPLIT_DEPTH=2`.
-* **`plantuml-plugin 0.0.22`** publié : Central bundle `4230f5dd` + Portal ;
-  POM/JAR repo1 200, miroir Portal 200.
-* Catalogue/BOM MEMPHIS `0.0.164` (bundle `fbe0ed0e`) ; runner `0.0.164`.
-* cheroliv.com : `0123` résolu ; `0104` reste `PENDING` (fournisseur).
-* Rapport `.agents/sessions/263-plt-split-surfaces-0.0.22.adoc`.
+== Prochaine session 281
+
+* Chevroliv.com `0104` (fournisseur) ou maintenance au fil des conventions.
 
 == Rappels
 
-* Local = Build, Tests = CI ; **exception quota** : tests locaux autorisés,
-  consigner et re-passer la CI ensuite.
-* Publication canal dual Central + Portal ; `-Pchannel=central` ; ne jamais
-  republier une version servie.
-* Zéro secret ; English only code/tests/features.
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
-
-== Cloture session — catalogue 0.0.249 (2026-12-18)
-* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `90b7c0c`), CI verte. Surface consommateur modifiee ? oui (build pin).
-* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
-
-== Clôture S-269 — Release 0.0.24 (train 0.0.250)
-
-Correctif issue #5 publié Central + Portal (bundle bab7f52e), tag v0.0.24 ; CI 50277476943 verte.
-Rapport : `.agents/sessions/269-release-0.0.24-train-0.0.250.adoc`.
-
-== Clôture S-271 — CNV-21-2 rollout conventions 0.0.56 (2026-12-29)
-
-Rollout CNV-21-2 : 4 pins `education.cccp.build.*` `0.0.32 → 0.0.56`,
-suppression du bloc Test redondant `jvmArgs("-XX:+EnableDynamicAgentLoading")`,
-2 `failOnNoDiscoveredTests = false` conservés (cucumber custom, hors convention).
-`compileKotlin`/`compileTestKotlin`/`validatePlugins` VERTS ; commit `443cbc4`.
-Aucun bump, aucune publication ; surface consommateur modifiée ? non.
-Rapport : `.agents/sessions/271-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+* Local = Build, Tests = CI (aucun test local).
+* Zéro secret ; zéro Python ; English only code/tests ; gouvernance FR.
+* Commit/push autorisés ; ne jamais republier une version servie.

@@ -1,5 +1,14 @@
 = Historique des Sessions
 
+== Session 280 — 2026-12-31
+Titre:: Rollout catalogue workspace `0.0.281` + settings plugin `0.0.62`
+Re-pin settings plugin `education.cccp.build.workspace` `0.0.62` + catalogue
+`0.0.281` (commit `0657bcb`) ; locks rafraîchis (`workspace-bom`
+`0.279 → 0.281`) ; `CHANGELOG.md` mis à jour ; gardes `verifyWorkspaceBomPin`
+(attendu `0.281`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`
+VERTES ; compiles VERTS ; CI re-dispatchée verte ; aucun bump/publication/tag ;
+surface consommateur **non**. Rapport `.agents/sessions/280-rollout-bom-0.0.281.adoc`.
+
 == Session 279 — 2026-12-31
 Titre:: CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source
 `includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; workflows actifs + `setup-ollama` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps` ; gates locales VERTES (`ACTIONS PIN OK: 5 file(s), 42 uses scanned, 0 warning(s)`, `CHANGELOG OK`, `EVALS OK`). Aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/279-cnv-hyg-3-source-rollout.adoc`.
