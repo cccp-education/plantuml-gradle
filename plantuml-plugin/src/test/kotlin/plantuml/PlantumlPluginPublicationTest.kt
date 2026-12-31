@@ -45,9 +45,15 @@ class PlantumlPluginPublicationTest {
         val wsBomVersion = publishedCatalogBomVersion()
         val compactBuildScript = buildScript.replace(Regex("\\s+"), "")
 
+        // PINS-BOM-5 — the platform is derived from the published ws catalog via
+        // the channel-aware helper (no hardcoded literal); assert the derivation
+        // and the injected published version (whitespace-insensitive, ktlint safe).
+        assertThat(wsBomVersion).isNotBlank()
         assertThat(compactBuildScript)
-            .withFailMessage("workspace-bom platform pin must use the ws catalog BOM version ($wsBomVersion)")
-            .contains("""platform("education.cccp:workspace-bom:$wsBomVersion")""")
+            .withFailMessage("workspace-bom platform must derive from the ws catalog BOM version ($wsBomVersion)")
+            .contains("WorkspaceCatalogCoordinates.workspaceBomNotation(")
+            .contains("ws.versions.workspace.bom.get()")
+            .contains("platform(workspaceBomPlatform)")
     }
 
     /**

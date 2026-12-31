@@ -21,6 +21,11 @@ reste `0.0.25`), sans publication, sans tag ni train.
   `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; fix ktlint préexistant
   (ordre des imports + chaîne `ws.versions.workspace.bom.get()`).
 * `CHANGELOG.md` racine créé (Keep a Changelog 1.1.0 + SemVer, anglais).
+* **Fix test révélé par la CI** : `PlantumlPluginPublicationTest` (PINS-BOM-5
+  préexistant) attendait un littéral `platform("education.cccp:workspace-bom:<v>")`
+  alors que le build dérive la plateforme via
+  `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; garde réécrite
+  (whitespace-insensitive) pour asserter la dérivation + `platform(workspaceBomPlatform)`.
 * Action composite `.github/actions/checkout-conventions-source/action.yml` ;
   workflows actifs `test.yml`, `fine_tune_test.yml`, `real_llm_test.yml` et
   action `setup-ollama` : actions épinglées SHA (`checkout`, `setup-java`,
