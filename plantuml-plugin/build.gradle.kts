@@ -22,8 +22,28 @@ plugins {
     // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
     // lint, kover and hygiene composed from the conventions source tree.
     id("education.cccp.build.borough.plugin")
+    // CNV-20.7 — shard coverage guard (only the guard is used: custom cucumber tasks).
+    id("education.cccp.build.cucumber")
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
+}
+
+cucumberConventions {
+    configureSourceSets = false
+    configureTestDependencies = false
+    registerBaseTask = false
+    featuresDir = "src/test/features"
+    shardCoverageEnabled = true
+    shardRunnersDir = "src/test/kotlin/plantuml/ci/shards"
+    shardRunnerPrefix = "CucumberShard"
+    shardRunnerSuffix = "Runner.kt"
+    shardRequiredExclusions = listOf("@integration")
+    shardTagPartitionedOverlap = true
+    shardMinCount = 7
+    shardSupportSources = listOf("src/test/kotlin/plantuml/ci/CucumberShardFeatures.kt")
+    shardScenarioTagSplit = mapOf("10_file_edge_cases.feature" to listOf("@bdd-content", "@bdd-empty"))
+    shardBuildScript = "build.gradle.kts"
+    shardCiWorkflow = "../.github/workflows/test.yml"
 }
 
 // CNV-HYG-3 — `plantuml-plugin/` is the Gradle build directory while the git
