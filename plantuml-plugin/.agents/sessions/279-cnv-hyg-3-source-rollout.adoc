@@ -1,0 +1,51 @@
+= Session 279 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (plantuml-gradle)
+:date: 2026-12-31
+:session: 279
+:us: CNV-HYG-3 (rollout, vague 2)
+:borough: HTOWN — plantuml-gradle (N2)
+
+== Mission
+
+Généraliser le pilote `codebase-gradle` (S-328) : consommer
+`education.cccp.build.hygiene` par substitution source de `conventions-plugin`,
+sans release, sans bump (`conventions-plugin` reste `0.0.61`, `plantuml-plugin`
+reste `0.0.25`), sans publication, sans tag ni train.
+
+== Livré
+
+* `plantuml-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source
+  `conventions-gradle` (`.deps/conventions-gradle/conventions-plugin` CI,
+  `../.deps/...`, candidats locaux).
+* `plantuml-plugin/build.gradle.kts` : `id("education.cccp.build.hygiene")` +
+  `hygieneConventions` (`actionsPinned.rootDir` racine dépôt,
+  `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; fix ktlint préexistant
+  (ordre des imports + chaîne `ws.versions.workspace.bom.get()`).
+* `CHANGELOG.md` racine créé (Keep a Changelog 1.1.0 + SemVer, anglais).
+* Action composite `.github/actions/checkout-conventions-source/action.yml` ;
+  workflows actifs `test.yml`, `fine_tune_test.yml`, `real_llm_test.yml` et
+  action `setup-ollama` : actions épinglées SHA (`checkout`, `setup-java`,
+  `setup-gradle`, `cache`, `download-artifact`, `upload-artifact`,
+  `setup-python`, `verify-gradle-wrapper@040c6a2… # v0.0.61`) + checkout
+  conventions avant Gradle ; `.gitignore` `.deps`.
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins --offline -q` | ✅ VERT
+| `./gradlew verifyActionsPinned verifyChangelogEntry verifyEvals --offline` | ✅ BUILD SUCCESSFUL — `ACTIONS PIN OK: 5 file(s), 42 uses scanned, 0 warning(s)` ; `CHANGELOG OK: ../CHANGELOG.md` ; `EVALS OK`
+|===
+
+== Gouvernance
+
+* `PROMPT_REPRISE.adoc` (S-279), `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Ce rapport : `.agents/sessions/279-cnv-hyg-3-source-rollout.adoc`.
+
+== Bilan
+
+* Aucun bump, aucune publication, aucun tag, aucun train, zéro secret, zéro Python.
+* Surface consommateur modifiée ? **non**.
+* CI `test.yml` manuel à déclencher après push.

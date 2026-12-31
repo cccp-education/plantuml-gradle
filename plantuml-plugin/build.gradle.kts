@@ -1,6 +1,6 @@
+import build.workspace.WorkspaceCatalogCoordinates
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 import java.time.Duration
-import build.workspace.WorkspaceCatalogCoordinates
 
 // ── buildscript resolutionStrategy ────────────────────────────────────────────────
 // Gradle 9.5.1 pinne annotations:13.0 (Kotlin embedded) en strictly.
@@ -26,6 +26,25 @@ plugins {
     id("education.cccp.build.quality")
     alias(libs.plugins.publish)
     alias(libs.plugins.codebase)
+    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
+    // source tree (see `settings.gradle.kts` source substitution).
+    id("education.cccp.build.hygiene")
+}
+
+// CNV-HYG-3 — `plantuml-plugin/` is the Gradle build directory while the git
+// repository root holds `.github/` and `CHANGELOG.md`.
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = rootProject.projectDir.parentFile
+    }
+    changelog {
+        enabled = true
+        file = "../CHANGELOG.md"
+    }
+    evals {
+        enabled = true
+    }
 }
 
 // Apply the BOM
@@ -34,7 +53,8 @@ plugins {
 val workspaceBomPlatform: String =
     WorkspaceCatalogCoordinates.workspaceBomNotation(
         providers.gradleProperty("channel").getOrElse("central"),
-        ws.versions.workspace.bom.get(),
+        ws.versions.workspace.bom
+            .get(),
     )
 
 dependencies {

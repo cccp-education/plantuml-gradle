@@ -1,6 +1,14 @@
 = PROMPT_REPRISE — plantuml-plugin
-:session: 278
-:date: 2026-12-30
+
+== Session 279 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
+
+* `plantuml-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source `conventions-gradle` ; `build.gradle.kts` : `education.cccp.build.hygiene` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals`) + fix ktlint préexistant (imports + chaîne BOM).
+* `CHANGELOG.md` racine créé ; action `.github/actions/checkout-conventions-source/action.yml` ; workflows actifs `test`/`fine_tune_test`/`real_llm_test` + `setup-ollama` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned` (5 files, 42 uses, 0 warning), `verifyChangelogEntry`, `verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/279-cnv-hyg-3-source-rollout.adoc`.
+
+:session: 279
+:date: 2026-12-31
 
 == Session 277 — CNV-25 : Central Portal (nmcp) centralized (2026-12-30)
 

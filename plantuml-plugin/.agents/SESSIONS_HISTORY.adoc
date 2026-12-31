@@ -1,5 +1,9 @@
 = Historique des Sessions
 
+== Session 279 — 2026-12-31
+Titre:: CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source
+`includeBuild` conditionnel ; `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant ; `CHANGELOG.md` racine ; action `checkout-conventions-source` ; workflows actifs + `setup-ollama` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps` ; gates locales VERTES (`ACTIONS PIN OK: 5 file(s), 42 uses scanned, 0 warning(s)`, `CHANGELOG OK`, `EVALS OK`). Aucun bump/publication/tag/train ; surface consommateur **non**. Rapport `.agents/sessions/279-cnv-hyg-3-source-rollout.adoc`.
+
 == Session 273 — 2026-12-29
 
 Titre:: CNV-21-4 — adoption convention `quality` (explicit API, ABI, locking)

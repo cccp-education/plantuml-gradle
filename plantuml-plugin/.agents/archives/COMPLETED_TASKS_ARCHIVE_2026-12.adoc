@@ -119,3 +119,10 @@
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware.
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.
+
+== Session 279 (2026-12-31) — CNV-HYG-3 rollout (hygiène par substitution source)
+
+* `plantuml-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant.
+* `CHANGELOG.md` racine ; action `checkout-conventions-source` ; workflows actifs `test`/`fine_tune_test`/`real_llm_test` + `setup-ollama` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps`.
+* Gates locales VERTES (`ACTIONS PIN OK: 5 file(s), 42 uses scanned, 0 warning(s)`, `CHANGELOG OK`, `EVALS OK`) ; aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/279-cnv-hyg-3-source-rollout.adoc`.

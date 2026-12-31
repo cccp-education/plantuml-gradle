@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to `plantuml-gradle` are documented in this file.
+
+The format is based on [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Adoption of the `education.cccp.build.hygiene` convention (CNV-HYG-3 rollout):
+  `verifyActionsPinned` scans the repository `.github/` tree (active workflows
+  and composite actions), `verifyChangelogEntry` validates this root
+  `CHANGELOG.md`, and `verifyEvals` stays a zero-fixture no-op; all three are
+  wired to `check`. The convention is consumed from the `conventions-gradle`
+  source tree via a conditional `includeBuild` with no release or version bump.
+- GitHub Actions pinned by full commit SHA across the active workflows and the
+  composite actions.
+
+### Validation
+
+- Local gates: `compileKotlin compileTestKotlin ktlintCheck validatePlugins --offline`
+  and `verifyActionsPinned verifyChangelogEntry verifyEvals --offline` green.
+- CI proof: manual `test.yml` run documented in the session report.
