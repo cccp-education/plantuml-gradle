@@ -19,9 +19,9 @@ buildscript {
 
 plugins {
     `java-library`
-    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // CNV-27 — ergonomic components facade: gradle-plugin, publishing, quality,
     // lint, kover and hygiene composed from the conventions source tree.
-    id("education.cccp.build.borough.plugin")
+    id("education.cccp.build.components.plugin")
     // CNV-20.7 — shard coverage guard (only the guard is used: custom cucumber tasks).
     id("education.cccp.build.cucumber")
     alias(libs.plugins.publish)

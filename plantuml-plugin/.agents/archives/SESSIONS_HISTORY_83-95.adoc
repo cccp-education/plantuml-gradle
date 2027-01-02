@@ -1049,7 +1049,7 @@ if (ollamaBaseUrl != null)
 
 === 🔧 Problèmes corrigés
 . _Port non lu depuis YAML_ : `ConfigMerger.mergeRagConfig()` n'incluait pas le champ `port`
-. _Interpolation incorrecte_ : `${postgresContainer.firstMappedPort}` → `$actualPort`
+. _Interpolation incorrecte_ : `{postgresContainer.firstMappedPort}` → `actualPort`
 . _Image sans pgvector_ : `postgres:15-alpine` → `pgvector/pgvector:pg15`
 
 === 🎯 Prochaine Session (67)
@@ -1084,7 +1084,7 @@ if (ollamaBaseUrl != null)
 === 🔴 Problèmes détectés
 . _Port YAML non lu_ : `ConfigLoader` charge `port: 5432` (défaut) au lieu du port mappé
 . _testcontainers_ : Port dynamique (ex: 32779) ≠ 5432
-. _YAML interpolation_ : `${postgresContainer.firstMappedPort}` peut ne pas être parsé
+. _YAML interpolation_ : `{postgresContainer.firstMappedPort}` peut ne pas être parsé
 
 === 🎯 Prochaine Session (66)
 * _Objectif_ : Debug port YAML + testcontainers

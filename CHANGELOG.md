@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CNV-20.7 — replaced the local `PlantumlPluginPublicationTest` guard copy with the convention `verifyPublishedPin` guard (configured from the published workspace catalogue), and removed `PlantumlCucumberShardCoverageTest` in favour of the convention `verifyShardCoverage` guard (constant-backed features/tag filters, tag-split A1/A2, scenario tag-split coverage, build/CI task wiring); `verifyNoGuardDuplication` durably enabled.
 - Source substitution `includeBuild` is declared inside `pluginManagement` so the settings plugin and convention plugins resolve from the source tree instead of the published `0.0.61` jar.
 - Durable activation of `verifyWorkspaceBomPin` and `verifyCentralPortalCentralized` guards.
-- Adoption of the `education.cccp.build.borough.plugin` convention facade
+- Adoption of the `education.cccp.build.components.plugin` convention facade
   (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
   and `hygiene` are composed through a single plugin id.
 

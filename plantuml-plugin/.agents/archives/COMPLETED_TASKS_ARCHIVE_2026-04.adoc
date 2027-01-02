@@ -79,7 +79,7 @@
 
 ==== ✅ Taches realisees
 * ✅ 15 tests fonctionnels GradleRunner pour `generateKnowledgeGraphDiagram`
-* ✅ Bug mavenLocal découvert et corrigé : JAR périmé avec `$node.name` → republié
+* ✅ Bug mavenLocal découvert et corrigé : JAR périmé avec `node.name` → republié
 * ✅ Règle 0 ajoutée INDEX.adoc : `publishToMavenLocal` OBLIGATOIRE après modif code
 * ✅ Renderer amélioré : `left to right direction`, `cleanLabel()`, regroupement par type (Classes/Files), filtre `nodeTypes`
 * ✅ `community.nodes` intersecté avec `filteredNodeNames` pour `maxNodes`
@@ -114,7 +114,7 @@
 ==== Notes lecons apprises
 * Format graphify 0.4.29 très différent du format supposé en session 125
 * Jackson `asDouble()` sur text node retourne 0.0 pas null — utiliser `isNumber` check
-* Kotlin `$node.name` = `node.toString() + ".name"`, il faut `${node.name}`
+* Kotlin `node.name` = `node.toString() + ".name"`, il faut `{node.name}`
 * Recommandation : tests fonctionnels GradleRunner (2-3), Cucumber skip
 
 ==== Prochaine session (128)

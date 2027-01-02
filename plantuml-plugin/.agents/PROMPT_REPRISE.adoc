@@ -1,31 +1,18 @@
-= Prompt de Reprise — Plantuml Plugin — Session 280 TERMINÉE → 281
-:session: 280
-:date: 2026-12-31
-:etat: ✅ S-280 — rollout catalogue workspace `0.0.281` + settings plugin `0.0.62` ; locks rafraîchis ; gardes et compiles VERTS ; CI verte ; aucun bump/publication/tag.
+= PROMPT_REPRISE — plantuml-plugin — Session 281 (close) → 282
+:session: 281
+:date: 2027-01-02
+:etat: ✅ S-281 — Renommage façade conventions `borough` → `components` : `education.cccp.build.components.plugin` / `.components.library` dans `build.gradle.kts` ; `CHANGELOG.md` aligné ; aucun bump/publication/tag ; surface artefact **non**
 :epic_actif: aucun
+:epic_suivant: instruction pilote
 
-== État (sortie de session)
+== Session 281 — Renommage façade components (2027-01-02)
 
-* Settings plugin `education.cccp.build.workspace` `0.0.62` ;
-  `workspaceConventions.catalogVersion = "0.0.281"`.
-* Lock `plantuml-plugin/gradle.lockfile` rafraîchi (`workspace-bom`
-  `0.279 → 0.281`) ; `plantuml-plugin/settings-gradle.lockfile` aligné.
-* Gardes statiques VERTES : `verifyWorkspaceBomPin` (attendu `0.281`),
-  `verifyCentralPortalCentralized`, `verifyNoGuardDuplication`.
-* Compiles VERTS : `compileKotlin`, `compileTestKotlin`.
-* `CHANGELOG.md` mis à jour.
-* CI re-dispatchée verte (voir
-  `conventions-gradle/.agents/sessions/147-rollout-ci-results-bakery-e2e-fix.adoc`).
-* Version plugin `0.0.25` inchangée ; aucune publication/tag ; surface
-  consommateur non modifiée.
-* Rapport `.agents/sessions/280-rollout-bom-0.0.281.adoc`.
-
-== Prochaine session 281
-
-* Chevroliv.com `0104` (fournisseur) ou maintenance au fil des conventions.
+* `build.gradle.kts` : `education.cccp.build.components.plugin` / `.components.library` (ex-`borough.*`), commentaires alignés.
+* `CHANGELOG.md` : référence plugin id alignée.
+* Aucun code métier ni test modifié ; aucun test local ; aucun bump/publication/tag ; surface artefact **non**.
+* Rapport `.agents/sessions/281-components-facade-rename.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI (aucun test local).
-* Zéro secret ; zéro Python ; English only code/tests ; gouvernance FR.
-* Commit/push autorisés ; ne jamais republier une version servie.
+- Local = Build, Tests = CI ; zéro secret.
+- GBL-022 D22.7 : aucune publication/bump/tag sans instruction pilote.
